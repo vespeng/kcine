@@ -8,14 +8,20 @@
 import { Redis } from '@upstash/redis/cloudflare';
 import { NextRequest, NextResponse } from 'next/server';
 import { authenticationRequiredResponse } from '@/lib/server/api-responses';
-import { getServerSession } from '@/lib/server/auth';
+import { getRuntimeEnvValue, getServerSession } from '@/lib/server/auth';
 
 export const runtime = 'edge';
 
-const redisConfigured = Boolean(
-  process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
-);
-const redis = redisConfigured ? Redis.fromEnv() : null;
+let cachedRedis: Redis | null | undefined;
+
+// 运行时变量在模块顶层不可见，须按请求读取后再创建客户端
+function getRedis(): Redis | null {
+  if (cachedRedis !== undefined) return cachedRedis;
+  const url = getRuntimeEnvValue('UPSTASH_REDIS_REST_URL');
+  const token = getRuntimeEnvValue('UPSTASH_REDIS_REST_TOKEN');
+  cachedRedis = url && token ? new Redis({ url, token }) : null;
+  return cachedRedis;
+}
 
 function redisKey(profileId: string): string {
   const safe = profileId.replace(/[^a-zA-Z0-9_-]/g, '');
@@ -30,6 +36,7 @@ export async function GET(request: NextRequest) {
     return authenticationRequiredResponse();
   }
 
+  const redis = getRedis();
   if (!redis) {
     return NextResponse.json({ success: true, data: null });
   }
@@ -54,6 +61,7 @@ export async function POST(request: NextRequest) {
     return authenticationRequiredResponse();
   }
 
+  const redis = getRedis();
   if (!redis) {
     return NextResponse.json({ success: true });
   }

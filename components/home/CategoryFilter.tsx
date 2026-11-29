@@ -33,6 +33,8 @@ const CATEGORY_TAGS: Record<'movie' | 'tv', TagGroup[]> = {
 interface CategoryFilterProps {
     contentType: 'movie' | 'tv';
     selectedTags: string[];
+    /** 频道默认标签，「全部」选项与清空后回退均指向该值 */
+    defaultTag?: string;
     isRecommendActive: boolean;
     recommendAvailable: boolean;
     /** 是否显示推荐/电影/剧集分类切换行（独立路由仅保留标签筛选时为 false） */
@@ -47,6 +49,7 @@ interface CategoryFilterProps {
 export function CategoryFilter({
     contentType,
     selectedTags,
+    defaultTag = DEFAULT_TAG,
     isRecommendActive,
     recommendAvailable,
     showCategories = true,
@@ -179,7 +182,7 @@ export function CategoryFilter({
                                 </span>
                                 <div className="flex flex-wrap gap-2">
                                     {group.tags.map((tag) => {
-                                        const value = tag === ALL_OPTION ? DEFAULT_TAG : tag;
+                                        const value = tag === ALL_OPTION ? defaultTag : tag;
                                         return (
                                             <button
                                                 key={tag}

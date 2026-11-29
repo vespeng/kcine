@@ -26,16 +26,18 @@ const DEFAULT_TAG = '热门';
 export type PopularMode = 'home' | 'movie' | 'tv' | 'variety' | 'anime' | 'recommend';
 
 /**
- * 综艺/动漫专属频道的标签分组与豆瓣兜底标签映射
+ * 综艺/动漫专属频道：默认标签（频道全量）、标签分组与豆瓣兜底标签映射
  */
-const MODE_CHANNEL_CONFIG: Record<'variety' | 'anime', { tagGroups: TagGroup[]; doubanTagMap: Record<string, string> }> = {
+const MODE_CHANNEL_CONFIG: Record<'variety' | 'anime', { defaultTag: string; tagGroups: TagGroup[]; doubanTagMap: Record<string, string> }> = {
     variety: {
+        defaultTag: '综艺',
         tagGroups: [{ label: '类型', tags: ['真人秀', '脱口秀'] }],
         doubanTagMap: { 真人秀: '综艺', 脱口秀: '综艺' },
     },
     anime: {
+        defaultTag: '动漫',
         tagGroups: [{ label: '地区', tags: ['日漫', '国漫', '美漫'] }],
-        doubanTagMap: { 日漫: '日本动画', 国漫: '热门', 美漫: '热门' },
+        doubanTagMap: { 日漫: '日本动画', 国漫: '热门', 美漫: '热门', 动漫: '日本动画' },
     },
 };
 
@@ -52,13 +54,17 @@ export function PopularFeatures({
   directPlayStatus = 'idle',
   onResetDirectPlay,
 }: PopularFeaturesProps) {
+  const channelConfig = mode === 'variety' || mode === 'anime' ? MODE_CHANNEL_CONFIG[mode] : undefined;
+  // 频道默认标签：综艺/动漫展示频道全量内容，其余回退「热门」
+  const defaultTag = channelConfig?.defaultTag ?? DEFAULT_TAG;
+
   const [contentType, setContentType] = useState<'movie' | 'tv'>(() => {
     if (mode === 'movie' || mode === 'tv') return mode;
     if (mode === 'variety' || mode === 'anime') return 'tv';
     if (typeof window === 'undefined') return 'movie';
     return localStorage.getItem('kcine_default_content_type') === 'tv' ? 'tv' : 'movie';
   });
-  const [selectedTags, setSelectedTags] = useState<string[]>([DEFAULT_TAG]);
+  const [selectedTags, setSelectedTags] = useState<string[]>(() => [defaultTag]);
   const [isRecommendSelected, setIsRecommendSelected] = useState(mode === 'recommend');
 
   // 仅首页模式持久化内容类型偏好，独立路由不回写首页默认值
@@ -78,7 +84,6 @@ export function PopularFeatures({
   } = usePersonalizedRecommendations(false);
 
   const effectiveRecommendSelected = hasHistory && isRecommendSelected;
-  const channelConfig = mode === 'variety' || mode === 'anime' ? MODE_CHANNEL_CONFIG[mode] : undefined;
 
   const {
     movies,
@@ -103,18 +108,18 @@ export function PopularFeatures({
   const handleContentTypeChange = (type: 'movie' | 'tv') => {
     setIsRecommendSelected(false);
     setContentType(type);
-    setSelectedTags([DEFAULT_TAG]);
+    setSelectedTags([defaultTag]);
   };
 
   const handleTagSelect = (tag: string) => {
     setIsRecommendSelected(false);
     setSelectedTags(prev => {
-      // 「全部」重置为默认标签；已选标签再次点击取消，取消后为空则回退「全部」
-      if (tag === DEFAULT_TAG) return [DEFAULT_TAG];
-      const rest = prev.filter(t => t !== DEFAULT_TAG);
+      // 「全部」重置为频道默认标签；已选标签再次点击取消，取消后为空则回退「全部」
+      if (tag === defaultTag) return [defaultTag];
+      const rest = prev.filter(t => t !== defaultTag);
       if (!rest.includes(tag)) return [...rest, tag];
       const next = rest.filter(t => t !== tag);
-      return next.length > 0 ? next : [DEFAULT_TAG];
+      return next.length > 0 ? next : [defaultTag];
     });
   };
 
@@ -176,6 +181,7 @@ export function PopularFeatures({
       <CategoryFilter
         contentType={contentType}
         selectedTags={selectedTags}
+        defaultTag={defaultTag}
         isRecommendActive={effectiveRecommendSelected}
         recommendAvailable={hasHistory}
         showCategories={mode === 'home'}

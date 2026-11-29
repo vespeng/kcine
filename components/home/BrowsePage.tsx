@@ -17,7 +17,8 @@ interface BrowsePageProps {
 export function BrowsePage({ mode }: BrowsePageProps) {
   return (
     <Suspense fallback={<BrowseFallback />}>
-      <BrowseContent mode={mode} />
+      {/* key 保证切换频道时重置筛选与内容状态 */}
+      <BrowseContent key={mode} mode={mode} />
     </Suspense>
   );
 }

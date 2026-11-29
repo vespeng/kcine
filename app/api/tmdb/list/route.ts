@@ -73,13 +73,13 @@ const TV_COUNTRIES: Record<string, { country: string; language: string }> = {
     英剧: { country: 'GB', language: 'en' },
 };
 
-// 剧集类型标签 → TMDB 类型 ID
-const TV_GENRES: Record<string, number> = {
-    综艺: 10764,
-    真人秀: 10764,
-    脱口秀: 10767,
-    动漫: 16,
-    纪录片: 99,
+// 剧集类型标签 → TMDB 类型 ID（综艺取真人秀与脱口秀的并集）
+const TV_GENRES: Record<string, string> = {
+    综艺: '10764|10767',
+    真人秀: '10764',
+    脱口秀: '10767',
+    动漫: '16',
+    纪录片: '99',
 };
 
 // 剧集地区+类型组合标签（动漫分区按地区筛选）
