@@ -109,7 +109,7 @@ export const VideoCard = memo<VideoCardProps>(({
 
                     {/* Overlay */}
                     <div
-                        className={`absolute inset-0 bg-black/60 transition-opacity duration-300 ${isActive ? 'opacity-100 lg:opacity-0 lg:group-hover:opacity-100' : 'opacity-0 lg:group-hover:opacity-100'
+                        className={`absolute inset-0 bg-veil-strong transition-opacity duration-300 ${isActive ? 'opacity-100 lg:opacity-0 lg:group-hover:opacity-100' : 'opacity-0 lg:group-hover:opacity-100'
                             }`}
                     >
                         <div className="absolute bottom-0 left-0 right-0 p-3">

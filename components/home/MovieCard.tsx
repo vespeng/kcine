@@ -66,7 +66,7 @@ export const MovieCard = memo(function MovieCard({ movie, onMovieClick }: MovieC
               window.open(movie.url, '_blank', 'noopener,noreferrer');
             }}
             title="在豆瓣中查看"
-            className="absolute top-2 right-2 bg-black/80 hover:bg-black/90 px-2 py-1 flex items-center gap-1 rounded-full z-20 hover:scale-105 transition-all shadow-card"
+            className="absolute top-2 right-2 bg-veil-heavy hover:bg-veil-heavy px-2 py-1 flex items-center gap-1 rounded-full z-20 hover:scale-105 transition-all shadow-card"
           >
             <Icons.Star size={12} className="text-warning fill-warning" />
             <span className="text-xs font-bold text-white">

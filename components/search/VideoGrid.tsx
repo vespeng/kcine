@@ -69,10 +69,6 @@ export const VideoGrid = memo(function VideoGrid({
     return () => unsubscribe();
   }, [pathname, searchParams, videos.length]);
 
-  if (videos.length === 0) {
-    return null;
-  }
-
   // Group videos by name when in grouped mode
   const groupedVideos = useMemo<GroupedVideo[]>(() => {
     if (displayMode !== 'grouped') return [];
@@ -166,6 +162,10 @@ export const VideoGrid = memo(function VideoGrid({
   }, [groupedVideos, displayMode]);
 
   const totalItems = displayMode === 'grouped' ? groupItems.length : videoItems.length;
+
+  if (videos.length === 0) {
+    return null;
+  }
 
   return (
     <>

@@ -6,6 +6,7 @@
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { useModeStore } from './mode-store';
 import { profiledKey } from '@/lib/utils/profile-storage';
 
 const MAX_HISTORY_ITEMS = 20;
@@ -121,7 +122,8 @@ export const usePremiumSearchHistoryStore = createSearchHistoryStore(profiledKey
  * Helper hook to get the appropriate search history store
  */
 export function useSearchHistoryStoreSelector(isPremium = false) {
-  const normalStore = useSearchHistoryStore();
-  const premiumStore = usePremiumSearchHistoryStore();
-  return isPremium ? premiumStore : normalStore;
+  return useModeStore(
+    isPremium ? usePremiumSearchHistoryStore : useSearchHistoryStore,
+    state => state
+  );
 }

@@ -4,8 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { settingsStore } from '@/lib/store/settings-store';
 import { userSourcesStore } from '@/lib/store/user-sources-store';
-import { traditionalToSimplified } from '@/lib/utils/chinese-convert';
-import { isNormalVideoResource, parseVideoTitle } from '@/lib/utils/video';
+import { isNormalVideoResource, normalizeTitleText, parseVideoTitle } from '@/lib/utils/video';
 import type { VideoSource } from '@/lib/types';
 
 export type DirectPlayStatus = 'idle' | 'loading' | 'notfound';
@@ -79,7 +78,7 @@ export function useDirectPlay() {
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let buffer = '';
-      const normalizedTitle = traditionalToSimplified(title).toLowerCase().replace(/\s+/g, '');
+      const normalizedTitle = normalizeTitleText(title);
 
       while (true) {
         const { done, value } = await reader.read();
@@ -96,8 +95,8 @@ export function useDirectPlay() {
             if (data.type === 'videos' && Array.isArray(data.videos)) {
               for (const video of data.videos as RawVideo[]) {
                 if (controller.signal.aborted) return;
-                const rawName = traditionalToSimplified(video.vod_name || '').toLowerCase().replace(/\s+/g, '');
-                const cleanName = traditionalToSimplified(parseVideoTitle(video.vod_name || '').cleanTitle).toLowerCase().replace(/\s+/g, '');
+                const rawName = normalizeTitleText(video.vod_name || '');
+                const cleanName = normalizeTitleText(parseVideoTitle(video.vod_name || '').cleanTitle);
                 if (rawName !== normalizedTitle && cleanName !== normalizedTitle) continue;
                 if (!isNormalVideoResource(video)) continue;
 

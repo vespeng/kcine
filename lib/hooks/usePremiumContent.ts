@@ -114,7 +114,7 @@ export function usePremiumContent(categoryValues: string[], sourceId = '') {
         setHasMore(true);
 
         loadVideos(requestValues, 1, false);
-    }, [categoryKey, sourceId]); // eslint-disable-line react-hooks/exhaustive-deps
+    }, [categoryKey, sourceId]);  
 
     // Subscribe to settings changes to handle async source loading
     useEffect(() => {
@@ -138,7 +138,7 @@ export function usePremiumContent(categoryValues: string[], sourceId = '') {
 
         const unsubscribe = settingsStore.subscribe(handleSettingsUpdate);
         return () => unsubscribe();
-    }, [loadVideos, videos.length, loading]); // eslint-disable-line react-hooks/exhaustive-deps
+    }, [loadVideos, videos.length, loading]);  
 
     const { prefetchRef, loadMoreRef } = useInfiniteScroll({
         hasMore,

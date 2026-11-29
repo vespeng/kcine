@@ -5,6 +5,7 @@ import { useParallelSearch } from '@/lib/hooks/useParallelSearch';
 import { useSubscriptionSync, retrySubscriptionSync, useSubscriptionSyncStatus } from '@/lib/hooks/useSubscriptionSync';
 import { settingsStore, type SortOption } from '@/lib/store/settings-store';
 import { userSourcesStore } from '@/lib/store/user-sources-store';
+import { buildSearchHref, getScrollPositionKey, mergeEnabledSources } from '@/lib/utils/home-search-utils';
 
 export type SourceIssueKind = 'syncing' | 'failed' | null;
 
@@ -26,7 +27,7 @@ export function useHomePage() {
     const onUrlUpdate = useCallback((q: string) => {
         // 同一 q 已在 URL 中时跳过，避免初始恢复搜索时重复入栈
         if (searchParams.get('q') === q) return;
-        router.push(`/?q=${encodeURIComponent(q)}`, { scroll: false });
+        router.push(buildSearchHref(false, q), { scroll: false });
     }, [router, searchParams]);
 
     // Search stream hook
@@ -78,21 +79,13 @@ export function useHomePage() {
         return null;
     })();
 
-    // Core search execution function - extracted to eliminate duplication
     const executeSearch = useCallback((searchQuery: string) => {
         if (!searchQuery.trim()) return false;
 
         const settings = settingsStore.getSettings();
         const enabledSources = settings.sources.filter(s => s.enabled);
-
-        // Merge user personal sources
         const userSources = userSourcesStore.getSources().filter(s => s.enabled !== false);
-        const allSources = [...enabledSources];
-        for (const us of userSources) {
-            if (!allSources.find(s => s.id === us.id)) {
-                allSources.push(us);
-            }
-        }
+        const allSources = mergeEnabledSources(enabledSources, userSources);
 
         if (allSources.length === 0) {
             return false;
@@ -149,8 +142,7 @@ export function useHomePage() {
         if (!searchQuery.trim()) return;
 
         // Clear scroll position for this search query to ensure we start at the top on a fresh search
-        const scrollKey = `scroll-pos:/?q=${encodeURIComponent(searchQuery)}`;
-        sessionStorage.removeItem(scrollKey);
+        sessionStorage.removeItem(getScrollPositionKey(false, searchQuery));
 
         // Reset cache load flag for new search
         isInitialCacheLoad.current = false;
@@ -214,7 +206,7 @@ export function useHomePage() {
         } else {
             handleSearch(urlQuery);
         }
-    }, [searchParams]); // eslint-disable-line react-hooks/exhaustive-deps
+    }, [searchParams]);  
 
     const handleCancelSearch = useCallback(() => {
         cancelSearch();

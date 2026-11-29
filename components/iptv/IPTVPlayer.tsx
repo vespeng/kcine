@@ -14,21 +14,15 @@ import type { M3UChannel } from '@/lib/utils/m3u-parser';
 import type { IPTVSource } from '@/lib/store/iptv-store';
 import { settingsStore, DEFAULT_SEEK_STEP_SECONDS } from '@/lib/store/settings-store';
 import { shouldHidePlayerCursor } from '@/lib/player/cursor-visibility';
-
-const HLS_LIVE_CONFIG: Partial<Hls['config']> = {
-  enableWorker: true,
-  lowLatencyMode: true,
-  liveDurationInfinity: true,
-  manifestLoadingTimeOut: 10000,
-  manifestLoadingMaxRetry: 3,
-  levelLoadingTimeOut: 10000,
-  fragLoadingTimeOut: 20000,
-  // Prefer H.264 (avc) over HEVC (hev/hvc) for maximum browser compatibility
-  preferManagedMediaSource: false,
-};
-
-const LOADING_TIMEOUT_MS = 30000;
-const MAX_VISIBLE_ROUTES = 3;
+import { formatTime } from '@/lib/utils/format-utils';
+import { buildIPTVStreamProxyUrl } from '@/lib/utils/proxy-utils';
+import {
+  filterHEVCLevels,
+  getSeekRange,
+  HLS_LIVE_CONFIG,
+  LOADING_TIMEOUT_MS,
+  MAX_VISIBLE_ROUTES,
+} from '@/lib/player/iptv-player-utils';
 
 interface IPTVPlayerProps {
   channel: M3UChannel;
@@ -37,39 +31,6 @@ interface IPTVPlayerProps {
   onChannelChange: (channel: M3UChannel) => void;
   channelsBySource?: Record<string, { channels: M3UChannel[]; groups: string[] }>;
   sources?: IPTVSource[];
-}
-
-function getProxiedUrl(url: string, ua?: string, referer?: string): string {
-  let proxyUrl = `/api/iptv/stream?`;
-  if (ua) proxyUrl += `ua=${encodeURIComponent(ua)}&`;
-  if (referer) proxyUrl += `referer=${encodeURIComponent(referer)}&`;
-  proxyUrl += `url=${encodeURIComponent(url)}`;
-  return proxyUrl;
-}
-
-function formatTime(seconds: number): string {
-  if (!isFinite(seconds) || seconds < 0) return '0:00';
-  const h = Math.floor(seconds / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  const s = Math.floor(seconds % 60);
-  if (h > 0) return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-  return `${m}:${s.toString().padStart(2, '0')}`;
-}
-
-function getSeekRange(video: HTMLVideoElement): { start: number; end: number; duration: number } | null {
-  if (video.seekable.length > 0) {
-    const start = video.seekable.start(0);
-    const end = video.seekable.end(video.seekable.length - 1);
-    if (isFinite(start) && isFinite(end) && end > start) {
-      return { start, end, duration: end - start };
-    }
-  }
-
-  if (isFinite(video.duration) && video.duration > 0) {
-    return { start: 0, end: video.duration, duration: video.duration };
-  }
-
-  return null;
 }
 
 export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channelsBySource, sources }: IPTVPlayerProps) {
@@ -245,7 +206,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
     video.removeAttribute('src');
     video.load();
 
-    const proxiedUrl = getProxiedUrl(url, channel.httpUserAgent, channel.httpReferrer);
+    const proxiedUrl = buildIPTVStreamProxyUrl(url, channel.httpUserAgent, channel.httpReferrer);
     const hasCustomHeaders = !!(channel.httpUserAgent || channel.httpReferrer);
     // When custom headers are needed, skip direct attempt (browsers cannot set
     // User-Agent on XHR/fetch). Always go through our proxy which can forward
@@ -346,24 +307,6 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
             }
           }
         });
-      };
-
-      // Helper: Filter out HEVC levels that browser may not support (fixes audio-only issue)
-      const filterHEVCLevels = (hlsInstance: Hls) => {
-        if (!hlsInstance.levels || hlsInstance.levels.length <= 1) return;
-        const h264Levels = hlsInstance.levels
-          .map((level, index) => ({ level, index }))
-          .filter(({ level }) => {
-            const codec = level.videoCodec?.toLowerCase() || '';
-            // Keep levels without HEVC codec (H.264 or unknown)
-            return !codec.includes('hev') && !codec.includes('h265') && !codec.includes('hvc');
-          });
-        // If we have H.264 levels, restrict to those
-        if (h264Levels.length > 0 && h264Levels.length < hlsInstance.levels.length) {
-          console.info('[IPTV] Filtering HEVC levels, using H.264 only for compatibility');
-          // Set level to first H.264 level
-          hlsInstance.currentLevel = h264Levels[0].index;
-        }
       };
 
       // First try initial URL (direct or proxied based on custom headers)
@@ -636,7 +579,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
         className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors cursor-pointer ${
           isActive
             ? 'bg-primary text-white'
-            : 'text-white/70 hover:bg-white/10 hover:text-white'
+            : 'text-white/70 hover:bg-control hover:text-white'
         }`}
       >
         <div className="flex items-center gap-2">
@@ -646,7 +589,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
           <span className="truncate flex-1">{ch.name}</span>
           {ch.routes && ch.routes.length > 1 && (
             <span className={`text-2xs px-1.5 py-0.5 rounded shrink-0 ${
-              isActive ? 'bg-white/20' : 'bg-white/5 text-white/40'
+              isActive ? 'bg-control-hover' : 'bg-control-subtle text-white/40'
             }`}>
               {ch.routes.length}线路
             </span>
@@ -685,8 +628,8 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                 onClick={(e) => { e.stopPropagation(); toggleSource(source.id); }}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer ${
                   isActiveSource
-                    ? 'bg-white/10 text-white'
-                    : 'text-white/90 hover:bg-white/10'
+                    ? 'bg-control text-white'
+                    : 'text-white/90 hover:bg-control'
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
@@ -702,7 +645,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
 
               {/* Source Content */}
               {isExpanded && (
-                <div className="ml-2 border-l border-white/10 pl-1">
+                <div className="ml-2 border-l border-control-subtle pl-1">
                   {orderedGroups.length > 0 ? (
                     // Has groups — show group-level
                     orderedGroups.map(group => {
@@ -717,8 +660,8 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                             onClick={(e) => { e.stopPropagation(); toggleGroup(groupKey); }}
                             className={`w-full flex items-center justify-between px-2 py-1.5 rounded text-xs transition-colors cursor-pointer ${
                               isActiveGroup
-                                ? 'bg-white/10 text-white'
-                                : 'text-white/60 hover:bg-white/5'
+                                ? 'bg-control text-white'
+                                : 'text-white/60 hover:bg-control-subtle'
                             }`}
                           >
                             <div className="flex items-center gap-1.5 min-w-0">
@@ -808,9 +751,9 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
 
         {/* Loading */}
         {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/50 pointer-events-none">
+          <div className="absolute inset-0 flex items-center justify-center bg-veil-mid pointer-events-none">
             <div className="flex flex-col items-center gap-3">
-              <div className="w-10 h-10 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              <div className="w-10 h-10 border-2 border-control border-t-white rounded-full animate-spin" />
               <p className="text-white/70 text-sm">加载中...</p>
             </div>
           </div>
@@ -818,13 +761,13 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
 
         {/* Error */}
         {error && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/80">
+          <div className="absolute inset-0 flex items-center justify-center bg-veil-heavy">
             <div className="text-center" data-controls>
               <p className="text-red-400 text-sm mb-3">{error}</p>
               <div className="flex gap-2 flex-wrap justify-center">
                 <button
                   onClick={(e) => { e.stopPropagation(); loadChannel(currentUrl); }}
-                  className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-md text-white text-sm transition-colors cursor-pointer"
+                  className="px-4 py-2 bg-control hover:bg-control-hover rounded-md text-white text-sm transition-colors cursor-pointer"
                 >
                   重试
                 </button>
@@ -861,7 +804,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
             </div>
             <button
               onClick={(e) => { e.stopPropagation(); onClose(); }}
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors cursor-pointer"
+              className="w-9 h-9 flex items-center justify-center rounded-full bg-veil hover:bg-veil-strong text-white transition-colors cursor-pointer"
             >
               <Icons.X size={18} />
             </button>
@@ -878,7 +821,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
             <div className="px-4 pt-2">
               <div
                 ref={progressRef}
-                className="group h-1 hover:h-2 bg-white/20 rounded-full cursor-pointer transition-all relative"
+                className="group h-1 hover:h-2 bg-control-hover rounded-full cursor-pointer transition-all relative"
                 onClick={(e) => { e.stopPropagation(); handleSeek(e); }}
               >
                 <div
@@ -895,7 +838,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
             {/* Play/Pause */}
             <button
               onClick={(e) => { e.stopPropagation(); togglePlay(); }}
-              className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 text-white transition-colors cursor-pointer"
+              className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-control text-white transition-colors cursor-pointer"
             >
               {isPlaying ? <Icons.Pause size={20} /> : <Icons.Play size={20} />}
             </button>
@@ -919,7 +862,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                     className={`px-2 py-0.5 text-2xs rounded transition-colors cursor-pointer ${
                       i === currentRouteIndex
                         ? 'bg-primary text-white'
-                        : 'bg-white/10 text-white/60 hover:bg-white/20'
+                        : 'bg-control text-white/60 hover:bg-control-hover'
                     }`}
                   >
                     线路{i + 1}
@@ -928,7 +871,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                 {hasMoreRoutes && (
                   <button
                     onClick={(e) => { e.stopPropagation(); setShowAllRoutes(!showAllRoutes); }}
-                    className="px-2 py-0.5 text-2xs rounded bg-white/5 text-white/40 hover:bg-white/10 hover:text-white/60 transition-colors cursor-pointer"
+                    className="px-2 py-0.5 text-2xs rounded bg-control-subtle text-white/40 hover:bg-control hover:text-white/60 transition-colors cursor-pointer"
                   >
                     {showAllRoutes ? '收起' : `+${routes.length - MAX_VISIBLE_ROUTES}`}
                   </button>
@@ -944,7 +887,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
             >
               <button
                 onClick={(e) => { e.stopPropagation(); toggleMute(); }}
-                className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 text-white transition-colors cursor-pointer"
+                className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-control text-white transition-colors cursor-pointer"
               >
                 <VolumeIcon size={18} />
               </button>
@@ -967,7 +910,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
             {/* Channel List */}
             <button
               onClick={(e) => { e.stopPropagation(); setShowSidebar(!showSidebar); }}
-              className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 text-white transition-colors cursor-pointer"
+              className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-control text-white transition-colors cursor-pointer"
             >
               <Icons.List size={18} />
             </button>
@@ -975,7 +918,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
             {/* Fullscreen */}
             <button
               onClick={(e) => { e.stopPropagation(); toggleFullscreen(); }}
-              className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 text-white transition-colors cursor-pointer"
+              className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-control text-white transition-colors cursor-pointer"
             >
               {isFullscreen ? <Icons.Minimize size={18} /> : <Icons.Maximize size={18} />}
             </button>
@@ -985,9 +928,9 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
 
       {/* Sidebar */}
       {showSidebar && (
-        <div data-sidebar className="w-72 bg-panel border-l border-white/10 overflow-y-auto shrink-0">
+        <div data-sidebar className="w-72 bg-panel border-l border-control-subtle overflow-y-auto shrink-0">
           <div className="sticky top-0 bg-panel z-10">
-            <div className="p-3 border-b border-white/10 flex items-center justify-between">
+            <div className="p-3 border-b border-control-subtle flex items-center justify-between">
               <h3 className="text-white text-sm font-medium">频道列表</h3>
               <button
                 onClick={(e) => { e.stopPropagation(); setShowSidebar(false); }}
@@ -996,7 +939,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                 <Icons.X size={16} />
               </button>
             </div>
-            <div className="px-3 py-2 border-b border-white/10">
+            <div className="px-3 py-2 border-b border-control-subtle">
               <div className="relative">
                 <Icons.Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-white/30" />
                 <input
@@ -1005,17 +948,17 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                   value={sidebarSearch}
                   onChange={(e) => setSidebarSearch(e.target.value)}
                   onClick={(e) => e.stopPropagation()}
-                  className="w-full pl-7 pr-2 py-1.5 bg-white/5 border border-white/10 rounded-md text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-white/20"
+                  className="w-full pl-7 pr-2 py-1.5 bg-control-subtle border border-control-subtle rounded-md text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-control"
                 />
                 {isSearching && (
                   <div className="absolute right-2.5 top-1/2 -translate-y-1/2">
-                    <div className="w-3 h-3 border border-white/30 border-t-white rounded-full animate-spin" />
+                    <div className="w-3 h-3 border border-control border-t-white rounded-full animate-spin" />
                   </div>
                 )}
               </div>
             </div>
             {(activeSource || channel.group) && (
-              <div className="px-3 py-2 border-b border-white/10">
+              <div className="px-3 py-2 border-b border-control-subtle">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span className="text-2xs uppercase tracking-brand text-white/30">当前</span>
                   {activeSource && (
@@ -1027,7 +970,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                       className={`px-2 py-1 rounded-full text-xs border transition-colors cursor-pointer ${
                         activeSourceId && expandedSources.has(activeSourceId)
                           ? 'bg-primary border-primary text-white'
-                          : 'bg-white/5 border-white/10 text-white/80 hover:bg-white/10'
+                          : 'bg-control-subtle border-control-subtle text-white/80 hover:bg-control'
                       }`}
                     >
                       源: {activeSource.name}
@@ -1042,7 +985,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                       className={`px-2 py-1 rounded-full text-xs border transition-colors cursor-pointer ${
                         expandedGroups.has(activeGroupKey)
                           ? 'bg-primary border-primary text-white'
-                          : 'bg-white/5 border-white/10 text-white/80 hover:bg-white/10'
+                          : 'bg-control-subtle border-control-subtle text-white/80 hover:bg-control'
                       }`}
                     >
                       标签: {channel.group}

@@ -7,6 +7,7 @@
     "build": "next build --webpack && node scripts/transpile-client-assets.mjs .next/static",
     "start": "node scripts/next-with-lan-access.mjs start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/**/*.test.ts",
     "pages:build": "next-on-pages && node scripts/transpile-client-assets.mjs .vercel/output/static/_next/static"
   },
@@ -37,7 +38,7 @@
     "postcss-preset-env": "^11.6.2",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
+    "typescript": "^5.9.3",
     "vercel": "^65.9.0"
   }
 }

@@ -37,7 +37,7 @@ export function PosterImage({ poster, title, progress }: PosterImageProps) {
                 </div>
             )}
             {/* Progress overlay */}
-            <div className="absolute bottom-0 left-0 right-0 h-1 bg-black/30">
+            <div className="absolute bottom-0 left-0 right-0 h-1 bg-veil-light">
                 <div
                     className="h-full bg-primary"
                     style={{ width: `${Math.min(100, progress)}%` }}

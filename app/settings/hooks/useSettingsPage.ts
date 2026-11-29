@@ -16,6 +16,7 @@ import {
     parseSourcesFromJson,
     fetchSourcesFromUrl
 } from '@/lib/utils/source-import-utils';
+import { clampDanmakuOpacity } from '@/lib/utils/settings-mode-utils';
 
 export function useSettingsPage() {
     const [sources, setSources] = useState<VideoSource[]>([]);
@@ -307,7 +308,7 @@ export function useSettingsPage() {
     };
 
     const handleDanmakuOpacityChange = (value: number) => {
-        const clamped = Math.max(0.1, Math.min(1, value));
+        const clamped = clampDanmakuOpacity(value);
         setDanmakuOpacity(clamped);
         const currentSettings = settingsStore.getSettings();
         settingsStore.saveSettings({

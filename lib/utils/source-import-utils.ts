@@ -3,6 +3,7 @@
  */
 
 import type { VideoSource, SourceSubscription } from '@/lib/types';
+import { buildProxyUrl } from './proxy-utils';
 
 /**
  * Simplified source format for import
@@ -120,7 +121,7 @@ export async function fetchSourcesFromUrl(
             throw directError;
         }
 
-        response = await fetch(`/api/proxy?url=${encodeURIComponent(url)}`, {
+        response = await fetch(buildProxyUrl(url), {
             headers,
             signal: init?.signal,
         });

@@ -6,6 +6,12 @@ import { usePlayerSettings } from '../hooks/usePlayerSettings';
 import { settingsStore, AdFilterMode } from '@/lib/store/settings-store';
 
 import { createPortal } from 'react-dom';
+import {
+  AD_FILTER_LABELS,
+  MenuDivider,
+  MenuSwitchRow,
+  WEB_FULLSCREEN_SIZE_LABELS,
+} from './DesktopMoreMenuParts';
 
 interface DesktopMoreMenuProps {
     showMoreMenu: boolean;
@@ -68,18 +74,6 @@ export function DesktopMoreMenu({
     const menuRef = React.useRef<HTMLDivElement>(null);
     const [menuPosition, setMenuPosition] = React.useState({ top: 0, left: 0, maxHeight: 'none', openUpward: false, align: 'right' as 'left' | 'right' });
     const [isAdFilterOpen, setAdFilterOpen] = React.useState(false);
-
-    const AD_FILTER_LABELS: Record<string, string> = {
-        off: '关闭',
-        keyword: '关键词',
-        heuristic: '智能(Beta)',
-        aggressive: '激进'
-    };
-    const WEB_FULLSCREEN_SIZE_LABELS: Record<'full' | 'large' | 'focused', string> = {
-        full: '铺满窗口',
-        large: '大窗模式',
-        focused: '聚焦影院',
-    };
 
     const [isFullscreen, setIsFullscreen] = React.useState(false);
 
@@ -283,7 +277,7 @@ export function DesktopMoreMenu({
                         right: `calc(100% - ${menuPosition.left}px + 10px)`,
                         left: 'auto'
                     } : {
-                        left: `${menuPosition.left + buttonRef.current?.offsetWidth! + 10}px`,
+                        left: `${menuPosition.left + (buttonRef.current?.offsetWidth ?? 0) + 10}px`,
                         right: 'auto'
                     }),
 
@@ -332,7 +326,7 @@ export function DesktopMoreMenu({
             )}
 
             {/* Divider */}
-            <div className="h-px bg-border my-1.5 sm:my-2" />
+            <MenuDivider />
 
             {/* Fullscreen Mode Selector */}
             <div className={`${isRotated ? 'px-2 py-1.5' : 'px-3 py-2 sm:px-4 sm:py-2.5'} flex items-center justify-between gap-4`}>
@@ -372,26 +366,13 @@ export function DesktopMoreMenu({
             </div>
 
             {/* Show Mode Indicator Switch */}
-            <div className={`${isRotated ? 'px-2 py-1.5' : 'px-3 py-2 sm:px-4 sm:py-2.5'} flex items-center justify-between gap-4`}>
-                <div className={`flex items-center gap-2 text-text ${isRotated ? 'text-xs' : 'text-xs sm:text-sm'}`}>
-                    <Icons.Zap size={isRotated ? 14 : 16} className="sm:w-icon sm:h-icon" />
-                    <span>模式指示器</span>
-                </div>
-                <button
-                    onClick={() => setShowModeIndicator(!showModeIndicator)}
-                    className={`relative rounded-full transition-all duration-300 cursor-pointer shrink-0 border border-white/20 ${showModeIndicator
-                        ? 'bg-primary shadow-primary-glow-sm'
-                        : 'bg-white/5 hover:bg-white/10'
-                        } ${isRotated ? 'w-6 h-3.5' : 'w-8 h-icon sm:w-10 sm:h-6'}`}
-                    aria-checked={showModeIndicator}
-                    role="switch"
-                >
-                    <span
-                        className={`absolute top-0.5 left-0.5 bg-white rounded-full transition-transform duration-300 shadow-dropdown ${isRotated ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5 sm:w-icon sm:h-icon'} ${showModeIndicator ? (isRotated ? 'translate-x-2.5' : 'translate-x-3.5 sm:translate-x-4.5') : 'translate-x-0'
-                            }`}
-                    />
-                </button>
-            </div>
+            <MenuSwitchRow
+                icon={Icons.Zap}
+                label="模式指示器"
+                checked={showModeIndicator}
+                isRotated={isRotated}
+                onChange={setShowModeIndicator}
+            />
 
             {/* Ad Filter Mode Selector */}
             <div className="px-3 py-2 sm:px-4 sm:py-2.5 flex items-center justify-between gap-4 sm:gap-6">
@@ -434,7 +415,7 @@ export function DesktopMoreMenu({
             </div>
 
             {/* Divider */}
-            <div className="h-px bg-border my-1.5 sm:my-2" />
+            <MenuDivider />
 
             {/* Danmaku Toggle */}
             <div className={`${isRotated ? 'px-2 py-1.5' : 'px-3 py-2 sm:px-4 sm:py-2.5'} flex items-center justify-between gap-4`}>
@@ -448,11 +429,11 @@ export function DesktopMoreMenu({
                 <button
                     onClick={() => danmakuApiUrl && setDanmakuEnabled(!danmakuEnabled)}
                     disabled={!danmakuApiUrl}
-                    className={`relative rounded-full transition-all duration-300 shrink-0 border border-white/20 ${!danmakuApiUrl
-                        ? 'bg-white/5 opacity-40 cursor-not-allowed'
+                    className={`relative rounded-full transition-all duration-300 shrink-0 border border-control ${!danmakuApiUrl
+                        ? 'bg-control-subtle opacity-40 cursor-not-allowed'
                         : danmakuEnabled
                             ? 'bg-primary shadow-primary-glow-sm cursor-pointer'
-                            : 'bg-white/5 hover:bg-white/10 cursor-pointer'
+                            : 'bg-control-subtle hover:bg-control cursor-pointer'
                         } ${isRotated ? 'w-6 h-3.5' : 'w-8 h-icon sm:w-10 sm:h-6'}`}
                     aria-checked={danmakuEnabled}
                     role="switch"
@@ -530,26 +511,13 @@ export function DesktopMoreMenu({
             )}
 
             {/* Auto Next Episode Switch */}
-            <div className={`${isRotated ? 'px-2 py-1.5' : 'px-3 py-2 sm:px-4 sm:py-2.5'} flex items-center justify-between gap-4`}>
-                <div className={`flex items-center gap-2 text-text ${isRotated ? 'text-xs' : 'text-xs sm:text-sm'}`}>
-                    <Icons.SkipForward size={isRotated ? 14 : 16} className="sm:w-icon sm:h-icon" />
-                    <span>自动下一集</span>
-                </div>
-                <button
-                    onClick={() => setAutoNextEpisode(!autoNextEpisode)}
-                    className={`relative rounded-full transition-all duration-300 cursor-pointer shrink-0 border border-white/20 ${autoNextEpisode
-                        ? 'bg-primary shadow-primary-glow-sm'
-                        : 'bg-white/5 hover:bg-white/10'
-                        } ${isRotated ? 'w-6 h-3.5' : 'w-8 h-icon sm:w-10 sm:h-6'}`}
-                    aria-checked={autoNextEpisode}
-                    role="switch"
-                >
-                    <span
-                        className={`absolute top-0.5 left-0.5 bg-white rounded-full transition-transform duration-300 shadow-dropdown ${isRotated ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5 sm:w-icon sm:h-icon'} ${autoNextEpisode ? (isRotated ? 'translate-x-2.5' : 'translate-x-3.5 sm:translate-x-4.5') : 'translate-x-0'
-                            }`}
-                    />
-                </button>
-            </div>
+            <MenuSwitchRow
+                icon={Icons.SkipForward}
+                label="自动下一集"
+                checked={autoNextEpisode}
+                isRotated={isRotated}
+                onChange={setAutoNextEpisode}
+            />
 
             {/* Skip Intro Switch */}
             <div className={`${isRotated ? 'px-2 py-1.5' : 'px-3 py-2 sm:px-4 sm:py-2.5'}`}>
@@ -560,9 +528,9 @@ export function DesktopMoreMenu({
                     </div>
                     <button
                         onClick={() => setAutoSkipIntro(!autoSkipIntro)}
-                        className={`relative rounded-full transition-all duration-300 cursor-pointer shrink-0 border border-white/20 ${autoSkipIntro
+                        className={`relative rounded-full transition-all duration-300 cursor-pointer shrink-0 border border-control ${autoSkipIntro
                             ? 'bg-primary shadow-primary-glow-sm'
-                            : 'bg-white/5 hover:bg-white/10'
+                            : 'bg-control-subtle hover:bg-control'
                             } ${isRotated ? 'w-6 h-3.5' : 'w-8 h-icon sm:w-10 sm:h-6'}`}
                         aria-checked={autoSkipIntro}
                         role="switch"
@@ -600,9 +568,9 @@ export function DesktopMoreMenu({
                     </div>
                     <button
                         onClick={() => setAutoSkipOutro(!autoSkipOutro)}
-                        className={`relative rounded-full transition-all duration-300 cursor-pointer shrink-0 border border-white/20 ${autoSkipOutro
+                        className={`relative rounded-full transition-all duration-300 cursor-pointer shrink-0 border border-control ${autoSkipOutro
                             ? 'bg-primary shadow-primary-glow-sm'
-                            : 'bg-white/5 hover:bg-white/10'
+                            : 'bg-control-subtle hover:bg-control'
                             } ${isRotated ? 'w-6 h-3.5' : 'w-8 h-icon sm:w-10 sm:h-6'}`}
                         aria-checked={autoSkipOutro}
                         role="switch"
@@ -640,7 +608,7 @@ export function DesktopMoreMenu({
                 onClick={handleToggle}
                 onMouseEnter={onMouseEnter}
                 onMouseLeave={onMouseLeave}
-                className="group flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-sm transition-all duration-300 hover:scale-110 active:scale-95"
+                className="group flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-veil hover:bg-veil-strong backdrop-blur-sm transition-all duration-300 hover:scale-110 active:scale-95"
                 aria-label="更多选项"
                 title="更多选项"
             >

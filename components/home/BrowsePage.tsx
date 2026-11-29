@@ -3,6 +3,7 @@
 import { Suspense } from 'react';
 import { AppShell } from '@/components/layout/AppShell';
 import { PageContainer } from '@/components/layout/PageContainer';
+import { Spinner } from '@/components/ui/Spinner';
 import { PopularFeatures, type PopularMode } from './PopularFeatures';
 import { useDirectPlay } from '@/lib/hooks/useDirectPlay';
 
@@ -43,7 +44,7 @@ function BrowseContent({ mode }: BrowsePageProps) {
 function BrowseFallback() {
   return (
     <div className="min-h-screen flex items-center justify-center">
-      <div className="animate-spin rounded-full h-16 w-16 border-4 border-primary border-t-transparent" />
+      <Spinner size="xl" label="加载中" />
     </div>
   );
 }

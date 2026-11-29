@@ -7,6 +7,7 @@
 
 import { Icons } from '@/components/ui/Icon';
 import { useRuntimeFeatures } from '@/components/RuntimeFeaturesProvider';
+import { OptionCard } from './OptionCard';
 import {
     type ProxyMode,
     DEFAULT_SEEK_STEP_SECONDS,
@@ -75,27 +76,19 @@ export function PlayerSettings({
                     <p className="text-sm text-text-secondary mb-4">
                         选择在桌面端点击播放器全屏按钮时的行为
                     </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <button
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <OptionCard
+                            label="系统全屏"
+                            description="进入浏览器原生全屏状态"
+                            selected={fullscreenType === 'native'}
                             onClick={() => onFullscreenTypeChange('native')}
-                            className={`px-4 py-3 rounded-2xl border text-left font-medium transition-all duration-200 cursor-pointer ${fullscreenType === 'native'
-                                ? 'bg-primary border-primary text-white shadow-primary-glow'
-                                : 'bg-surface border-border text-text hover:bg-primary/10'
-                                }`}
-                        >
-                            <div className="font-semibold">系统全屏</div>
-                            <div className="text-sm opacity-80 mt-1">进入浏览器原生全屏状态</div>
-                        </button>
-                        <button
+                        />
+                        <OptionCard
+                            label="网页全屏"
+                            description="播放器填满当前浏览器窗口"
+                            selected={fullscreenType === 'window'}
                             onClick={() => onFullscreenTypeChange('window')}
-                            className={`px-4 py-3 rounded-2xl border text-left font-medium transition-all duration-200 cursor-pointer ${fullscreenType === 'window'
-                                ? 'bg-primary border-primary text-white shadow-primary-glow'
-                                : 'bg-surface border-border text-text hover:bg-primary/10'
-                                }`}
-                        >
-                            <div className="font-semibold">网页全屏</div>
-                            <div className="text-sm opacity-80 mt-1">播放器填满当前浏览器窗口</div>
-                        </button>
+                        />
                     </div>
                 </div>
 
@@ -166,41 +159,29 @@ export function PlayerSettings({
                     </p>
                     {mediaProxyEnabled ? (
                         <div className="space-y-3">
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <button
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <OptionCard
+                                    label="智能重试 (推荐)"
+                                    description="直连优先，失败时尝试代理"
+                                    selected={effectiveProxyMode === 'retry'}
                                     onClick={() => onProxyModeChange('retry')}
-                                    className={`px-4 py-3 rounded-2xl border text-left font-medium transition-all duration-200 cursor-pointer ${effectiveProxyMode === 'retry'
-                                        ? 'bg-primary border-primary text-white shadow-primary-glow'
-                                        : 'bg-surface border-border text-text hover:bg-primary/10'
-                                        }`}
-                                >
-                                    <div className="font-semibold">智能重试 (推荐)</div>
-                                    <div className="text-sm opacity-80 mt-1">直连优先，失败时尝试代理</div>
-                                </button>
-                                <button
+                                />
+                                <OptionCard
+                                    label="仅直连"
+                                    description="不使用代理，失败则报错"
+                                    selected={effectiveProxyMode === 'none'}
                                     onClick={() => onProxyModeChange('none')}
-                                    className={`px-4 py-3 rounded-2xl border text-left font-medium transition-all duration-200 cursor-pointer ${effectiveProxyMode === 'none'
-                                        ? 'bg-primary border-primary text-white shadow-primary-glow'
-                                        : 'bg-surface border-border text-text hover:bg-primary/10'
-                                        }`}
-                                >
-                                    <div className="font-semibold">仅直连</div>
-                                    <div className="text-sm opacity-80 mt-1">不使用代理，失败则报错</div>
-                                </button>
-                                <button
+                                />
+                                <OptionCard
+                                    label="总是代理"
+                                    description="所有请求都通过代理转发"
+                                    selected={effectiveProxyMode === 'always'}
                                     onClick={() => onProxyModeChange('always')}
-                                    className={`px-4 py-3 rounded-2xl border text-left font-medium transition-all duration-200 cursor-pointer ${effectiveProxyMode === 'always'
-                                        ? 'bg-primary border-primary text-white shadow-primary-glow'
-                                        : 'bg-surface border-border text-text hover:bg-primary/10'
-                                        }`}
-                                >
-                                    <div className="font-semibold">总是代理</div>
-                                    <div className="text-sm opacity-80 mt-1">所有请求都通过代理转发</div>
-                                </button>
+                                />
                             </div>
                             <div className="rounded-2xl border border-border bg-surface/70 px-4 py-3">
                                 <div className="text-sm font-semibold text-text">内置代理端点</div>
-                                <code className="mt-1 block break-all rounded-lg bg-black/20 px-3 py-2 text-xs text-text">
+                                <code className="mt-1 block break-all rounded-lg bg-inset px-3 py-2 text-xs text-text">
                                     /api/proxy?url=&lt;encoded-video-url&gt;
                                 </code>
                                 <div className="mt-2 text-sm text-text-secondary">

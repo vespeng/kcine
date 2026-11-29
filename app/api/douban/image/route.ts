@@ -46,7 +46,6 @@ export async function GET(request: Request) {
         headers.set('Cache-Control', 'public, max-age=15720000, s-maxage=15720000');
 
         // Return the image stream directly
-        // @ts-ignore
         return new Response(imageResponse.body, {
             status: 200,
             headers,

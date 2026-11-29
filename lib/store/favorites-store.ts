@@ -5,6 +5,7 @@
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { useModeStore } from './mode-store';
 import type { FavoriteItem } from '@/lib/types';
 import { profiledKey } from '@/lib/utils/profile-storage';
 
@@ -125,7 +126,5 @@ export const usePremiumFavoritesStore = createFavoritesStore(profiledKey('kcine-
  * Helper hook to get the appropriate favorites store
  */
 export function useFavorites(isPremium = false) {
-    const normalStore = useFavoritesStore();
-    const premiumStore = usePremiumFavoritesStore();
-    return isPremium ? premiumStore : normalStore;
+    return useModeStore(isPremium ? usePremiumFavoritesStore : useFavoritesStore, state => state);
 }

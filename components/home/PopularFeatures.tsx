@@ -15,6 +15,7 @@
 import { useEffect, useState } from 'react';
 import { CategoryFilter, type TagGroup } from './CategoryFilter';
 import { MovieGrid } from './MovieGrid';
+import { Spinner } from '@/components/ui/Spinner';
 import { NoResults } from '@/components/search/NoResults';
 import { usePopularMovies } from './hooks/usePopularMovies';
 import { usePersonalizedRecommendations } from './hooks/usePersonalizedRecommendations';
@@ -127,7 +128,7 @@ export function PopularFeatures({
     return (
       <div className="flex justify-center py-20">
         <div className="flex flex-col items-center gap-3">
-          <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent"></div>
+          <Spinner size="lg" label="加载中" />
           <p className="text-sm text-text-secondary">加载中...</p>
         </div>
       </div>

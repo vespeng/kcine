@@ -6,6 +6,7 @@ import { AppShell } from '@/components/layout/AppShell';
 import { PageContainer } from '@/components/layout/PageContainer';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Icons } from '@/components/ui/Icon';
+import { Spinner } from '@/components/ui/Spinner';
 import { useHistory } from '@/lib/store/history-store';
 import { HistoryList } from './HistoryList';
 
@@ -102,7 +103,7 @@ export function HistoryPageContent({ isPremium = false }: HistoryPageContentProp
 export function HistoryPageFallback() {
   return (
     <div className="min-h-screen flex items-center justify-center">
-      <div className="animate-spin rounded-full h-16 w-16 border-4 border-primary border-t-transparent" />
+      <Spinner size="xl" label="加载中" />
     </div>
   );
 }

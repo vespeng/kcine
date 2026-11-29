@@ -8,17 +8,7 @@ import { useState } from 'react';
 import { useIPTVStore, type IPTVSource } from '@/lib/store/iptv-store';
 import { Icons } from '@/components/ui/Icon';
 import { hasPermission } from '@/lib/store/auth-store';
-
-const inputProps = {
-  spellCheck: false,
-  autoCorrect: 'off' as const,
-  autoCapitalize: 'off' as const,
-  autoComplete: 'off' as const,
-  'data-form-type': 'other',
-  'data-lpignore': 'true',
-  lang: 'en',
-  translate: 'no' as const,
-};
+import { inputProps } from '@/lib/ui/input-props';
 
 export function IPTVSourceManager() {
   const { sources, addSource, removeSource, updateSource, refreshSources, isLoading } = useIPTVStore();

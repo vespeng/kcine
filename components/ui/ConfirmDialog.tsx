@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { Button } from './Button';
 import { Card } from './Card';
+import { ModalBackdrop } from './ModalBackdrop';
 
 interface ConfirmDialogProps {
   isOpen: boolean;
@@ -71,12 +72,7 @@ export function ConfirmDialog({
 
   return (
     <>
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 z-backdrop bg-black/30 backdrop-blur-sm animate-fade-in"
-        onClick={onCancel}
-        aria-hidden="true"
-      />
+      <ModalBackdrop isOpen={isOpen} onClose={onCancel} />
 
       {/* Dialog */}
       <div

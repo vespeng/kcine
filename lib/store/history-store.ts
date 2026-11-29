@@ -5,6 +5,7 @@
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { useModeStore } from './mode-store';
 import type { VideoHistoryItem, Episode } from '@/lib/types';
 import { clearSegmentsForUrl, clearAllCache } from '@/lib/utils/cacheManager';
 import { profiledKey } from '@/lib/utils/profile-storage';
@@ -232,7 +233,5 @@ export const usePremiumHistoryStore = createHistoryStore(profiledKey('kcine-prem
  * Helper hook to get the appropriate history store
  */
 export function useHistory(isPremium = false) {
-  const normalStore = useHistoryStore();
-  const premiumStore = usePremiumHistoryStore();
-  return isPremium ? premiumStore : normalStore;
+  return useModeStore(isPremium ? usePremiumHistoryStore : useHistoryStore, state => state);
 }

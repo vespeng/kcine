@@ -8,6 +8,7 @@ import { NoResults } from '@/components/search/NoResults';
 import { StatusCard } from '@/components/ui/StatusCard';
 import { Button } from '@/components/ui/Button';
 import { Icons } from '@/components/ui/Icon';
+import { Spinner } from '@/components/ui/Spinner';
 import { FavoritesSidebar } from '@/components/favorites/FavoritesSidebar';
 import type { SourceBadge, Video } from '@/lib/types';
 
@@ -74,7 +75,7 @@ export function SearchPageLayout({
         {loading && hasSearched && results.length === 0 && (
           <div className="flex justify-center py-20">
             <div className="flex flex-col items-center gap-3">
-              <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent"></div>
+              <Spinner size="lg" label="加载中" />
               <p className="text-sm text-text-secondary">加载中...</p>
             </div>
           </div>

@@ -463,7 +463,7 @@ export function DesktopVideoPlayer({
             {/* Long Press 2x Speed Indicator - Only shown when long-press is active */}
             {isLongPressSpeed && isMobile && !isSwipeActive && (
               <div className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none">
-                <div className="flex h-28 w-28 flex-col items-center justify-center gap-1 rounded-full bg-black/60 px-3 py-3 text-center shadow-glow backdrop-blur-sm">
+                <div className="flex h-28 w-28 flex-col items-center justify-center gap-1 rounded-full bg-veil-strong px-3 py-3 text-center shadow-dropdown backdrop-blur-sm">
                   <span className="text-3xl font-bold text-white">2.0×</span>
                   <span className="text-2xs leading-3 text-white/80">长按倍速</span>
                 </div>
@@ -473,7 +473,7 @@ export function DesktopVideoPlayer({
             {/* Swipe Gesture Indicator - Volume/Brightness - Only shown when swipe is active */}
             {swipeState.isSwiping && isMobile && !isLongPressSpeed && (
               <div className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none">
-                <div className="flex h-28 w-28 flex-col items-center justify-center gap-1 rounded-full bg-black/60 px-3 py-3 text-center shadow-glow backdrop-blur-sm">
+                <div className="flex h-28 w-28 flex-col items-center justify-center gap-1 rounded-full bg-veil-strong px-3 py-3 text-center shadow-dropdown backdrop-blur-sm">
                   {swipeState.swipeSide === 'right' ? (
                     <>
                       <svg className="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -498,7 +498,7 @@ export function DesktopVideoPlayer({
             {/* Horizontal Swipe Seek Indicator - Only shown when swipe-to-seek is active */}
             {seekState.isSeeking && isMobile && !isLongPressSpeed && !swipeState.isSwiping && (
               <div className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none">
-                <div className="flex flex-col items-center gap-1 rounded-2xl bg-black/60 px-6 py-4 text-center shadow-glow backdrop-blur-sm">
+                <div className="flex flex-col items-center gap-1 rounded-2xl bg-veil-strong px-6 py-4 text-center shadow-dropdown backdrop-blur-sm">
                   <span className="text-2xl font-bold text-white">
                     {seekState.deltaSeconds >= 0 ? '+' : '-'}{Math.abs(seekState.deltaSeconds).toFixed(1)}秒
                   </span>

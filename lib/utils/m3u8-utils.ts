@@ -10,6 +10,7 @@ import {
     shouldFilterBlock,
     findDuplicateSignatureBlockIndices,
 } from './m3u8-ad-detector';
+import { unwrapProxyUrl } from './proxy-utils';
 
 const INTERSTITIAL_DATERANGE_MARKERS = [
     'class="com.apple.hls.interstitial"',
@@ -95,16 +96,7 @@ export function filterM3u8Ad(
     // Use keywords passed from AdKeywordsWrapper (already loaded from env/file)
     const normalizedKeywords = normalizeKeywords(customKeywords);
 
-    // Unwrap baseUrl if it's a proxy URL to get correct basePath and origin
-    let effectiveBaseUrl = baseUrl;
-    if (baseUrl.includes('/api/proxy?url=')) {
-        try {
-            const urlMatch = baseUrl.match(/[?&]url=([^&]+)/);
-            if (urlMatch && urlMatch[1]) {
-                effectiveBaseUrl = decodeURIComponent(urlMatch[1]);
-            }
-        } catch { /* ignore */ }
-    }
+    const effectiveBaseUrl = unwrapProxyUrl(baseUrl);
 
     const basePath = effectiveBaseUrl.substring(0, effectiveBaseUrl.lastIndexOf('/') + 1);
     let origin = '';

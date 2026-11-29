@@ -1,8 +1,9 @@
 import type { AppSettings } from './settings-store';
 import { profiledKey } from '@/lib/utils/profile-storage';
+import { STORAGE_KEYS } from '@/lib/utils/storage-keys';
 
-export const SEARCH_HISTORY_KEY = 'kcine-search-history';
-export const WATCH_HISTORY_KEY = 'kcine-watch-history';
+export const SEARCH_HISTORY_KEY = STORAGE_KEYS.searchHistory;
+export const WATCH_HISTORY_KEY = STORAGE_KEYS.history;
 
 export const sortOptions = {
     'default': '默认排序',

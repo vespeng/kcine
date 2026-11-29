@@ -107,6 +107,7 @@ export function NavbarSearch({
         <input
           ref={inputRef}
           type="text"
+          role="combobox"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={showDropdown}

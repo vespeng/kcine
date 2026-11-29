@@ -74,7 +74,7 @@ export function JsonImportTab() {
     <div className="space-y-4">
       <p className="text-xs text-text-secondary">
         粘贴 JSON 数组格式的视频源配置。格式：
-        <code className="block mt-1 px-2 py-1 bg-black/10 rounded text-2xs">
+        <code className="block mt-1 px-2 py-1 bg-inset rounded text-2xs">
           {'[{ "name": "...", "baseUrl": "..." }]'}
         </code>
       </p>

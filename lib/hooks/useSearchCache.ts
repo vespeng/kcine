@@ -1,4 +1,5 @@
 import { useRef, useCallback } from 'react';
+import { STORAGE_KEYS } from '@/lib/utils/storage-keys';
 
 interface SearchCache {
   query: string;
@@ -8,7 +9,7 @@ interface SearchCache {
 }
 
 // Single canonical cache key for the most recent search.
-const CACHE_KEY = 'kcine_search_cache';
+const CACHE_KEY = STORAGE_KEYS.searchCache;
 const CACHE_DURATION = 24 * 60 * 60 * 1000; // 24 hours
 
 const MAX_CACHED_RESULTS = 300;

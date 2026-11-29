@@ -5,6 +5,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { parseM3U, groupChannelsByName, extractPlaylistReferences, type M3UChannel } from '@/lib/utils/m3u-parser';
+import { buildIPTVPlaylistProxyUrl } from '@/lib/utils/proxy-utils';
 
 export interface IPTVSource {
   id: string;
@@ -57,13 +58,6 @@ async function fetchWithConcurrencyLimit<T>(
   return results;
 }
 
-function buildIPTVProxyUrl(url: string, ua?: string, referer?: string): string {
-  const params = new URLSearchParams({ url });
-  if (ua) params.set('ua', ua);
-  if (referer) params.set('referer', referer);
-  return `/api/iptv?${params.toString()}`;
-}
-
 async function loadPlaylistChannels(
   rootSource: IPTVSource,
   target: { name: string; url: string; httpUserAgent?: string; httpReferrer?: string },
@@ -77,7 +71,7 @@ async function loadPlaylistChannels(
   visited.add(target.url);
 
   try {
-    const res = await fetch(buildIPTVProxyUrl(target.url, target.httpUserAgent, target.httpReferrer));
+    const res = await fetch(buildIPTVPlaylistProxyUrl(target.url, target.httpUserAgent, target.httpReferrer));
     if (!res.ok) {
       return { channels: [], groups: [] };
     }

@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { AutoSync } from '@/components/AutoSync'; // <-- importing the auto-sync component
-import { SiteIconProvider } from '@/components/SiteIconProvider';
-import { SiteInfoProvider } from '@/components/SiteInfoProvider';
+import { SiteBrandingProvider } from '@/components/SiteBrandingProvider';
 import { TVProvider } from "@/lib/contexts/TVContext";
 import { TVNavigationInitializer } from "@/components/TVNavigationInitializer";
 import { Analytics } from "@vercel/analytics/react";
@@ -101,8 +100,7 @@ export default async function RootLayout({
         className="antialiased"
         suppressHydrationWarning
       >
-        <SiteIconProvider iconSrc={siteIconSrc}>
-          <SiteInfoProvider name={siteConfig.name}>
+        <SiteBrandingProvider iconSrc={siteIconSrc} name={siteConfig.name}>
           <ThemeProvider>
             <RuntimeFeaturesProvider initialFeatures={runtimeFeatures}>
               <LocaleProvider />
@@ -130,8 +128,7 @@ export default async function RootLayout({
               <ServiceWorkerRegister />
             </RuntimeFeaturesProvider>
           </ThemeProvider>
-          </SiteInfoProvider>
-        </SiteIconProvider>
+        </SiteBrandingProvider>
 
         {/* ARIA Live Region for Screen Reader Announcements */}
         <div

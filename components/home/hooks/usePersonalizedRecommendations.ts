@@ -5,6 +5,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useHistoryStore, usePremiumHistoryStore } from '@/lib/store/history-store';
+import { useModeStore } from '@/lib/store/mode-store';
 import { useInfiniteScroll } from '@/lib/hooks/useInfiniteScroll';
 import { fetchTmdbSubjects } from '@/lib/utils/tmdb-client';
 import { fetchDoubanSubjects } from '@/lib/utils/douban-client';
@@ -25,9 +26,10 @@ const ITEMS_PER_PAGE = 18; // How many to fetch per query per page
 const MAX_ROUNDS = 8; // Max times to regenerate queries before giving up
 
 export function usePersonalizedRecommendations(isPremium = false) {
-  const normalHistory = useHistoryStore();
-  const premiumHistory = usePremiumHistoryStore();
-  const { viewingHistory } = isPremium ? premiumHistory : normalHistory;
+  const { viewingHistory } = useModeStore(
+    isPremium ? usePremiumHistoryStore : useHistoryStore,
+    state => state
+  );
 
   const [movies, setMovies] = useState<InterleavedMovie[]>([]);
   const [loading, setLoading] = useState(false);
@@ -129,7 +131,7 @@ export function usePersonalizedRecommendations(isPremium = false) {
     });
 
     return () => { cancelled = true; };
-  }, [viewingHistory.length, fetchPage]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [viewingHistory.length, fetchPage]);  
 
   // Load more via infinite scroll
   const handleLoadMore = useCallback(async (nextPage: number) => {

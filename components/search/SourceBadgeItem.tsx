@@ -64,7 +64,7 @@ export function SourceBadgeItem({
       <span className={`
         px-2 py-0.5 rounded-full text-xs font-semibold
         ${isSelected
-          ? 'bg-white/20 text-white'
+          ? 'bg-control-hover text-white'
           : 'bg-primary/10 text-primary'
         }
       `}>

@@ -1,38 +1,47 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { getPlayerControlFlags } from '@/lib/ui/player-controls';
 
-const projectRoot = process.cwd();
+const baseInput = {
+  isPiPSupported: false,
+  isAirPlaySupported: false,
+  isCastAvailable: false,
+  isWebFullscreen: false,
+  isNativeFullscreen: false,
+};
 
-test('narrow player controls reserve space for both fullscreen actions', () => {
-  const controls = readFileSync(
-    join(projectRoot, 'components/player/desktop/DesktopControls.tsx'),
-    'utf8',
-  );
-  const leftControls = readFileSync(
-    join(projectRoot, 'components/player/desktop/DesktopLeftControls.tsx'),
-    'utf8',
-  );
-  const rightControls = readFileSync(
-    join(projectRoot, 'components/player/desktop/DesktopRightControls.tsx'),
-    'utf8',
-  );
-  const styles = readFileSync(
-    join(projectRoot, 'app/styles/video-player.css'),
-    'utf8',
-  );
+test('both fullscreen actions stay available when optional controls are hidden', () => {
+  const flags = getPlayerControlFlags(baseInput);
 
-  assert.match(controls, /player-controls-row flex min-w-0/);
-  assert.match(leftControls, /player-controls-left flex min-w-0 flex-1/);
-  assert.match(leftControls, /player-volume-control/);
-  assert.match(leftControls, /player-duration-display/);
-  assert.match(rightControls, /player-controls-right[^\n]*shrink-0/);
-  assert.match(rightControls, /onClick=\{onToggleWebFullscreen\}/);
-  assert.match(rightControls, /onClick=\{onToggleNativeFullscreen\}/);
+  assert.equal(flags.showPictureInPicture, false);
+  assert.equal(flags.showAirPlay, false);
+  assert.equal(flags.showCast, false);
+  assert.equal(flags.showWebFullscreen, true);
+  assert.equal(flags.showNativeFullscreen, true);
+});
 
-  assert.match(styles, /\.kcine-container\s*\{\s*container-type:\s*inline-size;/);
-  assert.match(styles, /@container \(max-width: 36rem\)[\s\S]*?\.player-volume-control\s*\{\s*display:\s*none;/);
-  assert.match(styles, /@container \(max-width: 36rem\)[\s\S]*?\.player-controls-right\s*\{[\s\S]*?flex:\s*0 0 auto;/);
-  assert.match(styles, /@container \(max-width: 24rem\)[\s\S]*?\.player-duration-display\s*\{\s*display:\s*none;/);
+test('optional controls follow capability flags', () => {
+  const flags = getPlayerControlFlags({
+    ...baseInput,
+    isPiPSupported: true,
+    isAirPlaySupported: true,
+    isCastAvailable: true,
+  });
+
+  assert.equal(flags.showPictureInPicture, true);
+  assert.equal(flags.showAirPlay, true);
+  assert.equal(flags.showCast, true);
+});
+
+test('fullscreen labels reflect the active state', () => {
+  const flags = getPlayerControlFlags({
+    ...baseInput,
+    isWebFullscreen: true,
+    isNativeFullscreen: true,
+  });
+
+  assert.equal(flags.webFullscreenLabel, '退出网页全屏');
+  assert.equal(flags.webFullscreenTitle, '退出网页全屏 (W)');
+  assert.equal(flags.nativeFullscreenLabel, '退出系统全屏');
+  assert.equal(flags.nativeFullscreenTitle, '退出系统全屏 (F)');
 });

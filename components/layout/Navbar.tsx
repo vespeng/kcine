@@ -6,8 +6,9 @@ import { LogOut } from 'lucide-react';
 import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 import { SiteLogo } from '@/components/SiteLogo';
 import { Icons } from '@/components/ui/Icon';
-import { useSiteInfo } from '@/components/SiteInfoProvider';
+import { useSiteInfo } from '@/components/SiteBrandingProvider';
 import { clearSession, getSession } from '@/lib/store/auth-store';
+import { getNavbarActions } from '@/lib/ui/navbar-actions';
 import { NavbarSearch, type NavbarSearchConfig } from './NavbarSearch';
 
 interface NavbarProps {
@@ -23,15 +24,15 @@ interface NavbarProps {
 }
 
 export function Navbar({ onReset, isPremiumMode = false, search, showSearch = true, onMenuClick }: NavbarProps) {
-    const settingsHref = isPremiumMode ? '/premium/settings' : '/settings';
-    const favoritesHref = isPremiumMode ? '/premium/favorites' : '/favorites';
-    const historyHref = isPremiumMode ? '/premium/history' : '/history';
     const siteInfo = useSiteInfo();
     // 登录态在客户端读取（localStorage），首帧置空避免 SSR 水合不一致
     const [loggedIn, setLoggedIn] = useState(false);
     useEffect(() => {
         setLoggedIn(!!getSession());
     }, []);
+
+    const actions = getNavbarActions(isPremiumMode, loggedIn);
+    const { settingsHref, favoritesHref, historyHref } = actions;
 
     const handleLogout = async () => {
         try {
@@ -62,7 +63,7 @@ export function Navbar({ onReset, isPremiumMode = false, search, showSearch = tr
                                 </button>
                             )}
                             <Link
-                                href={isPremiumMode ? '/premium' : '/'}
+                                href={actions.homeHref}
                                 className="flex items-center gap-2 md:gap-3 hover:opacity-80 transition-opacity cursor-pointer min-w-0"
                                 onClick={onReset}
                                 data-focusable
@@ -110,9 +111,9 @@ export function Navbar({ onReset, isPremiumMode = false, search, showSearch = tr
                                 </svg>
                             </Link>
                             {/* Theme switcher is hidden in premium mode (theme is forced to dark) */}
-                            {!isPremiumMode && <ThemeSwitcher />}
+                            {actions.showThemeSwitcher && <ThemeSwitcher />}
                             {/* Logout button: only shown when a session exists */}
-                            {loggedIn && (
+                            {actions.showLogout && (
                                 <button
                                     type="button"
                                     onClick={handleLogout}

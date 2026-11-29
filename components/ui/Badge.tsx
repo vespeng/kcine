@@ -48,7 +48,6 @@ const BadgeComponent = memo(function Badge({
   );
 });
 
-// Export both named and default for compatibility
 export const Badge = BadgeComponent;
 
 

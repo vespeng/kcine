@@ -108,7 +108,7 @@ export function HeroCarousel({ onMovieClick }: HeroCarouselProps) {
             />
             <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 flex flex-col items-start gap-2 text-left">
-              <span className="px-2 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-2xs text-white">
+              <span className="px-2 py-1 rounded-full bg-veil-mid backdrop-blur-md border border-control text-2xs text-white">
                 {item.type === 'movie' ? '电影' : '剧集'}
               </span>
               <h2 className="text-xl md:text-xxl font-bold text-white line-clamp-1">{item.title}</h2>
@@ -128,7 +128,7 @@ export function HeroCarousel({ onMovieClick }: HeroCarouselProps) {
         type="button"
         onClick={() => setActive((prev) => (prev - 1 + items.length) % items.length)}
         aria-label="上一张"
-        className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 hidden sm:flex items-center justify-center rounded-full bg-black/40 backdrop-blur-md text-white opacity-0 group-hover:opacity-100 hover:bg-black/60 transition-opacity duration-250 z-10 cursor-pointer"
+        className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 hidden sm:flex items-center justify-center rounded-full bg-veil backdrop-blur-md text-white opacity-0 group-hover:opacity-100 hover:bg-veil-strong transition-opacity duration-250 z-10 cursor-pointer"
       >
         <Icons.ChevronLeft size={20} />
       </button>
@@ -136,7 +136,7 @@ export function HeroCarousel({ onMovieClick }: HeroCarouselProps) {
         type="button"
         onClick={() => setActive((prev) => (prev + 1) % items.length)}
         aria-label="下一张"
-        className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 hidden sm:flex items-center justify-center rounded-full bg-black/40 backdrop-blur-md text-white opacity-0 group-hover:opacity-100 hover:bg-black/60 transition-opacity duration-250 z-10 cursor-pointer"
+        className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 hidden sm:flex items-center justify-center rounded-full bg-veil backdrop-blur-md text-white opacity-0 group-hover:opacity-100 hover:bg-veil-strong transition-opacity duration-250 z-10 cursor-pointer"
       >
         <Icons.ChevronLeft size={20} className="rotate-180" />
       </button>
@@ -150,7 +150,7 @@ export function HeroCarousel({ onMovieClick }: HeroCarouselProps) {
             onClick={() => setActive(index)}
             aria-label={`切换到第 ${index + 1} 张`}
             className={`h-2 rounded-full transition-all duration-250 cursor-pointer ${
-              index === active ? 'w-6 bg-primary' : 'w-2 bg-white/50 hover:bg-white/80'
+              index === active ? 'w-6 bg-primary' : 'w-2 bg-on-image hover:bg-on-image-strong'
             }`}
           />
         ))}

@@ -191,8 +191,9 @@ img {
     transform: translateZ(0);
 }
 
+body.scrolling,
 body.scrolling * {
-    pointer-events: none !important;
+    pointer-events: none;
 }
 
 .group:hover img,
@@ -226,11 +227,11 @@ body.tv-mode [data-focusable] {
 }
 
 body.tv-mode [class*="grid"] {
-    gap: 1.25rem;
+    gap: 1.5rem;
 }
 
 body.tv-mode [class*="gap-3"] {
-    gap: 1.25rem;
+    gap: 1.5rem;
 }
 
 body.tv-mode [class*="gap-4"] {

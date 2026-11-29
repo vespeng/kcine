@@ -7,6 +7,7 @@ import { PremiumContent } from '@/components/premium/PremiumContent';
 import { PremiumSourcesProvider } from '@/components/premium/PremiumSourcesProvider';
 import { PremiumPasswordGate } from '@/components/PremiumPasswordGate';
 import { usePremiumTheme } from '@/lib/hooks/usePremiumTheme';
+import { Spinner } from '@/components/ui/Spinner';
 
 function PremiumHomePage() {
     const {
@@ -42,7 +43,7 @@ export default function PremiumPage() {
     return (
         <Suspense fallback={
             <div className="min-h-screen flex items-center justify-center">
-                <div className="animate-spin rounded-full h-16 w-16 border-4 border-primary border-t-transparent"></div>
+                <Spinner size="xl" label="加载中" />
             </div>
         }>
             <PremiumPasswordGate>

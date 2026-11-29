@@ -74,7 +74,7 @@ export function LinkImportTab({ onImport }: LinkImportTabProps) {
                         className="px-6 py-2 rounded-2xl bg-primary text-white font-medium hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed shadow-card transition-all min-w-cta flex items-center justify-center"
                     >
                         {loading ? (
-                            <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                            <div className="w-5 h-5 border-2 border-control border-t-white rounded-full animate-spin" />
                         ) : (
                             '获取'
                         )}

@@ -50,7 +50,7 @@ export interface AppSettings {
   skipOutroSeconds: number;
   seekStepSeconds: number;
   showModeIndicator: boolean; // Show '直连模式'/'代理模式' badge on player
-  adFilter: boolean; // Filter ad tags from m3u8 (legacy, kept for compatibility)
+  adFilter: boolean;
   adFilterMode: AdFilterMode; // 'off' | 'keyword' | 'heuristic' | 'aggressive'
   adKeywords: string[]; // Dynamically loaded ad keywords
   // Search & Display settings
@@ -71,9 +71,10 @@ export interface AppSettings {
   blockedCategories: string[]; // Category keywords to hide from search results (e.g. '伦理')
 }
 
-import { exportSettings, importSettings, SEARCH_HISTORY_KEY, WATCH_HISTORY_KEY } from './settings-helpers';
+import { exportSettings, importSettings } from './settings-helpers';
+import { RESET_KEY_PREFIXES, STORAGE_KEYS, removeKeysByPrefixes } from '@/lib/utils/storage-keys';
 
-const SETTINGS_KEY = 'kcine-settings';
+const SETTINGS_KEY = STORAGE_KEYS.settings;
 
 export const getDefaultSources = (): VideoSource[] => DEFAULT_SOURCES;
 export const getDefaultPremiumSources = (): VideoSource[] => PREMIUM_SOURCES;
@@ -317,20 +318,7 @@ export const settingsStore = {
 
   resetToDefaults(): void {
     if (typeof window !== 'undefined') {
-      localStorage.removeItem(SETTINGS_KEY);
-      localStorage.removeItem(SEARCH_HISTORY_KEY);
-      localStorage.removeItem(WATCH_HISTORY_KEY);
-
-      // Caches that used to survive a reset and keep stale/broken state
-      localStorage.removeItem('kcine_search_cache');
-      localStorage.removeItem('kcine_popular_cache');
-      localStorage.removeItem('kcine-config-synced-at');
-      localStorage.removeItem('kcine-subscription-sync-version');
-      for (const key of Object.keys(localStorage)) {
-        if (key.startsWith('kcine_custom_tags_')) {
-          localStorage.removeItem(key);
-        }
-      }
+      removeKeysByPrefixes(localStorage, RESET_KEY_PREFIXES);
 
       // Clear all cookies
       document.cookie.split(";").forEach((c) => {

@@ -5,7 +5,7 @@
 @import './styles/effects.css';
 @import "./styles/video-player.css";
 
-/* 设计 Token 唯一来源，规范见 STYLE_GUIDE.md */
+/* 设计 Token 唯一来源，规范见 docs/DESIGN_TOKENS.md */
 @theme inline {
   /* 颜色 */
   --color-primary-light: #7cc6ff; /* Logo 渐变亮端 */
@@ -33,6 +33,20 @@
 
   --color-border: var(--glass-border);
   --color-bg: var(--bg-color); /* 亮 #f2f4f7 / 暗 #121212 */
+
+  --color-control-subtle: rgba(255,255,255,0.05); /* 深色面板弱控件底 */
+  --color-control: rgba(255,255,255,0.1); /* 深色面板控件底 */
+  --color-control-hover: rgba(255,255,255,0.2); /* 深色面板控件悬停或选中底 */
+  --color-control-border-subtle: rgba(255,255,255,0.1); /* 深色面板弱分隔线 */
+  --color-control-border: rgba(255,255,255,0.2); /* 深色面板控件边框 */
+  --color-on-image: rgba(255,255,255,0.5); /* 图片上的次级元素 */
+  --color-on-image-strong: rgba(255,255,255,0.8); /* 图片上的强调元素 */
+  --color-inset: rgba(0,0,0,0.2); /* 内嵌代码块与 Logo 底 */
+  --color-veil-light: rgba(0,0,0,0.3); /* 浅遮罩 */
+  --color-veil: rgba(0,0,0,0.4); /* 标准遮罩 */
+  --color-veil-mid: rgba(0,0,0,0.5); /* 中等遮罩 */
+  --color-veil-strong: rgba(0,0,0,0.6); /* 深遮罩 */
+  --color-veil-heavy: rgba(0,0,0,0.8); /* 重遮罩 */
 
   /* 最大宽度 */
   --container-sidebar: 420px; /* 侧滑抽屉（收藏/观看历史） */
@@ -130,12 +144,8 @@
   --shadow-card: var(--shadow-sm); /* 随主题切换阴影浓度 */
   --shadow-overlay: var(--shadow-md);
   --shadow-dropdown: 0 2px 4px rgba(0, 0, 0, 0.4); /* 深色浮层固定深投影 */
-  --shadow-soft: 0 4px 8px var(--shadow-color); /* 卡片悬停浅投影 */
-  --shadow-card-hover: 0 8px 24px var(--shadow-color); /* 卡片悬停投影 */
   --shadow-primary-glow: 0 4px 12px rgba(var(--accent-color-rgb), 0.3); /* 主色柔光（选中/强调） */
   --shadow-primary-glow-sm: 0 2px 8px rgba(var(--accent-color-rgb), 0.25); /* 主色小柔光 */
-  --shadow-glow: 0 0 24px rgba(0, 0, 0, 0.35); /* 深色表面环境光晕 */
-  --shadow-elevated: 0 10px 30px rgba(0, 0, 0, 0.3); /* 深色表面悬浮投影 */
 
   /* 层级 */
   --z-index-danmaku: 5; /* 弹幕画布（播放器内部局部层级） */

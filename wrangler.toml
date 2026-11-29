@@ -1,6 +1,6 @@
 # Cloudflare Pages Wrangler Configuration
-# This file provides compatibility settings for Cloudflare Pages deployment.
-# It ensures nodejs_compat is always set, so users don't need to configure it manually.
+# 该文件仅提供 Pages 运行时兼容配置，部署产物由 pnpm pages:build 生成到 .vercel/output/static。
+# nodejs_compat 由该文件固定开启，无需在 Cloudflare 控制台手动配置。
 
 name = "kcine"
 compatibility_date = "2026-08-05"

@@ -4,6 +4,8 @@
 
 import { MovieCard } from './MovieCard';
 import { Icons } from '@/components/ui/Icon';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { Spinner } from '@/components/ui/Spinner';
 import type { MediaItem } from '@/lib/types';
 
 interface MovieGridProps {
@@ -58,7 +60,7 @@ function MovieGridLoading() {
   return (
     <div className="flex justify-center py-12">
       <div className="flex flex-col items-center gap-3">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent"></div>
+        <Spinner size="lg" label="加载中" />
         <p className="text-sm text-text-secondary">加载中...</p>
       </div>
     </div>
@@ -74,10 +76,5 @@ function MovieGridNoMore() {
 }
 
 function MovieGridEmpty() {
-  return (
-    <div className="text-center py-20">
-      <Icons.Film size={64} className="text-text-secondary mx-auto mb-4" />
-      <p className="text-text-secondary">暂无内容</p>
-    </div>
-  );
+  return <EmptyState icon={Icons.Film} title="暂无内容" size="lg" className="py-20" />;
 }

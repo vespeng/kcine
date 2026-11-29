@@ -1,8 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useSiteIcon } from '@/components/SiteIconProvider';
-import { useSiteInfo } from '@/components/SiteInfoProvider';
+import { useSiteIcon, useSiteInfo } from '@/components/SiteBrandingProvider';
 import { useTheme } from '@/components/ThemeProvider';
 
 const DEFAULT_LOGO_PATH = '/logo.svg';

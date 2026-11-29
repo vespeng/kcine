@@ -10,6 +10,7 @@ import {
 } from '@/lib/store/settings-store';
 import { premiumModeSettingsStore, type ModeSettings } from '@/lib/store/premium-mode-settings';
 import type { VideoSource } from '@/lib/types';
+import { clampDanmakuOpacity } from '@/lib/utils/settings-mode-utils';
 
 export function usePremiumSettingsPage() {
     const [premiumSources, setPremiumSources] = useState<VideoSource[]>([]);
@@ -36,14 +37,15 @@ export function usePremiumSettingsPage() {
     const [blockedCategories, setBlockedCategories] = useState<string[]>([]);
 
     useEffect(() => {
-        const syncFromStores = () => {
+        const syncGlobalSettings = () => {
             const settings = settingsStore.getSettings();
-            const modeSettings = premiumModeSettingsStore.getSettings();
-
             setPremiumSources(settings.premiumSources || []);
             setLocale(settings.locale);
             setBlockedCategories(settings.blockedCategories || []);
+        };
 
+        const syncModeSettings = () => {
+            const modeSettings = premiumModeSettingsStore.getSettings();
             setRealtimeLatency(modeSettings.realtimeLatency);
             setSearchDisplayMode(modeSettings.searchDisplayMode);
             setFullscreenType(modeSettings.fullscreenType);
@@ -56,9 +58,10 @@ export function usePremiumSettingsPage() {
             setDanmakuDisplayArea(modeSettings.danmakuDisplayArea);
         };
 
-        syncFromStores();
-        const unsubscribeSettings = settingsStore.subscribe(syncFromStores);
-        const unsubscribePremiumSettings = premiumModeSettingsStore.subscribe(syncFromStores);
+        syncGlobalSettings();
+        syncModeSettings();
+        const unsubscribeSettings = settingsStore.subscribe(syncGlobalSettings);
+        const unsubscribePremiumSettings = premiumModeSettingsStore.subscribe(syncModeSettings);
 
         return () => {
             unsubscribeSettings();
@@ -152,7 +155,7 @@ export function usePremiumSettingsPage() {
     };
 
     const handleDanmakuOpacityChange = (value: number) => {
-        const clamped = Math.max(0.1, Math.min(1, value));
+        const clamped = clampDanmakuOpacity(value);
         setDanmakuOpacity(clamped);
         savePremiumModeSetting({ danmakuOpacity: clamped });
     };

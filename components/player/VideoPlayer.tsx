@@ -7,6 +7,7 @@ import { CustomVideoPlayer } from './CustomVideoPlayer';
 import { VideoPlayerError } from './VideoPlayerError';
 import { VideoPlayerEmpty } from './VideoPlayerEmpty';
 import { usePlayerSettings } from './hooks/usePlayerSettings';
+import { buildProxyUrl } from '@/lib/utils/proxy-utils';
 
 interface VideoPlayerProps {
   playUrl: string;
@@ -172,7 +173,7 @@ export function VideoPlayer({
   };
 
   const finalPlayUrl = effectiveUseProxy
-    ? `/api/proxy?url=${encodeURIComponent(playUrl)}&retry=${retryCount}` // Add retry param to force fresh request
+    ? buildProxyUrl(playUrl, '', { retry: String(retryCount) })
     : playUrl;
 
   if (!playUrl) {

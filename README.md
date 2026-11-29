@@ -58,6 +58,24 @@
 - **跨设备同步**：基于 Redis 的配置同步（可选）
 - **移动端手势**：长按倍速播放、双击播放/暂停、滑动快进快退、屏幕亮度及音量控制
 
+## 本地开发
+
+```bash
+pnpm install
+pnpm dev
+```
+
+提交前校验：
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+```
+
+项目规范文档位于 `docs/` 目录，包含协作约束、贡献流程、TypeScript 规范及样式规范。
+
 ## 快速部署
 
 ### Docker 部署（推荐）
@@ -80,16 +98,16 @@ docker run -d -p 3000:3000 \
 ```bash
 git clone https://github.com/vespeng/kcine.git
 cd kcine
-npm install
-npm run build
-npm start
+pnpm install
+pnpm build
+pnpm start
 ```
 
 ### Vercel / Cloudflare 托管部署
 
 > 注意：托管模式会禁用外部媒体代理和 IPTV 流中继，仅支持直连播放。完整功能请使用 Docker 或 Node.js 自托管。
 
-1. 本地构建：`npm install && npm run pages:build`
+1. 本地构建：`pnpm install && pnpm pages:build`
 2. 上传 `.vercel/output/static` 目录（不要上传源码或 .next 目录）
 
 ## 环境变量配置
@@ -132,6 +150,7 @@ npm start
 | `PORT` | 应用端口 | `3000` |
 | `ALLOW_LAN_ACCESS` | 允许局域网访问 | `false` |
 | `PERSIST_SESSION` | 持久化登录会话 | `true` |
+| `KCINE_ALLOW_INVALID_TLS` | 允许源站无效 TLS 证书，仅用于自托管兼容旧源 | `false` |
 
 ## 视频源 JSON 格式
 
@@ -174,7 +193,7 @@ docker run -d -p 3000:3000 --name kcine vespeng/kcine:latest
 
 ```bash
 git pull origin main
-npm install && npm run build && npm start
+pnpm install && pnpm build && pnpm start
 ```
 
 ### Vercel / Cloudflare

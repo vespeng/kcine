@@ -6,7 +6,9 @@ import { VideoPlayer } from '@/components/player/VideoPlayer';
 import { VideoMetadata } from '@/components/player/VideoMetadata';
 import { EpisodeList } from '@/components/player/EpisodeList';
 import { PlayerError } from '@/components/player/PlayerError';
-import { SourceInfo } from '@/components/player/EpisodeList';
+import { PlayerLoading } from '@/components/player/PlayerLoading';
+import { PlayerFavoriteAction } from '@/components/player/PlayerFavoriteAction';
+import type { SourceInfo } from '@/components/player/source-types';
 import type { VideoSource } from '@/lib/types';
 import type { VideoResolutionInfo } from '@/components/player/hooks/useVideoResolution';
 import { useResolutionProbe } from '@/lib/hooks/useResolutionProbe';
@@ -14,16 +16,15 @@ import { setCachedResolution } from '@/lib/player/resolution-cache';
 import { useVideoPlayer } from '@/lib/hooks/useVideoPlayer';
 import { useHistory } from '@/lib/store/history-store';
 import { FavoritesSidebar } from '@/components/favorites/FavoritesSidebar';
-import { FavoriteButton } from '@/components/favorites/FavoriteButton';
 import { AppShell } from '@/components/layout/AppShell';
 import { settingsStore } from '@/lib/store/settings-store';
 import { premiumModeSettingsStore } from '@/lib/store/premium-mode-settings';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { PageContainer } from '@/components/layout/PageContainer';
+import { Spinner } from '@/components/ui/Spinner';
 import { getSourceName } from '@/lib/utils/source-names';
 import { retrieveGroupedSources, storeGroupedSources } from '@/lib/utils/grouped-sources-cache';
-import { traditionalToSimplified } from '@/lib/utils/chinese-convert';
-import { parseVideoTitle } from '@/lib/utils/video';
+import { normalizeTitleText, parseVideoTitle } from '@/lib/utils/video';
 import { usePremiumTheme } from '@/lib/hooks/usePremiumTheme';
 
 function PlayerContent() {
@@ -219,7 +220,7 @@ function PlayerContent() {
         const decoder = new TextDecoder();
         let buffer = '';
         const found: SourceInfo[] = [];
-        const normalizedTitle = traditionalToSimplified(title).toLowerCase().replace(/\s+/g, '');
+        const normalizedTitle = normalizeTitleText(title);
 
         while (true) {
           const { done, value } = await reader.read();
@@ -244,8 +245,8 @@ function PlayerContent() {
                   type_name?: string;
                   vod_remarks?: string;
                 }) => {
-                  const rawName = traditionalToSimplified(v.vod_name || '').toLowerCase().replace(/\s+/g, '');
-                  const cleanName = traditionalToSimplified(parseVideoTitle(v.vod_name || '').cleanTitle).toLowerCase().replace(/\s+/g, '');
+                  const rawName = normalizeTitleText(v.vod_name || '');
+                  const cleanName = normalizeTitleText(parseVideoTitle(v.vod_name || '').cleanTitle);
                   return rawName === normalizedTitle || cleanName === normalizedTitle;
                 });
                 if (match) {
@@ -424,24 +425,18 @@ function PlayerContent() {
 
               {/* Favorite Button for current video */}
               {videoData && videoId && (
-                <div className="flex items-center gap-4 mt-4">
-                  <FavoriteButton
-                    videoId={videoId}
-                    source={source}
-                    title={videoData.vod_name || title || '未知视频'}
-                    poster={videoData.vod_pic}
-                    type={videoData.type_name}
-                    year={videoData.vod_year}
-                    sourceMap={Object.fromEntries(
-                      (groupedSources.length > 0 ? groupedSources : [{ id: videoId, source }]).map((item) => [item.source, item.id])
-                    )}
-                    size={20}
-                    isPremium={isPremium}
-                  />
-                  <span className="text-sm text-text-secondary">
-                    收藏这个视频
-                  </span>
-                </div>
+                <PlayerFavoriteAction
+                  videoId={videoId}
+                  source={source}
+                  title={videoData.vod_name || title || '未知视频'}
+                  poster={videoData.vod_pic}
+                  typeName={videoData.type_name}
+                  videoYear={videoData.vod_year}
+                  sourceMap={Object.fromEntries(
+                    (groupedSources.length > 0 ? groupedSources : [{ id: videoId, source }]).map((item) => [item.source, item.id])
+                  )}
+                  isPremium={isPremium}
+                />
               )}
             </div>
 
@@ -526,21 +521,11 @@ function PlayerContent() {
   );
 }
 
-/** 播放窗口占位：详情加载期间仅在此区域展示加载标识 */
-function PlayerLoading() {
-  return (
-    <div className="w-full aspect-video rounded-2xl border border-border bg-panel flex flex-col items-center justify-center gap-4">
-      <div className="animate-spin rounded-full h-10 w-10 border-4 border-primary border-t-transparent" />
-      <p className="text-sm text-white/70">正在加载视频详情…</p>
-    </div>
-  );
-}
-
 export default function PlayerPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center bg-bg">
-        <div className="animate-spin rounded-full h-16 w-16 border-4 border-primary border-t-transparent"></div>
+        <Spinner size="xl" label="加载中" />
       </div>
     }>
       <PlayerContent />

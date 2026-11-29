@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import Hls from 'hls.js';
 import { usePlayerSettings } from './usePlayerSettings';
 import { filterM3u8Ad } from '@/lib/utils/m3u8-utils';
+import { buildProxyUrl } from '@/lib/utils/proxy-utils';
 import { useRuntimeFeatures } from '@/components/RuntimeFeaturesProvider';
 
 interface UseHlsPlayerProps {
@@ -231,7 +232,7 @@ export function useHlsPlayer({
                             throw e;
                         }
                         console.warn(`[HLS Native] Fetch failed for ${url}, trying proxy...`, e);
-                        const proxiedUrl = `/api/proxy?url=${encodeURIComponent(url)}`;
+                        const proxiedUrl = buildProxyUrl(url);
                         const res = await fetch(proxiedUrl);
                         if (!res.ok) throw new Error(`Proxy fetch failed: HTTP ${res.status}`);
                         return await res.text();
@@ -407,7 +408,7 @@ export function useHlsPlayer({
                     return;
                 }
                 // Try proxied URL as final attempt
-                const proxiedUrl = `/api/proxy?url=${encodeURIComponent(src)}`;
+                const proxiedUrl = buildProxyUrl(src);
                 video.src = proxiedUrl;
                 video.addEventListener('error', () => {
                     onError?.('当前浏览器不支持 HLS 视频播放。建议使用 Chrome、Edge 或 Safari 浏览器。');

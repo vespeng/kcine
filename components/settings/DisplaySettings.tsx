@@ -8,6 +8,7 @@
 import { useState } from 'react';
 import { type SearchDisplayMode, type LocaleOption } from '@/lib/store/settings-store';
 import { Switch } from '@/components/ui/Switch';
+import { OptionCard } from './OptionCard';
 
 interface DisplaySettingsProps {
     realtimeLatency: boolean;
@@ -94,27 +95,19 @@ export function DisplaySettings({
                 <p className="text-sm text-text-secondary mb-4">
                     选择搜索结果的展示模式
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <button
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <OptionCard
+                        label="默认显示"
+                        description="每个源的结果单独显示"
+                        selected={searchDisplayMode === 'normal'}
                         onClick={() => onSearchDisplayModeChange('normal')}
-                        className={`px-4 py-3 rounded-2xl border text-left font-medium transition-all duration-200 cursor-pointer ${searchDisplayMode === 'normal'
-                            ? 'bg-primary border-primary text-white shadow-primary-glow'
-                            : 'bg-surface border-border text-text hover:bg-primary/10'
-                            }`}
-                    >
-                        <div className="font-semibold">默认显示</div>
-                        <div className="text-sm opacity-80 mt-1">每个源的结果单独显示</div>
-                    </button>
-                    <button
+                    />
+                    <OptionCard
+                        label="合并同名源"
+                        description="相同名称的视频合并为一个卡片"
+                        selected={searchDisplayMode === 'grouped'}
                         onClick={() => onSearchDisplayModeChange('grouped')}
-                        className={`px-4 py-3 rounded-2xl border text-left font-medium transition-all duration-200 cursor-pointer ${searchDisplayMode === 'grouped'
-                            ? 'bg-primary border-primary text-white shadow-primary-glow'
-                            : 'bg-surface border-border text-text hover:bg-primary/10'
-                            }`}
-                    >
-                        <div className="font-semibold">合并同名源</div>
-                        <div className="text-sm opacity-80 mt-1">相同名称的视频合并为一个卡片</div>
-                    </button>
+                    />
                 </div>
             </div>
 
@@ -124,27 +117,19 @@ export function DisplaySettings({
                 <p className="text-sm text-text-secondary mb-4">
                     切换界面显示的中文字体（简体/繁体）
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <button
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <OptionCard
+                        label="简体中文"
+                        description="使用简体中文显示界面"
+                        selected={locale === 'zh-CN'}
                         onClick={() => onLocaleChange('zh-CN')}
-                        className={`px-4 py-3 rounded-2xl border text-left font-medium transition-all duration-200 cursor-pointer ${locale === 'zh-CN'
-                            ? 'bg-primary border-primary text-white shadow-primary-glow'
-                            : 'bg-surface border-border text-text hover:bg-primary/10'
-                            }`}
-                    >
-                        <div className="font-semibold">简体中文</div>
-                        <div className="text-sm opacity-80 mt-1">使用简体中文显示界面</div>
-                    </button>
-                    <button
+                    />
+                    <OptionCard
+                        label="繁體中文"
+                        description="使用繁體中文顯示界面"
+                        selected={locale === 'zh-TW'}
                         onClick={() => onLocaleChange('zh-TW')}
-                        className={`px-4 py-3 rounded-2xl border text-left font-medium transition-all duration-200 cursor-pointer ${locale === 'zh-TW'
-                            ? 'bg-primary border-primary text-white shadow-primary-glow'
-                            : 'bg-surface border-border text-text hover:bg-primary/10'
-                            }`}
-                    >
-                        <div className="font-semibold">繁體中文</div>
-                        <div className="text-sm opacity-80 mt-1">使用繁體中文顯示界面</div>
-                    </button>
+                    />
                 </div>
             </div>
             {/* Blocked Categories */}

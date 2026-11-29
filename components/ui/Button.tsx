@@ -27,9 +27,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
       text-white 
       border-none 
       rounded-2xl
-      shadow-soft
+      shadow-card
       hover:brightness-110 
-      hover:shadow-card-hover
+      hover:shadow-overlay
       active:scale-98
       active:brightness-95
     `,
@@ -40,8 +40,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
       border-border
       rounded-2xl
       text-text
-      shadow-soft
-      hover:shadow-card-hover
+      shadow-card
+      hover:shadow-overlay
       active:scale-98
     `,
     ghost: `

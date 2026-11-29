@@ -12,7 +12,7 @@ interface CardProps {
 
 export function Card({ children, className = '', hover = true, blur = true, padded = true, onClick, style }: CardProps) {
   const hoverStyles = hover
-    ? "hover:-translate-y-0.5 hover:shadow-card-hover cursor-pointer transition-transform duration-200 ease-out"
+    ? "hover:-translate-y-0.5 hover:shadow-overlay cursor-pointer transition-transform duration-200 ease-out"
     : "";
 
   // Conditionally apply glass classes (Apple-style translucent surface)

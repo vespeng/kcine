@@ -1,72 +1,20 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Info, LogOut, Shield } from 'lucide-react';
 import { clearSession, getSession, type Permission, type Role } from '@/lib/store/auth-store';
 import { SettingsSection } from './SettingsSection';
 import { Icons } from '@/components/ui/Icon';
 import { ALL_PERMISSIONS, ROLE_PERMISSIONS } from '@/lib/auth/permissions';
-
-type LoginMode = 'none' | 'legacy_password' | 'managed';
-
-interface AccountInfo {
-  id: string;
-  username: string;
-  name: string;
-  role: Role;
-  customPermissions: Permission[];
-  createdAt: number;
-  updatedAt: number;
-}
-
-interface EditableAccount {
-  id?: string;
-  username: string;
-  name: string;
-  role: Role;
-  customPermissions: Permission[];
-  password: string;
-  isNew?: boolean;
-  markedForDeletion?: boolean;
-}
-
-interface LegacyConfigEntry {
-  password: string;
-  name: string;
-  role: Role;
-  customPermissions: Permission[];
-}
-
-const PERMISSION_LABELS: Record<Permission, string> = {
-  source_management: '视频源管理',
-  account_management: '账户管理',
-  danmaku_api: '弹幕 API',
-  data_management: '数据管理',
-  player_settings: '播放器设置',
-  danmaku_appearance: '弹幕外观',
-  view_settings: '显示设置',
-  iptv_access: 'IPTV 访问',
-  iptv_source_management: 'IPTV 自定义源管理',
-  iptv_builtin_sources: 'IPTV 内置源',
-};
-
-function buildEditableAccounts(accounts: AccountInfo[]): EditableAccount[] {
-  return accounts.map((account) => ({
-    id: account.id,
-    username: account.username,
-    name: account.name,
-    role: account.role,
-    customPermissions: account.customPermissions,
-    password: '',
-  }));
-}
-
-function arraysEqual(left: Permission[], right: Permission[]): boolean {
-  if (left.length !== right.length) return false;
-  const sortedLeft = [...left].sort();
-  const sortedRight = [...right].sort();
-  return sortedLeft.every((value, index) => value === sortedRight[index]);
-}
+import { AuthModeNotice, SessionProfileCard } from './AccountSettingsParts';
+import {
+  arraysEqual,
+  buildEditableAccounts,
+  PERMISSION_LABELS,
+  type AccountInfo,
+  type EditableAccount,
+  type LegacyConfigEntry,
+  type LoginMode,
+} from './account-settings-model';
 
 async function logoutAndReload() {
   try {
@@ -338,63 +286,9 @@ export function AccountSettings() {
   return (
     <SettingsSection title="账户管理" description="查看当前登录用户，并根据部署模式管理访问账户。">
       <div className="space-y-6">
-        {session && (
-          <div className="flex items-center justify-between gap-4 p-4 bg-surface border border-border rounded-2xl">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-lg border border-border">
-                {session.name.charAt(0)}
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-text truncate">{session.name}</p>
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <Shield size={12} className={session.role === 'super_admin' || session.role === 'admin' ? 'text-primary' : 'text-text-secondary'} />
-                  <span className="text-xs text-text-secondary">
-                    {session.role === 'super_admin' ? '超级管理员' : session.role === 'admin' ? '管理员' : '观众'}
-                  </span>
-                  {session.username && (
-                    <span className="text-xs text-text-secondary">
-                      @{session.username}
-                    </span>
-                  )}
-                  {session.mode && (
-                    <span className="text-xs text-text-secondary">
-                      {session.mode === 'managed' ? '托管账户模式' : '环境变量模式'}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
+        {session && <SessionProfileCard session={session} onLogout={logoutAndReload} />}
 
-            <button
-              onClick={logoutAndReload}
-              className="flex items-center gap-2 px-3 py-1.5 text-sm bg-surface border border-border rounded-full text-text-secondary hover:text-danger hover:border-danger/30 transition-all duration-200 cursor-pointer"
-            >
-              <LogOut size={14} />
-              退出登录
-            </button>
-          </div>
-        )}
-
-        <div className="flex items-start gap-3 p-4 bg-primary/5 border border-border rounded-2xl">
-          <Info className="text-text-secondary shrink-0 mt-0.5" size={16} />
-          <div className="space-y-1">
-            <p className="text-xs text-text-secondary">
-              当前登录模式：
-              <span className="text-text ml-1">
-                {isManagedMode ? 'Redis 托管账户' : loginMode === 'legacy_password' ? '环境变量密码登录' : '未启用'}
-              </span>
-            </p>
-            {isManagedMode ? (
-              <p className="text-xs text-text-secondary">
-                托管模式下由超级管理员直接在此页面管理账户，修改会立即写入服务端存储。
-              </p>
-            ) : (
-              <p className="text-xs text-text-secondary">
-                环境变量模式下可继续使用 <code className="px-1 py-0.5 bg-surface rounded text-2xs">ADMIN_PASSWORD</code> 与 <code className="px-1 py-0.5 bg-surface rounded text-2xs">ACCOUNTS</code> 配置访问控制。
-              </p>
-            )}
-          </div>
-        </div>
+        <AuthModeNotice isManagedMode={isManagedMode} loginMode={loginMode} />
 
         {isManagedMode ? (
           canManageAccounts ? (
@@ -689,7 +583,7 @@ export function AccountSettings() {
                         生成的 ACCOUNTS 值
                       </label>
                       <div className="flex gap-2 flex-wrap">
-                        <code className="flex-1 px-3 py-2 bg-black/20 border border-border rounded-2xl text-xs text-text break-all select-all">
+                        <code className="flex-1 px-3 py-2 bg-inset border border-border rounded-2xl text-xs text-text break-all select-all">
                           {generatedLegacyAccounts}
                         </code>
                         <button

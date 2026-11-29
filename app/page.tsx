@@ -6,6 +6,7 @@ import { SearchPageLayout } from '@/components/layout/SearchPageLayout';
 import { useHomePage } from '@/lib/hooks/useHomePage';
 import { useDirectPlay } from '@/lib/hooks/useDirectPlay';
 import { useLatencyPing } from '@/lib/hooks/useLatencyPing';
+import { Spinner } from '@/components/ui/Spinner';
 
 function HomePage() {
   const {
@@ -55,7 +56,7 @@ export default function Home() {
   return (
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-16 w-16 border-4 border-primary border-t-transparent"></div>
+        <Spinner size="xl" label="加载中" />
       </div>
     }>
       <HomePage />

@@ -8,6 +8,7 @@ import { FavoritesPageHeader } from '@/components/favorites/FavoritesPageHeader'
 import { FavoritesGrid } from '@/components/favorites/FavoritesGrid';
 import { FavoritesSidebar } from '@/components/favorites/FavoritesSidebar';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { Spinner } from '@/components/ui/Spinner';
 import { useFavorites } from '@/lib/store/favorites-store';
 
 interface FavoritesPageContentProps {
@@ -69,7 +70,7 @@ export function FavoritesPageContent({
 export function FavoritesPageFallback() {
   return (
     <div className="min-h-screen flex items-center justify-center">
-      <div className="animate-spin rounded-full h-16 w-16 border-4 border-primary border-t-transparent" />
+      <Spinner size="xl" label="加载中" />
     </div>
   );
 }

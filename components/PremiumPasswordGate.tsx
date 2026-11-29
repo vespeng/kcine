@@ -4,8 +4,9 @@ import { useState, useEffect } from 'react';
 import { Lock } from 'lucide-react';
 import { StatusCard } from '@/components/ui/StatusCard';
 import { Button } from '@/components/ui/Button';
+import { STORAGE_KEYS } from '@/lib/utils/storage-keys';
 
-export const PREMIUM_UNLOCK_KEY = 'kcine-premium-unlocked';
+export const PREMIUM_UNLOCK_KEY = STORAGE_KEYS.premiumUnlocked;
 
 export function PremiumPasswordGate({ children }: { children: React.ReactNode }) {
     const [isLocked, setIsLocked] = useState(true);

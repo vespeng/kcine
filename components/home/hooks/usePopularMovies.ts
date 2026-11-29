@@ -155,7 +155,7 @@ export function usePopularMovies(
         setMovies([]);
         setHasMore(true);
         loadMovies(effectiveTags, 0, false);
-    }, [tagKey, contentType]); // eslint-disable-line react-hooks/exhaustive-deps
+    }, [tagKey, contentType]);  
 
     // Persist to cache whenever results change (covers initial fetch + infinite scroll appends)
     useEffect(() => {

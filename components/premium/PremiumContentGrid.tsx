@@ -5,6 +5,7 @@ import { Video } from '@/lib/types';
 import Image from 'next/image';
 import React from 'react';
 import { Icons } from '@/components/ui/Icon';
+import { Spinner } from '@/components/ui/Spinner';
 
 interface PremiumContentGridProps {
     videos: Video[];
@@ -59,7 +60,7 @@ export function PremiumContentGrid({
                                     </div>
                                 )}
                                 {video.vod_remarks && (
-                                    <div className="absolute top-2 right-2 bg-black/80 px-2 py-1 flex items-center gap-1 rounded-full">
+                                    <div className="absolute top-2 right-2 bg-veil-heavy px-2 py-1 flex items-center gap-1 rounded-full">
                                         <span className="text-xs font-bold text-white">
                                             {video.vod_remarks}
                                         </span>
@@ -95,7 +96,7 @@ function PremiumGridLoading() {
     return (
         <div className="flex justify-center py-12">
             <div className="flex flex-col items-center gap-3">
-                <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent"></div>
+                <Spinner size="lg" label="加载中" />
                 <p className="text-sm text-text-secondary">加载中...</p>
             </div>
         </div>

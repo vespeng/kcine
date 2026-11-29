@@ -3,17 +3,7 @@ import {
     hasDominantNtscLikeGrid,
 } from './m3u8-duration-grid';
 import type { Block, MainPattern, SegmentLocation } from './m3u8-ad-types';
-
-function unwrapProxyUrl(url: string): string {
-    if (!url.includes('/api/proxy?url=')) return url;
-
-    try {
-        const match = url.match(/[?&]url=([^&]+)/);
-        return match?.[1] ? decodeURIComponent(match[1]) : url;
-    } catch {
-        return url;
-    }
-}
+import { unwrapProxyUrl } from './proxy-utils';
 
 export function extractFilename(url: string): string {
     try {

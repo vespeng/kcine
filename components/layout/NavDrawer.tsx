@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { SiteLogo } from '@/components/SiteLogo';
-import { useSiteInfo } from '@/components/SiteInfoProvider';
+import { useSiteInfo } from '@/components/SiteBrandingProvider';
 import { trapFocus } from '@/lib/accessibility/focus-management';
 import { SidebarMenu } from './Sidebar';
 
@@ -38,7 +38,7 @@ export function NavDrawer({ isOpen, onClose, isPremium = false }: NavDrawerProps
         <>
             {isOpen && (
                 <div
-                    className="fixed inset-0 z-nav-backdrop bg-black/40 opacity-0 animate-fade md:hidden"
+                    className="fixed inset-0 z-nav-backdrop bg-veil opacity-0 animate-fade md:hidden"
                     onClick={onClose}
                 />
             )}

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   extractResolutionHint,
   extractVariantPlaylistUrls,
+  getResolutionLabel,
   parseResolutionFromManifest,
 } from '@/lib/player/resolution-probe-utils';
 
@@ -60,4 +61,13 @@ test('extractVariantPlaylistUrls resolves stream and iframe variant URLs', () =>
       'https://media.example.com/iframes/720p.m3u8',
     ]
   );
+});
+
+test('getResolutionLabel normalizes portrait dimensions and thresholds', () => {
+  assert.deepEqual(
+    getResolutionLabel(1080, 1920),
+    { label: '1080P', color: 'bg-green-500', width: 1920, height: 1080 },
+  );
+  assert.equal(getResolutionLabel(960, 540).label, '540P');
+  assert.equal(getResolutionLabel(320, 240).label, '240P');
 });

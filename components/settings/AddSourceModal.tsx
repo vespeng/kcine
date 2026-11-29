@@ -4,17 +4,7 @@ import { useAddSourceForm } from './hooks/useAddSourceForm';
 import { ModalBackdrop } from '@/components/ui/ModalBackdrop';
 import { ModalHeader } from '@/components/ui/ModalHeader';
 import type { VideoSource } from '@/lib/types';
-
-const inputProps = {
-  spellCheck: false,
-  autoCorrect: 'off' as const,
-  autoCapitalize: 'off' as const,
-  autoComplete: 'off' as const,
-  'data-form-type': 'other',
-  'data-lpignore': 'true',
-  lang: 'en',
-  translate: 'no' as const,
-};
+import { inputProps } from '@/lib/ui/input-props';
 
 interface AddSourceModalProps {
   isOpen: boolean;

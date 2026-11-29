@@ -1,22 +1,23 @@
-import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useSearchCache } from '@/lib/hooks/useSearchCache';
 import { useParallelSearch } from '@/lib/hooks/useParallelSearch';
 import { useSubscriptionSync } from '@/lib/hooks/useSubscriptionSync';
-import { settingsStore } from '@/lib/store/settings-store';
+import { settingsStore, type SortOption } from '@/lib/store/settings-store';
 import { VideoSource } from '@/lib/types';
+import { buildSearchHref, getSearchPath } from '@/lib/utils/home-search-utils';
 
 export function usePremiumHomePage() {
     useSubscriptionSync();
     const router = useRouter();
     const searchParams = useSearchParams();
-    const { loadFromCache, saveToCache } = useSearchCache();
+    const { saveToCache } = useSearchCache();
     const hasLoadedCache = useRef(false);
     const hasSearchedWithSourcesRef = useRef(false);
 
     const [query, setQuery] = useState('');
     const [hasSearched, setHasSearched] = useState(false);
-    const [currentSortBy, setCurrentSortBy] = useState('default');
+    const currentSortBy: SortOption = 'default';
     // 记录上次 URL 中的 q，用于识别浏览器前进/后退触发的 URL 变化
     const prevUrlQueryRef = useRef<string | null>(null);
 
@@ -26,7 +27,7 @@ export function usePremiumHomePage() {
     const onUrlUpdate = useCallback((q: string) => {
         // 同一 q 已在 URL 中时跳过，避免初始恢复搜索时重复入栈
         if (searchParams.get('q') === q) return;
-        router.push(`/premium?q=${encodeURIComponent(q)}`, { scroll: false });
+        router.push(buildSearchHref(true, q), { scroll: false });
     }, [router, searchParams]);
 
     // Search stream hook
@@ -39,8 +40,6 @@ export function usePremiumHomePage() {
         performSearch,
         resetSearch,
         cancelSearch,
-        loadCachedResults,
-        applySorting,
         loadMore,
         hasMore,
         loadingMore,
@@ -49,7 +48,6 @@ export function usePremiumHomePage() {
         onUrlUpdate
     );
 
-    // Core search execution function - extracted to eliminate duplication
     const executeSearch = useCallback((searchQuery: string, sources: VideoSource[]) => {
         if (!searchQuery.trim()) return false;
 
@@ -57,27 +55,15 @@ export function usePremiumHomePage() {
             return false;
         }
 
-        performSearch(searchQuery, sources, currentSortBy as any);
+        performSearch(searchQuery, sources, currentSortBy);
         hasSearchedWithSourcesRef.current = true;
         return true;
-    }, [performSearch, currentSortBy]);
-
-    // Re-sort results when sort preference changes
-    useEffect(() => {
-        if (hasSearched && results.length > 0) {
-            applySorting(currentSortBy as any);
-        }
-    }, [currentSortBy, applySorting, hasSearched, results.length]);
+    }, [performSearch]);
 
     // Load sources and subscribe to changes
     useEffect(() => {
         const updateSettings = () => {
             const settings = settingsStore.getSettings();
-
-            // Update sort preference if changed
-            // Note: settings.sortBy might be shared or we might want specific one, 
-            // but for now we follow the store or keep local state if we want independence.
-            // The original hook had local state 'default'.
 
             const newPremiumSources = settings.premiumSources.filter(s => s.enabled);
             setEnabledPremiumSources(newPremiumSources);
@@ -146,7 +132,7 @@ export function usePremiumHomePage() {
 
         if (urlQuery === query) return;
         handleSearch(urlQuery);
-    }, [searchParams]); // eslint-disable-line react-hooks/exhaustive-deps
+    }, [searchParams]);  
 
     const handleSearch = (searchQuery: string) => {
         setQuery(searchQuery);
@@ -160,7 +146,7 @@ export function usePremiumHomePage() {
         setQuery('');
         hasSearchedWithSourcesRef.current = false;
         resetSearch();
-        router.push('/premium', { scroll: false });
+        router.push(getSearchPath(true), { scroll: false });
     };
 
     return {

@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { Button } from '@/components/ui/Button';
+import { ModalBackdrop } from '@/components/ui/ModalBackdrop';
 
 interface ExportModalProps {
   isOpen: boolean;
@@ -28,12 +30,7 @@ export function ExportModal({ isOpen, onClose, onExport }: ExportModalProps) {
 
   return (
     <>
-      {/* Backdrop */}
-      <div
-        className={`fixed inset-0 z-backdrop bg-black/30 backdrop-blur-md transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
-          }`}
-        onClick={onClose}
-      />
+      <ModalBackdrop isOpen={isOpen} onClose={onClose} />
 
       {/* Modal */}
       <div
@@ -111,18 +108,12 @@ export function ExportModal({ isOpen, onClose, onExport }: ExportModalProps) {
           </div>
 
           <div className="flex gap-3 flex-wrap">
-            <button
-              onClick={onClose}
-              className="flex-1 px-6 py-3 rounded-2xl bg-surface border border-border text-text font-semibold hover:bg-text/10 transition-all duration-200"
-            >
+            <Button variant="secondary" onClick={onClose} className="flex-1">
               取消
-            </button>
-            <button
-              onClick={handleExport}
-              className="flex-1 px-6 py-3 rounded-2xl bg-primary text-white font-semibold hover:brightness-110 hover:-translate-y-0.5 shadow-card transition-all duration-200"
-            >
+            </Button>
+            <Button onClick={handleExport} className="flex-1">
               导出
-            </button>
+            </Button>
           </div>
         </div>
       </div>

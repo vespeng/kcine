@@ -1,22 +1,5 @@
 import { useState, useEffect } from 'react';
-
-/**
- * Maps video resolution height to a human-readable quality label.
- */
-function getResolutionLabel(width: number, height: number): { label: string; color: string } | null {
-  if (width === 0 || height === 0) return null;
-
-  // Use the larger dimension in case of portrait video
-  const h = Math.max(width, height) === width ? height : width;
-
-  if (h >= 2160) return { label: '4K', color: 'bg-amber-500' };
-  if (h >= 1440) return { label: '2K', color: 'bg-emerald-500' };
-  if (h >= 1080) return { label: '1080P', color: 'bg-green-500' };
-  if (h >= 720) return { label: '720P', color: 'bg-teal-500' };
-  if (h >= 480) return { label: '480P', color: 'bg-sky-500' };
-  if (h >= 360) return { label: '360P', color: 'bg-gray-500' };
-  return { label: `${h}P`, color: 'bg-gray-500' };
-}
+import { getResolutionLabel } from '@/lib/player/resolution-probe-utils';
 
 export interface VideoResolutionInfo {
   width: number;

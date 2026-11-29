@@ -2,13 +2,15 @@
  * HTTP Utilities for API calls
  * Handles timeouts and retries
  */
-
-// Disable SSL verification for video sources with invalid certificates
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
+import { withRetry as retryWithPolicy } from './retry-core';
 
 const REQUEST_TIMEOUT = 15000;
 const MAX_RETRIES = 3;
 const RETRY_DELAY = 200;
+
+if (typeof process !== 'undefined' && process.env.KCINE_ALLOW_INVALID_TLS === 'true') {
+  process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
+}
 
 /**
  * Fetch with timeout support
@@ -51,27 +53,12 @@ export async function fetchWithTimeout(
 /**
  * Retry logic wrapper
  */
-export async function withRetry<T>(
+export function withRetry<T>(
     fn: () => Promise<T>,
     retries: number = MAX_RETRIES
 ): Promise<T> {
-    let lastError: Error | null = null;
-
-    for (let i = 0; i <= retries; i++) {
-        try {
-            return await fn();
-        } catch (error) {
-            lastError = error as Error;
-
-            if (lastError?.name === 'AbortError') {
-                throw lastError;
-            }
-
-            if (i < retries) {
-                await new Promise(resolve => setTimeout(resolve, RETRY_DELAY * (i + 1)));
-            }
-        }
-    }
-
-    throw lastError;
+    return retryWithPolicy(fn, {
+        retries,
+        delay: attempt => RETRY_DELAY * (attempt + 1),
+    });
 }

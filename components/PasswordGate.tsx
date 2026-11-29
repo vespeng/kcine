@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Lock, User } from 'lucide-react';
 import { clearSession, getSession, setSession, type AuthSession } from '@/lib/store/auth-store';
 import { resolvePasswordGateState } from '@/lib/auth/password-gate-state';
@@ -141,6 +142,7 @@ export function PasswordGate({
   hasAuth: boolean;
 }) {
   useSubscriptionSync();
+  const router = useRouter();
 
   const pathname = usePathname();
   // Premium routes (/premium) still need to pass the site-wide password gate first; the premium content password is handled by PremiumPasswordGate
@@ -159,7 +161,7 @@ export function PasswordGate({
   useEffect(() => {
     if (!isClient || !isLocked || !isPremiumRoute) return;
     const timer = setTimeout(() => {
-      window.location.href = '/';
+      router.push('/');
     }, 3000);
     return () => clearTimeout(timer);
   }, [isClient, isLocked, isPremiumRoute]);
@@ -293,12 +295,12 @@ export function PasswordGate({
           </>
         }
       >
-        <a
+        <Link
           href="/"
-          className="inline-flex w-full items-center justify-center min-h-touch rounded-2xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-soft hover:brightness-110 active:scale-98 transition-all duration-200"
+          className="inline-flex w-full items-center justify-center min-h-touch rounded-2xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-card hover:brightness-110 active:scale-98 transition-all duration-200"
         >
           前往普通模式登录
-        </a>
+        </Link>
       </StatusCard>
     );
   }

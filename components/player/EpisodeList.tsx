@@ -8,26 +8,14 @@ import { Icons } from '@/components/ui/Icon';
 import { LatencyBadge } from '@/components/ui/LatencyBadge';
 import { Button } from '@/components/ui/Button';
 import { useKeyboardNavigation } from '@/lib/hooks/useKeyboardNavigation';
-import { settingsStore } from '@/lib/store/settings-store';
 import type { VideoResolutionInfo } from './hooks/useVideoResolution';
 import type { ResolutionInfo } from '@/lib/hooks/useResolutionProbe';
 import { getCachedResolution } from '@/lib/player/resolution-cache';
 import { getSourceResolutionBadge, shouldExpandForCurrentSource } from '@/lib/player/source-list-utils';
+import { useSourceLatency } from './hooks/useSourceLatency';
+import type { Episode, SourceInfo } from './source-types';
 
-interface Episode {
-  name?: string;
-  url: string;
-}
-
-export interface SourceInfo {
-  id: string | number;
-  source: string;
-  sourceName?: string;
-  latency?: number;
-  pic?: string;
-  typeName?: string;
-  remarks?: string;
-}
+export type { Episode, SourceInfo } from './source-types';
 
 interface EpisodeListProps {
   episodes: Episode[] | null;
@@ -76,10 +64,7 @@ export function EpisodeList({
   const [episodePage, setEpisodePage] = useState(0);
 
   const EPISODES_PER_PAGE = 50;
-
-  // Source latency state
-  const [latencies, setLatencies] = useState<Record<string, number>>({});
-  const [isLoadingLatency, setIsLoadingLatency] = useState(false);
+  const { latencies, isLoadingLatency, refreshLatencies } = useSourceLatency(sources);
 
   const showSourceSelector = sources && sources.length > 1 && onSourceChange;
 
@@ -148,92 +133,6 @@ export function EpisodeList({
 
     return () => cancelAnimationFrame(frame);
   }, [currentSource, isSourceListOpen, showAllVisibleSources, sortedSources]);
-
-  // Resolve source ID to its actual baseUrl for pinging
-  const getSourcePingUrl = useCallback((sourceId: string): string | null => {
-    const settings = settingsStore.getSettings();
-    const allConfigs = [
-      ...settings.sources,
-      ...settings.premiumSources,
-    ];
-    const config = allConfigs.find(s => s.id === sourceId);
-    return config?.baseUrl || null;
-  }, []);
-
-  // Initialize latencies from sources
-  useEffect(() => {
-    if (!sources) return;
-    const hasMissing = sources.some((source) => source.latency === undefined);
-
-    // Auto-refresh latencies for sources that don't have them
-    if (hasMissing && sources.length > 1) {
-      const autoRefresh = async () => {
-        const missing = sources.filter(s => s.latency === undefined);
-        const results = await Promise.all(
-          missing.map(async (source) => {
-            try {
-              const pingUrl = getSourcePingUrl(source.source);
-              if (!pingUrl) return { source: source.source, latency: undefined };
-              const response = await fetch('/api/ping', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ url: pingUrl }),
-              });
-              if (response.ok) {
-                const data = await response.json();
-                return { source: source.source, latency: data.latency as number | undefined };
-              }
-            } catch { /* ignore */ }
-            return { source: source.source, latency: undefined };
-          })
-        );
-        setLatencies(prev => {
-          const updated = { ...prev };
-          results.forEach(({ source, latency }) => {
-            if (latency !== undefined) updated[source] = latency;
-          });
-          return updated;
-        });
-      };
-      autoRefresh();
-    }
-  }, [sources, getSourcePingUrl]);
-
-  // Refresh latencies
-  const refreshLatencies = useCallback(async () => {
-    if (!sources) return;
-    setIsLoadingLatency(true);
-
-    const results = await Promise.all(
-      sources.map(async (source) => {
-        try {
-          const pingUrl = getSourcePingUrl(source.source);
-          if (!pingUrl) return { source: source.source, latency: undefined };
-          const response = await fetch('/api/ping', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ url: pingUrl }),
-          });
-          if (response.ok) {
-            const data = await response.json();
-            return { source: source.source, latency: data.latency };
-          }
-        } catch {
-          // Ignore errors
-        }
-        return { source: source.source, latency: undefined };
-      })
-    );
-
-    const newLatencies: Record<string, number> = {};
-    results.forEach(({ source, latency }) => {
-      if (latency !== undefined) {
-        newLatencies[source] = latency;
-      }
-    });
-    setLatencies(newLatencies);
-    setIsLoadingLatency(false);
-  }, [sources, getSourcePingUrl]);
 
   // Memoized display episodes - reversed if toggle is on
   const displayEpisodes = useMemo(() => {

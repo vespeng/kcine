@@ -1,3 +1,9 @@
+import { traditionalToSimplified } from './chinese-convert';
+
+export function normalizeTitleText(title: string): string {
+  return traditionalToSimplified(title).toLowerCase().replace(/\s+/g, '');
+}
+
 /**
  * Parses a video title to extract quality tags (e.g., [HD], [TS])
  * and return a cleaned title.

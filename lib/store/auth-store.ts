@@ -11,6 +11,7 @@ import {
   type Permission,
   type Role,
 } from '@/lib/auth/permissions';
+import { STORAGE_KEYS } from '@/lib/utils/storage-keys';
 
 export type { Permission, Role } from '@/lib/auth/permissions';
 
@@ -24,7 +25,7 @@ export interface AuthSession {
   mode?: 'managed' | 'legacy';
 }
 
-const SESSION_KEY = 'kcine-session';
+const SESSION_KEY = STORAGE_KEYS.session;
 
 function isValidSession(value: unknown): value is AuthSession {
   if (!value || typeof value !== 'object') return false;
@@ -90,9 +91,11 @@ export function clearSession(): void {
   if (typeof window === 'undefined') return;
   sessionStorage.removeItem(SESSION_KEY);
   localStorage.removeItem(SESSION_KEY);
-  localStorage.removeItem('kcine_search_cache');
-  sessionStorage.removeItem('kcine-unlocked');
-  localStorage.removeItem('kcine-unlocked');
+  localStorage.removeItem(STORAGE_KEYS.searchCache);
+  localStorage.removeItem(STORAGE_KEYS.premiumUnlocked);
+  sessionStorage.removeItem(STORAGE_KEYS.premiumUnlocked);
+  localStorage.removeItem(STORAGE_KEYS.legacyUnlocked);
+  sessionStorage.removeItem(STORAGE_KEYS.legacyUnlocked);
   notifySessionChange();
 }
 

@@ -85,7 +85,7 @@ export function FavoritesSidebar({ isPremium = false }: { isPremium?: boolean })
             {/* Backdrop */}
             {isOpen && (
                 <div
-                    className="fixed inset-0 z-nav-backdrop bg-black/40 opacity-0 animate-fade"
+                    className="fixed inset-0 z-nav-backdrop bg-veil opacity-0 animate-fade"
                     onClick={() => setIsOpen(false)}
                 />
             )}

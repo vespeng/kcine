@@ -9,6 +9,7 @@ import { HeroCarousel } from './HeroCarousel';
 import { TopRanking } from './TopRanking';
 import { PosterSection } from './PosterSection';
 import { NoResults } from '@/components/search/NoResults';
+import { Spinner } from '@/components/ui/Spinner';
 import type { DirectPlayStatus } from '@/lib/hooks/useDirectPlay';
 import type { MediaItem } from '@/lib/types';
 
@@ -64,7 +65,7 @@ export function HomeFeatured({
     return (
       <div className="flex justify-center py-20">
         <div className="flex flex-col items-center gap-3">
-          <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent"></div>
+          <Spinner size="lg" label="加载中" />
           <p className="text-sm text-text-secondary">加载中...</p>
         </div>
       </div>

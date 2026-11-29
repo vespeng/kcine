@@ -3,6 +3,8 @@
  * Parses M3U/M3U8 IPTV playlist format and JSON channel lists
  */
 
+import { unwrapProxyUrl } from './proxy-utils';
+
 export interface M3UChannel {
   name: string;
   url: string;
@@ -44,24 +46,6 @@ function firstString(...values: unknown[]): string | undefined {
     }
   }
   return undefined;
-}
-
-function unwrapProxyUrl(target: string): string {
-  const trimmed = target.trim();
-  if (!trimmed.startsWith('proxy://')) {
-    return trimmed;
-  }
-
-  const match = trimmed.match(/(?:^|[?&])(?:ext|url)=([^&]+)/i);
-  if (!match) {
-    return trimmed;
-  }
-
-  try {
-    return decodeURIComponent(match[1]);
-  } catch {
-    return match[1];
-  }
 }
 
 function looksLikeRelativeMediaPath(value: string): boolean {

@@ -63,7 +63,7 @@ export function PosterSection({
       setItems(finalItems.slice(0, PAGE_LIMIT));
       setLoading(false);
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [contentType, source, selectedTag]);
 
   return (

@@ -1,27 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { getNavbarActions } from '@/lib/ui/navbar-actions';
 
-const projectRoot = process.cwd();
-
-test('navbar keeps logout available below the desktop breakpoint', () => {
-  const source = readFileSync(
-    join(projectRoot, 'components/layout/Navbar.tsx'),
-    'utf8',
-  );
-
-  assert.match(source, /\{session && \(\s*<div className="flex items-center gap-1 sm:gap-2">/);
-  assert.match(source, /<div className="hidden sm:flex[^>]*>[\s\S]*?session\.name/);
-  assert.doesNotMatch(source, /\{session && \(\s*<div className="hidden sm:flex/);
+test('logout stays available in both modes whenever a session exists', () => {
+  assert.equal(getNavbarActions(false, true).showLogout, true);
+  assert.equal(getNavbarActions(true, true).showLogout, true);
+  assert.equal(getNavbarActions(false, false).showLogout, false);
 });
 
-test('premium settings includes the shared account management section', () => {
-  const source = readFileSync(
-    join(projectRoot, 'app/premium/settings/page.tsx'),
-    'utf8',
-  );
+test('theme switcher is hidden only in premium mode', () => {
+  assert.equal(getNavbarActions(false, true).showThemeSwitcher, true);
+  assert.equal(getNavbarActions(true, true).showThemeSwitcher, false);
+});
 
-  assert.match(source, /import \{ AccountSettings \} from '@\/components\/settings\/AccountSettings';/);
-  assert.match(source, /<AppVersionSettings \/>[\s\S]*?<AccountSettings \/>/);
+test('premium mode maps navigation links to premium routes', () => {
+  const actions = getNavbarActions(true, true);
+
+  assert.equal(actions.homeHref, '/premium');
+  assert.equal(actions.settingsHref, '/premium/settings');
+  assert.equal(actions.favoritesHref, '/premium/favorites');
+  assert.equal(actions.historyHref, '/premium/history');
 });

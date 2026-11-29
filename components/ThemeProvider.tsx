@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { STORAGE_KEYS } from '@/lib/utils/storage-keys';
 
 type Theme = 'light' | 'dark' | 'system';
 
@@ -27,8 +28,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setMounted(true);
     // Load saved theme
-    const saved = localStorage.getItem('theme') as Theme;
-    if (saved) {
+    const saved = localStorage.getItem(STORAGE_KEYS.theme);
+    if (saved === 'light' || saved === 'dark' || saved === 'system') {
       setTheme(saved);
     }
   }, []);
@@ -63,10 +64,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       }
 
       // Check if View Transition API is supported
-      // @ts-ignore - View Transition API is experimental
       if (typeof document.startViewTransition === 'function') {
         try {
-          // @ts-ignore
           transitionRef.current = document.startViewTransition(() => {
             applyTheme();
           });
@@ -95,7 +94,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     };
 
     applyThemeWithTransition();
-    localStorage.setItem('theme', theme);
+    localStorage.setItem(STORAGE_KEYS.theme, theme);
 
     // Listen for system theme changes
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
