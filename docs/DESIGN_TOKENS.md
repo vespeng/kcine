@@ -13,9 +13,10 @@
 | 1 | **Liquid Glass 玻璃拟态** | 表面一律使用半透明背景（`--glass-bg`）+ `backdrop-blur` + 1px 细边框（`--glass-border`），层次靠透明度与模糊，而非重阴影；顶栏与左侧导航为无边框平面，内容区同底色 |
 | 2 | **Apple 系统级语义色** | 主色 `#0066cc`（亮）/`#1a86f2`（暗），状态色取自 iOS 系统色板（success/warning/danger），全站禁止出现调色板之外的彩色 |
 | 3 | **中性灰文字层级** | 仅两级文字色：主文字、次级文字，靠字号与字重区分更多层级 |
-| 4 | **胶囊化大圆角** | 图标按钮、标签、头像一律 `rounded-full`；容器统一 24px 大圆角（`rounded-2xl`） |
-| 5 | **移动优先 + 触控友好** | 先写移动端样式，用 `sm:`/`md:` 前缀覆盖桌面端；可点击目标最小 44px（`min-h-[44px]`、`touch-manipulation`） |
+| 4 | **统一圆角** | 卡片、按钮、输入框、选项与列表项统一 20px（`rounded-2xl` / `rounded-xl`）；嵌套行与代码块 12px（`rounded-lg`）；胶囊、标签、头像与圆形图标按钮使用 `rounded-full` |
+| 5 | **移动优先 + 触控友好** | 先写移动端样式，用 `sm:`/`md:` 前缀覆盖桌面端；主操作与移动端可点击目标最小 44px，紧凑桌面操作可为 32–36px，并保留 `touch-manipulation` |
 | 6 | **深浅双主题** | 主题相关颜色一律通过 CSS 变量切换（Token 类内部已引用变量，自动跟随主题），组件内不允许出现只在单一主题下正确的字面颜色 |
+| 7 | **高级模式例外** | 高级模式强制深色主题并隐藏主题切换器；播放器与设置按模式隔离存储，属于既定产品规则 |
 
 ---
 
@@ -70,7 +71,7 @@ Token 定义在 [globals.css](../app/globals.css) 的 `@theme inline` 块中，�
 | 类别 | Tailwind 类 → 值 | 说明 |
 |------|-----------------|------|
 | 间距 | `p-1` 4px · `p-1.5` 6px · `p-2` 8px · `p-2.5` 10px · `p-3` 12px · `p-4` 16px · `p-6` 24px · `p-8` 32px · `p-12` 48px（含 `m-/gap-/w-/h-` 等所有间距前缀） | 除吸顶偏移专用的 `--spacing-navbar` 外，项目不定义命名 spacing token，统一用数字默认档（详见第 3 节） |
-| 圆角 | `rounded-sm` 4px · `rounded-md` 8px · `rounded-lg` 12px · `rounded-xl` 16px · `rounded-2xl` 24px · `rounded-full` | ⚠️ `rounded-md`/`rounded-lg`/`rounded-xl`/`rounded-2xl` 为项目自定义覆盖（8/12/16/24px），非 Tailwind 默认值；8px 场景一律用 `rounded-md`；12px 用于紧凑列表项（搜索历史条目、源列表项），16px 用于紧凑面板/下拉容器；按钮、标签、图标按钮用 `rounded-full` |
+| 圆角 | `rounded-sm` 4px · `rounded-md` 8px · `rounded-lg` 12px · `rounded-xl` 20px · `rounded-2xl` 20px · `rounded-full` | ⚠️ `rounded-md`/`rounded-lg`/`rounded-xl`/`rounded-2xl` 为项目自定义覆盖（8/12/20/20px），非 Tailwind 默认值；8px 用于复选框与角标；12px 用于下拉行、嵌套容器与代码块；20px 统一用于卡片、按钮、输入框、选项与列表项；标签、头像、胶囊与圆形图标按钮用 `rounded-full` |
 | 字号 | `text-3xs` 9px · `text-2xs` 10px · `text-xs` 12px · `text-sm` 14px · `text-md` 16px · `text-lg` 18px · `text-xl` 20px · `text-xxl` 24px | `text-2xs`/`text-3xs` 用于徽章/角标小字（含行高配对）；`text-md`/`text-xxl` 分别等价 `text-base`/`text-2xl`；其余沿用 v4 默认值 |
 | 阴影 | `shadow-card` · `shadow-overlay` · `shadow-dropdown` · `shadow-primary-glow` | `card`/`overlay` 随主题切换浓度；`dropdown` 用于深色浮层固定深投影；`primary-glow` 用于主色选中态 |
 
@@ -83,7 +84,7 @@ Token 定义在 [globals.css](../app/globals.css) 的 `@theme inline` 块中，�
 | 最大宽度 | `max-w-sidebar` 420px · `max-w-page` 1920px | 侧滑抽屉/移动导航抽屉、页面内容与海报栅格；其余用默认档（`max-w-xl` 576px 顶栏搜索框、`max-w-md` 448px 弹窗、`max-w-4xl` 设置页内容列） |
 | 最大高度 | `max-h-list` 300px · `max-h-panel` 400px · `max-h-panel-lg` 600px · `max-h-sheet` 60vh · `max-h-modal` 85vh | 弹层内滚动列表（选源/选集）、面板滚动区（集数面板/搜索历史下拉）、集数面板桌面端、弹窗内滚动列表（导入/订阅）、弹窗整体 |
 | 最小宽度 | `min-w-cta` 100px · `min-w-menu` 150px · `min-w-menu-md` 170px · `min-w-menu-lg` 200px · `min-w-menu-xl` 240px | 对话框/表单主按钮最小宽；下拉菜单最小宽（按内容长度选用） |
-| 最小高度 | `min-h-touch` 44px | 所有可点击目标（触控标准） |
+| 最小高度 | `min-h-touch` 44px · `min-h-11` 44px · `min-h-10` 40px · `min-h-9` 36px · `min-h-8` 32px | 主操作、表单控件与移动端使用 44px；页头操作使用 36–40px；密集设置操作使用 32–36px |
 | 宽度 | `w-sidenav` 224px · `w-icon`/`h-icon` 18px | `w-sidenav` 桌面左侧导航栏宽度；`w-icon`/`h-icon` 菜单行内图标（16/20/24px 等走默认档 `w-4`/`w-5`/`w-6`） |
 | 吸顶偏移 | `top-navbar` 82px | 左侧导航与播放页右侧栏的吸顶偏移，等于 sm 及以上顶栏总高度 |
 | 宽高比 | `aspect-poster` = `2 / 3` · `aspect-banner` = `21 / 9` | 海报卡片（MovieCard/VideoCard 等）；首页轮播桌面端宽幅比例；16:9 视频用默认 `aspect-video` |
@@ -132,11 +133,11 @@ Token 定义在 [globals.css](../app/globals.css) 的 `@theme inline` 块中，�
 | `sm:` | ≥ 640px | 大屏手机/竖屏平板：放开隐藏内容、放大图标 |
 | `md:` | ≥ 768px | 平板/小桌面：按钮与卡片升级尺寸 |
 | `lg:` | ≥ 1024px | 桌面端栅格列数 |
-| `xl:` `2xl:` | ≥ 1280 / 1536px | 暂不引入，需要时先评审 |
+| `xl:` `2xl:` | ≥ 1280 / 1536px | 海报栅格按需使用 8 列；其他场景暂不引入，需要时先评审 |
 
 容器查询（仅播放器局部响应式使用，新组件不要模仿）：
 
-- [video-player.css:448](../app/styles/video-player.css#L448) `@container (max-width: 36rem)` → 576px
-- [video-player.css:479](../app/styles/video-player.css#L479) `@container (max-width: 24rem)` → 384px
+- [video-player.css:95](../app/styles/video-player.css#L95) `@container (max-width: 36rem)` → 576px
+- [video-player.css:126](../app/styles/video-player.css#L126) `@container (max-width: 24rem)` → 384px
 
 原则：**移动优先**——默认写移动端，`sm:`/`md:` 逐级覆盖；桌面专属交互（悬停）不影响移动端。

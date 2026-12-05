@@ -151,14 +151,14 @@ export function IPTVSourceManager() {
                   <div className="flex justify-end gap-2">
                     <button
                       onClick={cancelEdit}
-                      className="px-3 py-1 text-xs text-text-secondary hover:text-text transition-colors cursor-pointer"
+                      className="min-h-touch px-3 text-xs text-text-secondary hover:text-text transition-colors cursor-pointer"
                     >
                       取消
                     </button>
                     <button
                       onClick={saveEdit}
                       disabled={!editName.trim() || !editUrl.trim()}
-                      className="px-3 py-1 text-xs bg-primary text-white rounded-2xl hover:opacity-90 transition-all cursor-pointer disabled:opacity-40"
+                      className="min-h-touch px-3 text-xs bg-primary text-white rounded-2xl hover:opacity-90 transition-all cursor-pointer disabled:opacity-40"
                     >
                       保存
                     </button>
@@ -183,14 +183,16 @@ export function IPTVSourceManager() {
                       <>
                         <button
                           onClick={() => startEdit(source)}
-                          className="p-1.5 text-text-secondary hover:text-primary transition-colors cursor-pointer"
+                          aria-label={`编辑来源 ${source.name}`}
+                          className="min-h-touch px-2 text-text-secondary hover:text-primary transition-colors cursor-pointer"
                           title="编辑"
                         >
                           <Icons.Edit size={14} />
                         </button>
                         <button
                           onClick={() => removeSource(source.id)}
-                          className="p-1.5 text-text-secondary hover:text-danger transition-colors cursor-pointer"
+                          aria-label={`删除来源 ${source.name}`}
+                          className="min-h-touch px-2 text-text-secondary hover:text-danger transition-colors cursor-pointer"
                           title="删除"
                         >
                           <Icons.Trash size={14} />

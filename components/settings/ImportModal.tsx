@@ -8,7 +8,7 @@ import { SubscriptionImportTab } from './import/SubscriptionImportTab';
 import { JsonImportTab } from './import/JsonImportTab';
 import type { ImportResult } from '@/lib/utils/source-import-utils';
 import type { SourceSubscription } from '@/lib/types';
-import { ModalBackdrop } from '@/components/ui/ModalBackdrop';
+import { ModalShell } from '@/components/ui/ModalShell';
 
 interface ImportModalProps {
   isOpen: boolean;
@@ -43,36 +43,13 @@ export function ImportModal({
     }
   }, [isOpen]);
 
-  if (!isOpen) return null;
-
   return (
-    <>
-      <ModalBackdrop isOpen={isOpen} onClose={onClose} />
-
-      {/* Modal */}
-      <div
-        className={`fixed top-1/2 left-1/2 z-modal w-modal max-w-md -translate-x-1/2 transition-all duration-300 ${isOpen
-            ? 'opacity-100 -translate-y-1/2 scale-100'
-            : 'opacity-0 -translate-y-2/5 scale-95 pointer-events-none'
-          }`}
-      >
-        <div className="bg-surface backdrop-blur-xl border border-border rounded-2xl shadow-overlay p-6 flex flex-col max-h-modal">
-          <div className="flex items-center justify-between mb-6 shrink-0">
-            <h3 className="text-xl font-semibold text-text">
-              导入设置
-            </h3>
-            <button
-              onClick={onClose}
-              className="w-8 h-8 flex items-center justify-center rounded-full bg-surface border border-border text-text hover:bg-primary/10 transition-all duration-200"
-              aria-label="关闭"
-            >
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M18 6L6 18M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-
-          <ImportModalTabs activeTab={activeTab} onTabChange={setActiveTab} />
+    <ModalShell
+      isOpen={isOpen}
+      onClose={onClose}
+      title="导入设置"
+    >
+      <ImportModalTabs activeTab={activeTab} onTabChange={setActiveTab} />
 
           <div className="flex-1 min-h-0">
             {activeTab === 'file' && (
@@ -96,8 +73,6 @@ export function ImportModal({
               <JsonImportTab />
             )}
           </div>
-        </div>
-      </div>
-    </>
+    </ModalShell>
   );
 }

@@ -8,7 +8,7 @@ import { NoResults } from '@/components/search/NoResults';
 import { StatusCard } from '@/components/ui/StatusCard';
 import { Button } from '@/components/ui/Button';
 import { Icons } from '@/components/ui/Icon';
-import { Spinner } from '@/components/ui/Spinner';
+import { PageLoading } from '@/components/ui/PageLoading';
 import { FavoritesSidebar } from '@/components/favorites/FavoritesSidebar';
 import type { SourceBadge, Video } from '@/lib/types';
 
@@ -59,7 +59,7 @@ export function SearchPageLayout({
       className="bg-bg bg-page bg-fixed"
     >
       {/* Main Content */}
-      <PageContainer className="pb-20 pt-4">
+      <PageContainer className="py-8 space-y-8">
         {/* Results Section */}
         {(results.length >= 1 || (!loading && results.length > 0)) && (
           <SearchResults
@@ -73,12 +73,7 @@ export function SearchPageLayout({
 
         {/* Searching - no results yet */}
         {loading && hasSearched && results.length === 0 && (
-          <div className="flex justify-center py-20">
-            <div className="flex flex-col items-center gap-3">
-              <Spinner size="lg" label="加载中" />
-              <p className="text-sm text-text-secondary">加载中...</p>
-            </div>
-          </div>
+          <PageLoading className="py-20" />
         )}
 
         {/* Featured content - shown when not searching */}

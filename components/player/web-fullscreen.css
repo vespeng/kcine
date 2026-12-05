@@ -1,48 +1,50 @@
-/* Web Fullscreen (Window Fullscreen) Styles */
-.kcine-container.is-web-fullscreen {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: var(--kcine-viewport-width, 100vw) !important;
-    height: var(--kcine-viewport-height, 100vh) !important;
-    height: var(--kcine-viewport-height, 100dvh) !important;
-    /* Fallback for browsers supporting dvh */
-    z-index: 2147483647 !important;
-    background: black !important;
-    border-radius: 0 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+/* 网页全屏：提高选择器优先级覆盖播放器常规样式 */
+
+.kcine-container.kcine-container.is-web-fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--kcine-viewport-width, 100vw);
+    height: var(--kcine-viewport-height, 100vh);
+    height: var(--kcine-viewport-height, 100dvh);
+    z-index: var(--z-index-max);
+    background: var(--color-panel);
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     --kcine-web-scale: 1;
 }
 
-.kcine-container.is-web-fullscreen.top-align-stage {
-    align-items: flex-start !important;
-    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(0px, 1.5vh, 16px)) !important;
+.kcine-container.kcine-container.is-web-fullscreen.top-align-stage {
+    align-items: flex-start;
+    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(0px, 1.5vh, 16px));
 }
 
-.kcine-container.is-web-fullscreen .kcine-web-fullscreen-stage {
-    position: relative !important;
-    width: min(calc(var(--kcine-stage-viewport-width, var(--kcine-viewport-width, 100vw)) * var(--kcine-web-scale)), calc(var(--kcine-stage-viewport-height, var(--kcine-viewport-height, 100vh)) * var(--kcine-web-scale) * 16 / 9)) !important;
-    height: min(calc(var(--kcine-stage-viewport-height, var(--kcine-viewport-height, 100vh)) * var(--kcine-web-scale)), calc(var(--kcine-stage-viewport-width, var(--kcine-viewport-width, 100vw)) * var(--kcine-web-scale) * 9 / 16)) !important;
-    max-width: var(--kcine-stage-viewport-width, var(--kcine-viewport-width, 100vw)) !important;
-    max-height: var(--kcine-stage-viewport-height, var(--kcine-viewport-height, 100vh)) !important;
+.kcine-container.kcine-container.is-web-fullscreen .kcine-web-fullscreen-stage {
+    position: relative;
+    width: min(calc(var(--kcine-stage-viewport-width, var(--kcine-viewport-width, 100vw)) * var(--kcine-web-scale)), calc(var(--kcine-stage-viewport-height, var(--kcine-viewport-height, 100vh)) * var(--kcine-web-scale) * 16 / 9));
+    height: min(calc(var(--kcine-stage-viewport-height, var(--kcine-viewport-height, 100vh)) * var(--kcine-web-scale)), calc(var(--kcine-stage-viewport-width, var(--kcine-viewport-width, 100vw)) * var(--kcine-web-scale) * 9 / 16));
+    max-width: var(--kcine-stage-viewport-width, var(--kcine-viewport-width, 100vw));
+    max-height: var(--kcine-stage-viewport-height, var(--kcine-viewport-height, 100vh));
 }
 
-/* Ensure video takes up full space in web fullscreen */
-.kcine-container.is-web-fullscreen video {
-    width: 100% !important;
-    height: 100% !important;
-    border-radius: 0 !important;
+/* 全屏视频铺满舞台 */
+
+.kcine-container.kcine-container.is-web-fullscreen video {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
 }
 
-/* Force Landscape Mode for Mobile (iOS mainly) */
-.kcine-container.is-web-fullscreen.force-landscape {
-    width: var(--kcine-viewport-height, 100vh) !important;
-    width: var(--kcine-viewport-height, 100dvh) !important;
-    height: var(--kcine-viewport-width, 100vw) !important;
-    top: 50% !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%) rotate(90deg) !important;
-    border-radius: 0 !important;
+/* 移动端横屏：旋转舞台以匹配物理屏幕方向 */
+
+.kcine-container.kcine-container.is-web-fullscreen.force-landscape {
+    width: var(--kcine-viewport-height, 100vh);
+    width: var(--kcine-viewport-height, 100dvh);
+    height: var(--kcine-viewport-width, 100vw);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    border-radius: 0;
 }

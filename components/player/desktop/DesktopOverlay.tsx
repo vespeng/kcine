@@ -1,5 +1,6 @@
 import React from 'react';
 import { Icons } from '@/components/ui/Icon';
+import { Spinner } from '@/components/ui/Spinner';
 import { Toast } from '@/components/ui/Toast';
 
 import { DesktopMoreMenu } from './DesktopMoreMenu';
@@ -136,16 +137,16 @@ export function DesktopOverlay({
                 />
             </div>
 
-            {/* Loading Spinner - Glass Effect */}
+            {/* 加载态：切换剧集时展示提示 */}
             {isLoading && (
                 <div className="absolute inset-0 flex items-center justify-center bg-veil-mid backdrop-blur-input z-20 transition-opacity duration-300 pointer-events-none">
                     {isTransitioningToNextEpisode ? (
                         <div className="flex flex-col items-center gap-6">
-                            <div className="spinner-glass"></div>
-                            <span className="next-episode-text">正在自动播放下一集...</span>
+                            <Spinner size="lg" label="正在加载下一集" />
+                            <span className="next-episode-text animate-pulse text-md sm:text-lg font-semibold">正在自动播放下一集...</span>
                         </div>
                     ) : (
-                        <div className="spinner-glass"></div>
+                        <Spinner size="lg" label="加载中" />
                     )}
                 </div>
             )}

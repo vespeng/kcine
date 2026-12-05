@@ -9,7 +9,7 @@ import { HeroCarousel } from './HeroCarousel';
 import { TopRanking } from './TopRanking';
 import { PosterSection } from './PosterSection';
 import { NoResults } from '@/components/search/NoResults';
-import { Spinner } from '@/components/ui/Spinner';
+import { PageLoading } from '@/components/ui/PageLoading';
 import type { DirectPlayStatus } from '@/lib/hooks/useDirectPlay';
 import type { MediaItem } from '@/lib/types';
 
@@ -62,14 +62,7 @@ export function HomeFeatured({
   onResetDirectPlay,
 }: HomeFeaturedProps) {
   if (directPlayStatus === 'loading') {
-    return (
-      <div className="flex justify-center py-20">
-        <div className="flex flex-col items-center gap-3">
-          <Spinner size="lg" label="加载中" />
-          <p className="text-sm text-text-secondary">加载中...</p>
-        </div>
-      </div>
-    );
+    return <PageLoading className="py-20" />;
   }
 
   if (directPlayStatus === 'notfound') {

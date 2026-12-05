@@ -1,9 +1,9 @@
 import React, { forwardRef } from 'react';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'ghost';
-  /** md 为页面主按钮；sm 用于卡片内联操作 */
-  size?: 'md' | 'sm';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  /** md 为页面主操作；sm 用于页头与卡片操作；xs 用于密集设置项 */
+  size?: 'md' | 'sm' | 'xs';
   children: React.ReactNode;
 }
 
@@ -14,33 +14,33 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
   className = '',
   ...props
 }, ref) => {
-  const baseStyles = "inline-flex items-center justify-center font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed min-h-touch touch-manipulation cursor-pointer";
+  const baseStyles = "inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation cursor-pointer";
 
   const sizes = {
-    md: 'px-4 py-2.5 md:px-6 md:py-3 text-sm md:text-base',
-    sm: 'px-4 py-2 text-sm',
+    md: 'min-h-11 px-5 py-2.5 text-sm rounded-xl',
+    sm: 'min-h-9 px-3.5 py-1.5 text-sm rounded-xl',
+    xs: 'min-h-8 px-3 py-1 text-xs rounded-xl',
   };
 
   const variants = {
     primary: `
       bg-primary
-      text-white 
-      border-none 
-      rounded-2xl
+      text-white
+      border-none
       shadow-card
-      hover:brightness-110 
+      hover:brightness-110
       hover:shadow-overlay
       active:scale-98
       active:brightness-95
     `,
     secondary: `
-      bg-surface 
+      bg-surface
       backdrop-blur-glass backdrop-saturate-glass
-      border 
+      border
       border-border
-      rounded-2xl
       text-text
       shadow-card
+      hover:border-primary/30
       hover:shadow-overlay
       active:scale-98
     `,
@@ -48,6 +48,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
       bg-transparent
       text-text
       hover:bg-border
+      active:scale-98
+    `,
+    danger: `
+      bg-danger/10
+      border
+      border-danger/20
+      text-danger
+      hover:bg-danger/15
       active:scale-98
     `,
   };

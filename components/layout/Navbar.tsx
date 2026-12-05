@@ -71,7 +71,7 @@ export function Navbar({ onReset, isPremiumMode = false, search, showSearch = tr
                                 <div className="w-8 h-8 md:w-10 md:h-10 relative flex items-center justify-center shrink-0">
                                     <SiteLogo />
                                 </div>
-                                <h1 className="text-lg md:text-xxl font-bold text-text truncate">{siteInfo.name}</h1>
+                                <span className="text-lg md:text-xxl font-bold text-text truncate">{siteInfo.name}</span>
                             </Link>
                         </div>
 

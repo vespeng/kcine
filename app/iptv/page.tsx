@@ -5,7 +5,6 @@
  */
 
 import { useState, useEffect, useMemo } from 'react';
-import { useRouter } from 'next/navigation';
 import { useIPTVStore } from '@/lib/store/iptv-store';
 import { IPTVSourceManager } from '@/components/iptv/IPTVSourceManager';
 import { IPTVChannelGrid } from '@/components/iptv/IPTVChannelGrid';
@@ -16,11 +15,12 @@ import { useRuntimeFeatures } from '@/components/RuntimeFeaturesProvider';
 import Link from 'next/link';
 import { AppShell } from '@/components/layout/AppShell';
 import { PageContainer } from '@/components/layout/PageContainer';
+import { Button } from '@/components/ui/Button';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { StatusCard } from '@/components/ui/StatusCard';
 import type { M3UChannel } from '@/lib/utils/m3u-parser';
 
 export default function IPTVPage() {
-  const router = useRouter();
   const { iptvEnabled, restrictionSummary } = useRuntimeFeatures();
   const { sources, cachedChannels, cachedChannelsBySource, refreshSources, isLoading } = useIPTVStore();
   const [activeChannel, setActiveChannel] = useState<M3UChannel | null>(null);
@@ -113,41 +113,16 @@ export default function IPTVPage() {
   return (
     <AppShell className="bg-bg bg-page bg-fixed">
       <PageContainer className="py-8 space-y-8">
-          {/* 页头：返回 + 标题/频道数 + 管理源，样式与收藏/历史页一致 */}
-          <div className="flex items-center justify-between gap-3 sm:gap-4 flex-wrap">
-            <div className="flex items-center gap-3 sm:gap-4">
-              <button
-                onClick={() => router.back()}
-                className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-surface border border-border text-text hover:bg-primary/10 transition-all duration-200 cursor-pointer"
-                aria-label="返回"
-                title="返回上一页"
-                data-focusable
-              >
-                <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <div>
-                <h1 className="text-xl font-bold text-text flex items-center gap-2">
-                  <Icons.TV size={20} className="text-primary" />
-                  直播
-                </h1>
-                <p className="text-sm text-text-secondary">
-                  {visibleChannels.length > 0 ? `${visibleChannels.length} 个频道` : 'IPTV 直播频道'}
-                </p>
-              </div>
-            </div>
-
-            {canManageSources && (
-              <button
-                onClick={() => setShowManager(!showManager)}
-                className="px-4 py-2 rounded-full bg-surface border border-border text-text hover:bg-primary/10 transition-all text-xs font-medium flex items-center gap-1 cursor-pointer"
-              >
+          <PageHeader
+            title={<><Icons.TV size={20} className="text-primary" />直播</>}
+            subtitle={visibleChannels.length > 0 ? `${visibleChannels.length} 个频道` : 'IPTV 直播频道'}
+            actions={canManageSources ? (
+              <Button variant="secondary" size="sm" onClick={() => setShowManager(!showManager)}>
                 <Icons.Settings size={16} />
                 管理源
-              </button>
-            )}
-          </div>
+              </Button>
+            ) : undefined}
+          />
 
           {/* Source Manager (collapsible) */}
           {showManager && (

@@ -1,3 +1,5 @@
+import { Icons } from '@/components/ui/Icon';
+
 interface OptionCardProps {
   label: string;
   description: string;
@@ -11,14 +13,27 @@ export function OptionCard({ label, description, selected, onClick }: OptionCard
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`min-h-touch px-3 py-2 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${selected
-        ? 'bg-primary border-primary text-white shadow-primary-glow'
-        : 'bg-surface border-border text-text hover:bg-primary/10'
+      className={`group flex min-h-11 items-start justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all duration-200 cursor-pointer ${selected
+        ? 'border-primary/40 bg-primary/10 ring-1 ring-primary/20'
+        : 'border-border bg-surface hover:border-primary/25 hover:bg-primary/5'
         }`}
     >
-      <span className="block text-sm font-medium">{label}</span>
-      <span className={`block text-xs mt-0.5 opacity-80 ${selected ? 'text-white' : 'text-text-secondary'}`}>
-        {description}
+      <span className="min-w-0">
+        <span className={`block text-sm font-semibold ${selected ? 'text-primary' : 'text-text'}`}>
+          {label}
+        </span>
+        <span className="mt-0.5 block text-xs leading-relaxed text-text-secondary">
+          {description}
+        </span>
+      </span>
+      <span
+        className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors ${selected
+          ? 'border-primary bg-primary text-white'
+          : 'border-border text-transparent'
+          }`}
+        aria-hidden="true"
+      >
+        <Icons.Check size={11} />
       </span>
     </button>
   );

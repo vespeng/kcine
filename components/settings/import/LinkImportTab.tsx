@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Spinner } from '@/components/ui/Spinner';
 import { fetchSourcesFromUrl, type ImportResult } from '@/lib/utils/source-import-utils';
 
 interface LinkImportTabProps {
@@ -71,10 +72,10 @@ export function LinkImportTab({ onImport }: LinkImportTabProps) {
                     <button
                         onClick={handleFetch}
                         disabled={!url.trim() || loading || success}
-                        className="px-6 py-2 rounded-2xl bg-primary text-white font-medium hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed shadow-card transition-all min-w-cta flex items-center justify-center"
+                        className="min-h-touch px-6 py-2.5 rounded-2xl bg-primary text-white font-medium hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed shadow-card transition-all min-w-cta flex items-center justify-center"
                     >
                         {loading ? (
-                            <div className="w-5 h-5 border-2 border-control border-t-white rounded-full animate-spin" />
+                            <Spinner size="sm" />
                         ) : (
                             '获取'
                         )}

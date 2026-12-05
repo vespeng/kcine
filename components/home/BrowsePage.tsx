@@ -29,7 +29,7 @@ function BrowseContent({ mode }: BrowsePageProps) {
 
   return (
     <AppShell onReset={resetDirectPlay} className="bg-bg bg-page bg-fixed">
-      <PageContainer className="pb-20 pt-4">
+      <PageContainer className="py-8">
         <PopularFeatures
           mode={mode}
           onMovieClick={handleDirectPlay}

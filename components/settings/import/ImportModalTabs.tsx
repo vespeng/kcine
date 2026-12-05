@@ -21,7 +21,7 @@ export function ImportModalTabs({ activeTab, onTabChange }: ImportModalTabsProps
                         key={tab.id}
                         onClick={() => onTabChange(tab.id)}
                         className={`
-              relative px-5 py-3 text-sm font-medium transition-colors duration-200
+              relative px-6 py-3 text-sm font-medium transition-colors duration-200
               ${activeTab === tab.id
                                 ? 'text-text font-semibold'
                                 : 'text-text-secondary hover:text-text'}

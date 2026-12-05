@@ -17,6 +17,8 @@ interface VideoCardProps {
     isActive: boolean;
     onCardClick: (e: React.MouseEvent, cardId: string, videoUrl: string) => void;
     isPremium?: boolean;
+    showFavorite?: boolean;
+    showSourceBadge?: boolean;
 }
 
 export const VideoCard = memo<VideoCardProps>(({
@@ -26,20 +28,23 @@ export const VideoCard = memo<VideoCardProps>(({
     isActive,
     onCardClick,
     isPremium = false,
+    showFavorite = true,
+    showSourceBadge = true,
 }) => {
+    const label = `${video.vod_name}${video.vod_remarks ? ` - ${video.vod_remarks}` : ''}`;
+
     return (
-        <div className="relative z-1 hover:z-100">
+        <div className="group relative z-0 hover:z-10 h-full" role="listitem">
             <Link
-                key={cardId}
                 href={videoUrl}
                 onClick={(e) => onCardClick(e, cardId, videoUrl)}
-                role="listitem"
-                aria-label={`${video.vod_name}${video.vod_remarks ? ` - ${video.vod_remarks}` : ''}`}
+                aria-label={label}
                 prefetch={false}
                 data-focusable
-                className="group cursor-pointer hover:-translate-y-0.5 transition-transform duration-200 ease-out block h-full"
-            >
-                {/* Poster */}
+                className="absolute inset-0 z-0 cursor-pointer"
+            />
+
+            <div className="relative z-10 pointer-events-none h-full hover:-translate-y-0.5 transition-transform duration-200 ease-out">
                 <div className="relative aspect-poster bg-surface overflow-hidden rounded-2xl">
                     {video.vod_pic ? (
                         <Image
@@ -72,42 +77,37 @@ export const VideoCard = memo<VideoCardProps>(({
                         />
                     )}
 
-                    {/* Fallback Icon - visible when image fails completely */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center -z-10 gap-2">
                         <Icons.Film size={48} className="text-text-secondary opacity-40" />
                         <span className="text-xs text-text-secondary opacity-60 px-2 text-center line-clamp-2">{video.vod_name}</span>
                     </div>
 
-                    {/* Badge Container */}
-                    <div className="absolute top-2 left-2 right-2 z-10 flex items-center justify-between gap-1">
-                        <div className="flex items-center gap-1 min-w-0">
-                            {video.sourceName && (
-                                <Badge variant="primary" className="bg-primary shrink-0 max-w-full truncate">
-                                    {video.sourceName}
-                                </Badge>
-                            )}
+                    {showSourceBadge && video.sourceName && (
+                        <div className="absolute top-2 left-2 z-10 flex items-center gap-1 min-w-0">
+                            <Badge variant="primary" className="bg-primary shrink-0 max-w-full truncate">
+                                {video.sourceName}
+                            </Badge>
                         </div>
+                    )}
 
-                    </div>
+                    {showFavorite && (
+                        <div className={`absolute top-2 right-2 z-20 transition-opacity duration-200 pointer-events-auto ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                            <FavoriteButton
+                                videoId={video.vod_id}
+                                source={video.source}
+                                title={video.vod_name}
+                                poster={video.vod_pic}
+                                sourceName={video.sourceName}
+                                type={video.type_name}
+                                year={video.vod_year}
+                                remarks={video.vod_remarks}
+                                size={16}
+                                className="shadow-card"
+                                isPremium={isPremium}
+                            />
+                        </div>
+                    )}
 
-                    {/* Favorite Button - Top Right */}
-                    <div className={`absolute top-2 right-2 z-20 transition-opacity duration-200 ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
-                        <FavoriteButton
-                            videoId={video.vod_id}
-                            source={video.source}
-                            title={video.vod_name}
-                            poster={video.vod_pic}
-                            sourceName={video.sourceName}
-                            type={video.type_name}
-                            year={video.vod_year}
-                            remarks={video.vod_remarks}
-                            size={16}
-                            className="shadow-card"
-                            isPremium={isPremium}
-                        />
-                    </div>
-
-                    {/* Overlay */}
                     <div
                         className={`absolute inset-0 bg-veil-strong transition-opacity duration-300 ${isActive ? 'opacity-100 lg:opacity-0 lg:group-hover:opacity-100' : 'opacity-0 lg:group-hover:opacity-100'
                             }`}
@@ -133,16 +133,14 @@ export const VideoCard = memo<VideoCardProps>(({
                     </div>
                 </div>
 
-                {/* Info */}
                 <div className="p-1">
                     <h3 className="font-semibold text-sm text-left text-text line-clamp-1 leading-snug group-hover:text-primary transition-colors">
                         {parseVideoTitle(video.vod_name).cleanTitle}
                     </h3>
                 </div>
-            </Link>
+            </div>
         </div>
     );
 });
 
 VideoCard.displayName = 'VideoCard';
-

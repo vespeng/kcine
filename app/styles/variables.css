@@ -24,11 +24,6 @@
     --glass-hover-dark: rgba(255, 255, 255, 0.08);
     --shadow-color-dark: rgba(0, 0, 0, 0.3);
 
-    /* Universal Variables */
-    --radius-lg: 0.75rem;
-    --radius-2xl: 1.5rem;
-    --radius-full: 9999px;
-
     /* Active Theme Variables */
     --bg-color: var(--bg-color-light);
     --bg-image: var(--bg-image-light);

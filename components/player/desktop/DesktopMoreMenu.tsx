@@ -439,7 +439,7 @@ export function DesktopMoreMenu({
                     role="switch"
                 >
                     <span
-                        className={`absolute top-0.5 left-0.5 bg-white rounded-full transition-transform duration-300 shadow-dropdown ${isRotated ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5 sm:w-icon sm:h-icon'} ${danmakuEnabled && danmakuApiUrl ? (isRotated ? 'translate-x-2.5' : 'translate-x-3.5 sm:translate-x-4.5') : 'translate-x-0'
+                        className={`absolute top-0.5 left-0.5 bg-on-image-strong rounded-full transition-transform duration-300 shadow-dropdown ${isRotated ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5 sm:w-icon sm:h-icon'} ${danmakuEnabled && danmakuApiUrl ? (isRotated ? 'translate-x-2.5' : 'translate-x-3.5 sm:translate-x-4.5') : 'translate-x-0'
                             }`}
                     />
                 </button>
@@ -449,7 +449,7 @@ export function DesktopMoreMenu({
             {danmakuEnabled && danmakuApiUrl && (
                 <div className={`${isRotated ? 'px-2 pb-1.5' : 'px-3 pb-2 sm:px-4 sm:pb-2.5'} space-y-2.5`}>
                     {/* Opacity Slider */}
-                    <div className={`${isRotated ? 'ml-4' : 'ml-6 sm:ml-7'}`}>
+                    <div className={`${isRotated ? 'ml-4' : 'ml-6 sm:ml-8'}`}>
                         <div className={`flex items-center justify-between mb-1 ${isRotated ? 'text-3xs' : 'text-2xs sm:text-xs'} text-text-secondary`}>
                             <span>透明度</span>
                             <span>{Math.round(danmakuOpacity * 100)}%</span>
@@ -466,7 +466,7 @@ export function DesktopMoreMenu({
                     </div>
 
                     {/* Font Size Buttons */}
-                    <div className={`${isRotated ? 'ml-4' : 'ml-6 sm:ml-7'}`}>
+                    <div className={`${isRotated ? 'ml-4' : 'ml-6 sm:ml-8'}`}>
                         <div className={`mb-1 ${isRotated ? 'text-3xs' : 'text-2xs sm:text-xs'} text-text-secondary`}>字号</div>
                         <div className="flex gap-1 flex-wrap">
                             {[14, 18, 20, 24, 28].map((size) => (
@@ -485,7 +485,7 @@ export function DesktopMoreMenu({
                     </div>
 
                     {/* Display Area Buttons */}
-                    <div className={`${isRotated ? 'ml-4' : 'ml-6 sm:ml-7'}`}>
+                    <div className={`${isRotated ? 'ml-4' : 'ml-6 sm:ml-8'}`}>
                         <div className={`mb-1 ${isRotated ? 'text-3xs' : 'text-2xs sm:text-xs'} text-text-secondary`}>显示区域</div>
                         <div className="flex gap-1 flex-wrap">
                             {([
@@ -536,14 +536,14 @@ export function DesktopMoreMenu({
                         role="switch"
                     >
                         <span
-                            className={`absolute top-0.5 left-0.5 bg-white rounded-full transition-transform duration-300 shadow-dropdown ${isRotated ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5 sm:w-icon sm:h-icon'} ${autoSkipIntro ? (isRotated ? 'translate-x-2.5' : 'translate-x-3.5 sm:translate-x-4.5') : 'translate-x-0'
+                            className={`absolute top-0.5 left-0.5 bg-on-image-strong rounded-full transition-transform duration-300 shadow-dropdown ${isRotated ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5 sm:w-icon sm:h-icon'} ${autoSkipIntro ? (isRotated ? 'translate-x-2.5' : 'translate-x-3.5 sm:translate-x-4.5') : 'translate-x-0'
                                 }`}
                         />
                     </button>
                 </div>
                 {/* Expandable Input */}
                 {autoSkipIntro && (
-                    <div className={`mt-2 flex items-center gap-1.5 ${isRotated ? 'ml-4' : 'ml-6 sm:ml-7'}`}>
+                    <div className={`mt-2 flex items-center gap-1.5 ${isRotated ? 'ml-4' : 'ml-6 sm:ml-8'}`}>
                         <span className={`text-text-secondary ${isRotated ? 'text-3xs' : 'text-2xs sm:text-xs'}`}>时长:</span>
                         <input
                             type="number"
@@ -576,14 +576,14 @@ export function DesktopMoreMenu({
                         role="switch"
                     >
                         <span
-                            className={`absolute top-0.5 left-0.5 bg-white rounded-full transition-transform duration-300 shadow-dropdown ${isRotated ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5 sm:w-icon sm:h-icon'} ${autoSkipOutro ? (isRotated ? 'translate-x-2.5' : 'translate-x-3.5 sm:translate-x-4.5') : 'translate-x-0'
+                            className={`absolute top-0.5 left-0.5 bg-on-image-strong rounded-full transition-transform duration-300 shadow-dropdown ${isRotated ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5 sm:w-icon sm:h-icon'} ${autoSkipOutro ? (isRotated ? 'translate-x-2.5' : 'translate-x-3.5 sm:translate-x-4.5') : 'translate-x-0'
                                 }`}
                         />
                     </button>
                 </div>
                 {/* Expandable Input */}
                 {autoSkipOutro && (
-                    <div className={`mt-2 flex items-center gap-1.5 ${isRotated ? 'ml-4' : 'ml-6 sm:ml-7'}`}>
+                    <div className={`mt-2 flex items-center gap-1.5 ${isRotated ? 'ml-4' : 'ml-6 sm:ml-8'}`}>
                         <span className={`text-text-secondary ${isRotated ? 'text-3xs' : 'text-2xs sm:text-xs'}`}>剩余:</span>
                         <input
                             type="number"

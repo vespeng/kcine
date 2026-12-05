@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { SettingsSection } from './SettingsSection';
+import { Button } from '@/components/ui/Button';
 import { Icons } from '@/components/ui/Icon';
+import { SettingsSection } from './SettingsSection';
 import { userSourcesStore, type DanmakuApiEntry } from '@/lib/store/user-sources-store';
 import { settingsStore } from '@/lib/store/settings-store';
 import { hasPermission } from '@/lib/store/auth-store';
@@ -56,28 +57,25 @@ export function UserDanmakuSettings() {
       <div className="space-y-4">
         {/* Add form */}
         <form onSubmit={handleAdd} className="space-y-3">
-          <div className="flex gap-2 flex-wrap">
+          <div className="flex flex-col gap-2 sm:flex-row">
             <input
               type="text"
               placeholder="API 名称"
               value={name}
               onChange={(e) => { setName(e.target.value); setError(''); }}
-              className="flex-1 px-3 py-2 bg-surface border border-border rounded-2xl text-sm text-text placeholder:text-text-secondary/50 focus:outline-none focus:border-primary"
+              className="min-w-0 flex-1 rounded-xl border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-secondary/50 focus:border-primary focus:outline-none"
             />
             <input
               type="text"
               placeholder="API URL (https://...)"
               value={url}
               onChange={(e) => { setUrl(e.target.value); setError(''); }}
-              className="flex-2 px-3 py-2 bg-surface border border-border rounded-2xl text-sm text-text placeholder:text-text-secondary/50 focus:outline-none focus:border-primary"
+              className="min-w-0 flex-[2] rounded-xl border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-secondary/50 focus:border-primary focus:outline-none"
             />
-            <button
-              type="submit"
-              className="px-4 py-2 bg-primary text-white rounded-2xl text-sm font-medium hover:brightness-110 transition-all cursor-pointer flex items-center gap-1"
-            >
+            <Button type="submit" size="xs" className="shrink-0">
               <Icons.Plus size={14} />
               添加
-            </button>
+            </Button>
           </div>
           {error && (
             <p className="text-xs text-danger">{error}</p>
@@ -85,11 +83,13 @@ export function UserDanmakuSettings() {
         </form>
 
         {/* API list with radio select */}
-        <div className="space-y-2">
-          {/* System default option */}
+        <div className="space-y-2" role="radiogroup" aria-label="弹幕 API 选择">
           <button
+            type="button"
+            role="radio"
+            aria-checked={activeId === null}
             onClick={() => userSourcesStore.setActiveDanmakuApi(null)}
-            className={`w-full flex items-center gap-3 px-4 py-2.5 bg-surface border rounded-2xl text-left transition-all cursor-pointer ${activeId === null ? 'border-primary bg-primary/5' : 'border-border'
+            className={`flex w-full items-center gap-3 rounded-xl border bg-surface px-3.5 py-2 text-left transition-all cursor-pointer ${activeId === null ? 'border-primary/40 bg-primary/5' : 'border-border hover:border-primary/25'
               }`}
           >
             <span className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${activeId === null ? 'border-primary' : 'border-border'
@@ -110,11 +110,14 @@ export function UserDanmakuSettings() {
           </button>
 
           {apis.map(api => (
-            <div key={api.id} className={`flex items-center gap-3 px-4 py-2.5 bg-surface border rounded-2xl ${activeId === api.id ? 'border-primary bg-primary/5' : 'border-border'
+            <div key={api.id} className={`flex items-center gap-3 rounded-xl border bg-surface px-3.5 py-2 ${activeId === api.id ? 'border-primary/40 bg-primary/5' : 'border-border'
               }`}>
               <button
+                type="button"
+                role="radio"
+                aria-checked={activeId === api.id}
                 onClick={() => userSourcesStore.setActiveDanmakuApi(api.id)}
-                className="flex items-center gap-3 flex-1 min-w-0 text-left cursor-pointer"
+                className="flex flex-1 items-center gap-3 min-w-0 text-left cursor-pointer"
               >
                 <span className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${activeId === api.id ? 'border-primary' : 'border-border'
                   }`}>
@@ -126,8 +129,10 @@ export function UserDanmakuSettings() {
                 </div>
               </button>
               <button
+                type="button"
                 onClick={() => userSourcesStore.removeDanmakuApi(api.id)}
-                className="p-1 text-text-secondary hover:text-danger transition-colors cursor-pointer shrink-0"
+                aria-label={`删除 ${api.name}`}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-danger/10 hover:text-danger cursor-pointer"
               >
                 <Icons.Trash size={14} />
               </button>

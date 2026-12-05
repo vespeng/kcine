@@ -91,7 +91,7 @@ export function SubscriptionImportTab({
                             <button
                                 onClick={handleAdd}
                                 disabled={loading || !url.trim() || !name.trim()}
-                                className="px-4 py-2 rounded-2xl bg-primary text-white font-medium hover:brightness-110 disabled:opacity-50 transition-all shadow-sm"
+                                className="px-4 py-2 rounded-2xl bg-primary text-white font-medium hover:brightness-110 disabled:opacity-50 transition-all shadow-card"
                             >
                                 {loading ? '添加中...' : '添加'}
                             </button>

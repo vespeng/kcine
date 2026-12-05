@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Switch } from '@/components/ui/Switch';
 import type { VideoSource } from '@/lib/types';
 
 interface SourceManagerProps {
@@ -39,34 +40,22 @@ export function SourceManager({
       {sources.map((source, index) => (
         <div
           key={source.id}
-          className="bg-surface backdrop-blur-xl border border-border rounded-2xl p-4 transition-all duration-300"
+          className="group rounded-xl border border-border/70 bg-surface p-3 transition-all duration-200 hover:border-primary/20"
         >
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 flex-1 min-w-0">
-              {/* Toggle Switch */}
-              <button
-                onClick={() => handleToggle(source.id)}
-                className="relative inline-block w-12 h-7 shrink-0 cursor-pointer"
-                aria-label={`切换 ${source.name} 状态`}
-              >
-                <span
-                  className={`absolute inset-0 rounded-full transition-all duration-400 ease-fluid ${source.enabled
-                    ? 'bg-primary'
-                    : 'bg-text/20'
-                    }`}
-                />
-                <span
-                  className={`absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full shadow-sm transition-transform duration-400 ease-fluid ${source.enabled ? 'translate-x-5' : 'translate-x-0'
-                    }`}
-                />
-              </button>
+              <Switch
+                checked={source.enabled === true}
+                onChange={() => handleToggle(source.id)}
+                ariaLabel={`切换 ${source.name} 状态`}
+              />
 
               {/* Source Info */}
               <div className="flex-1 min-w-0">
                 <div className="font-semibold text-text truncate">
                   {source.name}
                 </div>
-                <div className="text-sm text-text-secondary truncate">
+                <div className="text-xs text-text-secondary truncate">
                   {source.baseUrl}
                 </div>
               </div>

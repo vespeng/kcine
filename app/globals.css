@@ -92,12 +92,12 @@
 
   /* 圆角（覆盖 v4 默认值） */
   --radius-sm: 4px;
-  --radius-md: 8px; /* 覆盖默认 6px；原 8px 场景（旧 rounded-lg）统一用 rounded-md */
-  --radius-lg: 12px; /* 覆盖默认 8px，对齐 --radius-lg */
-  --radius-xl: 16px; /* 覆盖默认 12px；紧凑面板/列表项档（搜索历史下拉等） */
-  --radius-2xl: 24px; /* 覆盖默认 16px，对齐项目事实标准 --radius-2xl */
-  --radius-2xl-inset: calc(var(--radius-2xl) - 4px); /* 24px 容器内缩 4px 的滑块指示器 */
-  --radius-full: 9999px; /* 胶囊圆角 / 圆形头像 */
+  --radius-md: 8px; /* 微小组件：复选框、角标 */
+  --radius-lg: 12px; /* 嵌套控件：下拉行、图标按钮、代码块 */
+  --radius-xl: 20px; /* 统一控件圆角：按钮、输入框、选项、列表项 */
+  --radius-2xl: 20px; /* 统一卡片圆角：与控件保持一致 */
+  --radius-2xl-inset: calc(var(--radius-2xl) - 4px); /* 容器内缩 4px 的滑块指示器 */
+  --radius-full: 9999px; /* 胶囊、标签、圆形图标按钮 */
 
   /* 位移 */
   --translate-gate-shift: 7vh; /* 门禁页入场垂直位移 */

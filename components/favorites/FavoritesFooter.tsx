@@ -18,10 +18,11 @@ export function FavoritesFooter({ hasFavorites, onClearAll }: FavoritesFooterPro
         <footer className="mt-4 pt-4 border-t border-border">
             <Button
                 variant="secondary"
+                size="sm"
                 onClick={onClearAll}
-                className="w-full flex items-center justify-center gap-2"
+                className="w-full"
             >
-                <Icons.Trash size={18} />
+                <Icons.Trash size={14} />
                 清空收藏
             </Button>
         </footer>

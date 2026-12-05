@@ -414,7 +414,7 @@ export function DesktopVideoPlayer({
   return (
     <div
       ref={containerRef}
-      className={`kcine-container relative aspect-video bg-black group ${data.fullscreenMode === 'window' ? 'is-web-fullscreen' : ''
+      className={`kcine-container relative aspect-video bg-panel group ${data.fullscreenMode === 'window' ? 'is-web-fullscreen' : ''
         } ${shouldForceLandscape ? 'force-landscape' : ''} ${isTopAlignedWebFullscreen ? 'top-align-stage' : ''} overflow-hidden rounded-none sm:rounded-2xl`}
       style={containerStyle}
       onMouseMove={() => { handleMouseMove(); }}

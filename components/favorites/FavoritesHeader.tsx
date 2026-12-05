@@ -22,11 +22,12 @@ export function FavoritesHeader({ onClose }: FavoritesHeaderProps) {
                 </h2>
             </div>
             <button
+                type="button"
                 onClick={onClose}
-                className="p-2 hover:bg-surface rounded-full transition-colors cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-border cursor-pointer"
                 aria-label="关闭"
             >
-                <Icons.X size={24} className="text-text-secondary" />
+                <Icons.X size={18} className="text-text-secondary" />
             </button>
         </header>
     );

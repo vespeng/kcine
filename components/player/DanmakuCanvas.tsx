@@ -46,6 +46,10 @@ function readCssPixelValue(value: string): number | undefined {
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
+function readThemeColor(name: string, fallback: string): string {
+  return window.getComputedStyle(document.body).getPropertyValue(name).trim() || fallback;
+}
+
 function readCanvasMetrics(canvas: HTMLCanvasElement): DanmakuCanvasMetrics | null {
   const style = window.getComputedStyle(canvas);
   const rect = canvas.getBoundingClientRect();
@@ -329,6 +333,8 @@ export function DanmakuCanvas({ comments, currentTime, isPlaying }: DanmakuCanva
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
+      const defaultTextColor = readThemeColor('--color-on-image-strong', '#ffffff');
+      const strokeColor = readThemeColor('--color-veil-heavy', 'rgba(0,0,0,0.8)');
       const metrics = metricsRef.current ?? syncCanvasSize();
       if (!metrics) {
         rafRef.current = requestAnimationFrame(animate);
@@ -346,8 +352,8 @@ export function DanmakuCanvas({ comments, currentTime, isPlaying }: DanmakuCanva
         ctx.textBaseline = 'middle';
 
         for (const d of activeRef.current) {
-          ctx.fillStyle = d.comment.color || '#ffffff';
-          ctx.strokeStyle = 'rgba(0,0,0,0.8)';
+          ctx.fillStyle = d.comment.color || defaultTextColor;
+          ctx.strokeStyle = strokeColor;
           ctx.lineWidth = 2;
           ctx.lineJoin = 'round';
           ctx.strokeText(d.comment.text, d.x, d.y);
@@ -395,8 +401,8 @@ export function DanmakuCanvas({ comments, currentTime, isPlaying }: DanmakuCanva
       ctx.textBaseline = 'middle';
 
       for (const d of activeRef.current) {
-        ctx.fillStyle = d.comment.color || '#ffffff';
-        ctx.strokeStyle = 'rgba(0,0,0,0.8)';
+        ctx.fillStyle = d.comment.color || defaultTextColor;
+        ctx.strokeStyle = strokeColor;
         ctx.lineWidth = 2;
         ctx.lineJoin = 'round';
         ctx.strokeText(d.comment.text, d.x, d.y);

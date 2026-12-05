@@ -28,7 +28,7 @@ export function SiteLogo() {
         );
     }
 
-    const triangleColor = actualTheme === 'dark' ? '#ffffff' : '#000000';
+    const triangleColor = actualTheme === 'dark' ? 'var(--color-on-image-strong)' : 'var(--color-text)';
 
     return (
         <svg
@@ -42,16 +42,16 @@ export function SiteLogo() {
         >
             <defs>
                 <linearGradient id="topBand" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#7cc6ff" />
-                    <stop offset="100%" stopColor="#1a86f2" />
+                    <stop offset="0%" stopColor="var(--color-primary-light)" />
+                    <stop offset="100%" stopColor="var(--color-primary-hover)" />
                 </linearGradient>
                 <linearGradient id="bottomBand" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#1a86f2" />
-                    <stop offset="100%" stopColor="#0066cc" />
+                    <stop offset="0%" stopColor="var(--color-primary-hover)" />
+                    <stop offset="100%" stopColor="var(--accent-color-light)" />
                 </linearGradient>
                 <linearGradient id="tailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#0066cc" />
-                    <stop offset="100%" stopColor="#004d99" />
+                    <stop offset="0%" stopColor="var(--accent-color-light)" />
+                    <stop offset="100%" stopColor="var(--color-primary-dark)" />
                 </linearGradient>
             </defs>
 

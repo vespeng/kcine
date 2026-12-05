@@ -1,11 +1,11 @@
 'use client';
 
 /**
- * IPTVChannelGrid - Displays IPTV channels grouped by category with search
- * Uses pagination to handle large playlists without freezing.
+ * IPTV 频道栅格按来源与分组筛选，并通过分页渲染大列表。
  */
 
 import { useState, useMemo } from 'react';
+import { FilterChip } from '@/components/ui/FilterChip';
 import { Icons } from '@/components/ui/Icon';
 import type { M3UChannel } from '@/lib/utils/m3u-parser';
 import type { IPTVSource } from '@/lib/store/iptv-store';
@@ -99,10 +99,11 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
             <Icons.Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary" />
             <input
               type="text"
+              aria-label="搜索频道"
               placeholder="搜索频道..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 bg-surface border border-border rounded-2xl text-sm text-text placeholder:text-text-secondary/50 focus:outline-none focus:border-primary"
+              className="w-full min-h-touch pl-8 pr-3 bg-surface border border-border rounded-2xl text-sm text-text placeholder:text-text-secondary/50 focus:outline-none focus:border-primary"
             />
           </div>
         </div>
@@ -115,31 +116,27 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
 
         {hasMultipleSources && sources && (
           <div className="mt-3 flex gap-1.5 flex-wrap">
-            <button
+            <FilterChip
+              active={selectedSourceId === null}
+              aria-label="全部来源"
               onClick={() => setSelectedSourceId(null)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-2xl border transition-all cursor-pointer ${
-                selectedSourceId === null
-                  ? 'bg-primary border-primary text-white'
-                  : 'bg-surface border-border text-text hover:border-primary/30'
-              }`}
+              className="rounded-2xl"
             >
               全部
-            </button>
+            </FilterChip>
             {orderedSources.map((source) => {
               const sourceData = channelsBySource![source.id];
               if (!sourceData) return null;
               return (
-                <button
+                <FilterChip
                   key={source.id}
+                  active={selectedSourceId === source.id}
+                  aria-label={`来源 ${source.name}`}
                   onClick={() => setSelectedSourceId(source.id === selectedSourceId ? null : source.id)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-2xl border transition-all cursor-pointer ${
-                    selectedSourceId === source.id
-                      ? 'bg-primary border-primary text-white'
-                      : 'bg-surface border-border text-text hover:border-primary/30'
-                  }`}
+                  className="rounded-2xl"
                 >
                   {source.name} ({sourceData.channels.length})
-                </button>
+                </FilterChip>
               );
             })}
           </div>
@@ -147,30 +144,26 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
 
         {effectiveGroups.length > 0 && (
           <div className="mt-3 flex gap-1.5 flex-wrap">
-            <button
+            <FilterChip
+              active={selectedGroup === null}
+              aria-label="全部分组"
               onClick={() => setSelectedGroup(null)}
-              className={`px-3 py-1 text-xs rounded-2xl border transition-all cursor-pointer ${
-                selectedGroup === null
-                  ? 'bg-primary border-primary text-white'
-                  : 'bg-surface border-border text-text hover:border-primary/30'
-              }`}
+              className="rounded-2xl"
             >
               全部 ({effectiveChannels.length})
-            </button>
+            </FilterChip>
             {orderedGroups.map((group) => {
               const count = effectiveChannels.filter((channel) => channel.group === group).length;
               return (
-                <button
+                <FilterChip
                   key={group}
+                  active={selectedGroup === group}
+                  aria-label={`分组 ${group}`}
                   onClick={() => setSelectedGroup(group === selectedGroup ? null : group)}
-                  className={`px-3 py-1 text-xs rounded-2xl border transition-all cursor-pointer ${
-                    selectedGroup === group
-                      ? 'bg-primary border-primary text-white'
-                      : 'bg-surface border-border text-text hover:border-primary/30'
-                  }`}
+                  className="rounded-2xl"
                 >
                   {group} ({count})
-                </button>
+                </FilterChip>
               );
             })}
           </div>
@@ -183,7 +176,10 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
           <button
             key={`${channel.name}-${index}`}
             onClick={() => onSelect(channel)}
-            className={`group p-3 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
+            aria-label={`播放频道 ${channel.name}`}
+            aria-pressed={activeChannel?.url === channel.url}
+            data-focusable
+            className={`group min-h-touch p-3 rounded-2xl border text-left transition-all duration-200 cursor-pointer touch-manipulation ${
               activeChannel?.url === channel.url
                 ? 'bg-primary border-primary text-white shadow-primary-glow'
                 : 'bg-surface border-border hover:bg-primary/10 hover:border-primary/30'
@@ -203,7 +199,7 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
                 <div className={`w-8 h-8 rounded flex items-center justify-center shrink-0 ${
                   activeChannel?.url === channel.url ? 'bg-control-hover' : 'bg-surface'
                 }`}>
-                  <Icons.TV size={14} className={activeChannel?.url === channel.url ? 'text-white/70' : 'text-text-secondary'} />
+                  <Icons.TV size={14} className={activeChannel?.url === channel.url ? 'text-on-image-strong' : 'text-text-secondary'} />
                 </div>
               )}
               <div className="min-w-0 flex-1">
@@ -215,14 +211,14 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
                 <div className="flex items-center gap-1">
                   {channel.group && (
                     <p className={`text-2xs truncate ${
-                      activeChannel?.url === channel.url ? 'text-white/70' : 'text-text-secondary'
+                      activeChannel?.url === channel.url ? 'text-on-image-strong' : 'text-text-secondary'
                     }`}>
                       {channel.group}
                     </p>
                   )}
                   {channel.routes && channel.routes.length > 1 && (
                     <span className={`text-3xs px-1 rounded shrink-0 ${
-                      activeChannel?.url === channel.url ? 'bg-control-hover text-white/80' : 'bg-primary/10 text-primary'
+                      activeChannel?.url === channel.url ? 'bg-control-hover text-on-image-strong' : 'bg-primary/10 text-primary'
                     }`}>
                       {channel.routes.length}线路
                     </span>

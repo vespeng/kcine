@@ -1,3 +1,5 @@
+import { Icons } from '@/components/ui/Icon';
+import { SettingsSection } from './SettingsSection';
 import { type SortOption } from '@/lib/store/settings-store';
 import { sortOptions } from '@/lib/store/settings-helpers';
 
@@ -6,27 +8,57 @@ interface SortSettingsProps {
     onSortChange: (sort: SortOption) => void;
 }
 
+const SORT_DESCRIPTIONS: Record<SortOption, string> = {
+    'default': '综合来源与匹配度',
+    'relevance': '按搜索词匹配度优先',
+    'latency-asc': '低延迟来源优先',
+    'date-desc': '最新发布优先',
+    'date-asc': '较早发布优先',
+    'rating-desc': '高评分内容优先',
+    'name-asc': '按名称升序',
+    'name-desc': '按名称降序',
+};
+
 export function SortSettings({ sortBy, onSortChange }: SortSettingsProps) {
     return (
-        <div className="bg-surface border border-border rounded-2xl shadow-card p-4 sm:p-6">
-            <h2 className="text-lg font-semibold text-text mb-3">搜索结果排序</h2>
-            <p className="text-sm text-text-secondary mb-4">
-                选择搜索结果的默认排序方式
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {(Object.keys(sortOptions) as SortOption[]).map((option) => (
-                    <button
-                        key={option}
-                        onClick={() => onSortChange(option)}
-                        className={`px-4 py-3 rounded-2xl border text-left font-medium transition-all duration-200 cursor-pointer ${sortBy === option
-                            ? 'bg-primary border-primary text-white'
-                            : 'bg-surface border-border text-text hover:bg-primary/10'
-                            }`}
-                    >
-                        {sortOptions[option]}
-                    </button>
-                ))}
+        <SettingsSection
+            title="搜索结果排序"
+            description="设置搜索结果的默认排序方式。"
+        >
+            <div className="divide-y divide-border overflow-hidden rounded-xl border border-border">
+                {(Object.keys(sortOptions) as SortOption[]).map((option) => {
+                    const selected = sortBy === option;
+
+                    return (
+                        <button
+                            key={option}
+                            type="button"
+                            onClick={() => onSortChange(option)}
+                            aria-pressed={selected}
+                            className={`flex min-h-11 w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left transition-colors cursor-pointer ${selected ? 'bg-primary/5' : 'hover:bg-primary/5'
+                                }`}
+                        >
+                            <span className="min-w-0">
+                                <span className={`block text-sm font-medium ${selected ? 'text-primary' : 'text-text'}`}>
+                                    {sortOptions[option]}
+                                </span>
+                                <span className="mt-0.5 block text-xs text-text-secondary">
+                                    {SORT_DESCRIPTIONS[option]}
+                                </span>
+                            </span>
+                            <span
+                                className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${selected
+                                    ? 'border-primary bg-primary text-white'
+                                    : 'border-border text-transparent'
+                                    }`}
+                                aria-hidden="true"
+                            >
+                                <Icons.Check size={11} />
+                            </span>
+                        </button>
+                    );
+                })}
             </div>
-        </div>
+        </SettingsSection>
     );
 }

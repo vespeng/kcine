@@ -1,7 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
+import { FilterChip } from '@/components/ui/FilterChip';
 import { Icons } from '@/components/ui/Icon';
+import { useDropdownDismiss } from '@/lib/hooks/useDropdownDismiss';
 
 /**
  * 豆瓣/TMDB 共用的标签分组配置，按精选/类型/地区/年份分组展示。
@@ -61,26 +63,8 @@ export function CategoryFilter({
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
 
-    // 点击面板外或按 Esc 时收起下拉
-    useEffect(() => {
-        if (!isDropdownOpen) return;
-
-        const handlePointerDown = (e: MouseEvent) => {
-            if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-                setIsDropdownOpen(false);
-            }
-        };
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') setIsDropdownOpen(false);
-        };
-
-        document.addEventListener('mousedown', handlePointerDown);
-        document.addEventListener('keydown', handleKeyDown);
-        return () => {
-            document.removeEventListener('mousedown', handlePointerDown);
-            document.removeEventListener('keydown', handleKeyDown);
-        };
-    }, [isDropdownOpen]);
+    const closeDropdown = useCallback(() => setIsDropdownOpen(false), []);
+    useDropdownDismiss(isDropdownOpen, containerRef, closeDropdown);
 
     const groups: TagGroup[] = (tagGroups ?? CATEGORY_TAGS[contentType]).map((group) => ({
         ...group,
@@ -90,14 +74,9 @@ export function CategoryFilter({
     const chipShellClass = (active: boolean) => `
         flex items-center rounded-full transition-all select-none
         ${active
-            ? 'bg-primary text-white shadow-md scale-105'
-            : 'bg-surface backdrop-blur-xl text-text border border-border hover:border-primary hover:scale-105'
+            ? 'bg-primary text-white shadow-card'
+            : 'bg-surface border border-border text-text hover:border-primary'
         }
-    `;
-
-    const optionButtonClass = (active: boolean) => `
-        px-4 py-1.5 text-xs font-medium transition-all whitespace-nowrap rounded-full cursor-pointer select-none
-        ${active ? 'bg-primary text-white shadow-md' : 'text-text hover:bg-primary/10'}
     `;
 
     // 点击分类主体：切换分类并重置为「全部」，不展开下拉
@@ -111,32 +90,24 @@ export function CategoryFilter({
             {/* 分类行：推荐 / 电影 / 剧集；独立路由模式下仅显示筛选按钮 */}
             <div className="flex items-center gap-3 flex-wrap">
                 {!showCategories ? (
-                    <button
-                        type="button"
+                    <FilterChip
+                        active={isDropdownOpen}
                         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                         aria-expanded={isDropdownOpen}
-                        className="flex items-center gap-1 pl-4 pr-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-full cursor-pointer select-none bg-surface backdrop-blur-xl text-text border border-border hover:border-primary transition-all"
+                        className="flex items-center gap-1"
                     >
                         筛选
                         <Icons.ChevronDown
                             size={14}
                             className={`transition-transform duration-250 ${isDropdownOpen ? 'rotate-180' : ''}`}
                         />
-                    </button>
+                    </FilterChip>
                 ) : (
                     <>
                         {recommendAvailable && (
-                            <button
-                                type="button"
-                                onClick={onRecommendSelect}
-                                className={`px-4 py-1.5 text-xs font-medium transition-all whitespace-nowrap rounded-full cursor-pointer select-none ${
-                                    isRecommendActive
-                                        ? 'bg-primary text-white shadow-md scale-105'
-                                        : 'bg-surface backdrop-blur-xl text-text border border-border hover:border-primary hover:scale-105'
-                                }`}
-                            >
+                            <FilterChip active={isRecommendActive} onClick={onRecommendSelect}>
                                 推荐
-                            </button>
+                            </FilterChip>
                         )}
                         {(['movie', 'tv'] as const).map((type) => {
                             const isActive = type === contentType && !isRecommendActive;
@@ -145,7 +116,7 @@ export function CategoryFilter({
                                     <button
                                         type="button"
                                         onClick={() => handleCategoryClick(type)}
-                                        className="pl-4 pr-2 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer"
+                                        className="min-h-touch pl-4 pr-2 text-xs font-medium whitespace-nowrap cursor-pointer"
                                     >
                                         {type === 'movie' ? '电影' : '剧集'}
                                     </button>
@@ -153,7 +124,7 @@ export function CategoryFilter({
                                         type="button"
                                         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                                         aria-label={`展开${type === 'movie' ? '电影' : '剧集'}标签`}
-                                        className="pr-3 py-1.5 -ml-1 flex items-center cursor-pointer"
+                                        className="min-h-touch pr-3 -ml-1 flex items-center cursor-pointer"
                                     >
                                         <Icons.ChevronDown
                                             size={14}
@@ -184,14 +155,13 @@ export function CategoryFilter({
                                     {group.tags.map((tag) => {
                                         const value = tag === ALL_OPTION ? defaultTag : tag;
                                         return (
-                                            <button
+                                            <FilterChip
                                                 key={tag}
-                                                type="button"
+                                                active={selectedTags.includes(value)}
                                                 onClick={() => onTagSelect(value)}
-                                                className={optionButtonClass(selectedTags.includes(value))}
                                             >
                                                 {tag}
-                                            </button>
+                                            </FilterChip>
                                         );
                                     })}
                                 </div>

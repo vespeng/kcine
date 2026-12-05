@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { clearSession, getSession, type Permission, type Role } from '@/lib/store/auth-store';
+import { Button } from '@/components/ui/Button';
 import { SettingsSection } from './SettingsSection';
 import { Icons } from '@/components/ui/Icon';
 import { ALL_PERMISSIONS, ROLE_PERMISSIONS } from '@/lib/auth/permissions';
@@ -285,7 +286,7 @@ export function AccountSettings() {
 
   return (
     <SettingsSection title="账户管理" description="查看当前登录用户，并根据部署模式管理访问账户。">
-      <div className="space-y-6">
+      <div className="space-y-5">
         {session && <SessionProfileCard session={session} onLogout={logoutAndReload} />}
 
         <AuthModeNotice isManagedMode={isManagedMode} loginMode={loginMode} />
@@ -304,20 +305,21 @@ export function AccountSettings() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button
+                  <Button
+                    variant="secondary"
+                    size="xs"
                     onClick={restoreDrafts}
                     disabled={!isDirty || isSaving}
-                    className="px-3 py-1.5 text-xs bg-surface border border-border rounded-full text-text-secondary disabled:opacity-50 cursor-pointer"
                   >
                     取消修改
-                  </button>
-                  <button
+                  </Button>
+                  <Button
+                    size="xs"
                     onClick={saveManagedAccounts}
                     disabled={!isDirty || isSaving}
-                    className="px-3 py-1.5 text-xs bg-primary text-white rounded-full disabled:opacity-50 cursor-pointer"
                   >
                     {isSaving ? '保存中...' : '保存修改'}
-                  </button>
+                  </Button>
                 </div>
               </div>
 
@@ -363,10 +365,11 @@ export function AccountSettings() {
                             )}
                           </div>
                           <button
+                            type="button"
                             onClick={() => removeDraftAccount(index)}
                             disabled={isCurrentAccount}
-                            className="p-1 text-text-secondary hover:text-danger disabled:opacity-50 transition-colors cursor-pointer"
-                            title={isCurrentAccount ? '不能删除当前登录账户' : '删除账户'}
+                            aria-label={isCurrentAccount ? '不能删除当前登录账户' : '删除账户'}
+                            className="flex h-8 w-8 items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-danger/10 hover:text-danger disabled:opacity-50 cursor-pointer"
                           >
                             <Icons.Trash size={14} />
                           </button>

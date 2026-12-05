@@ -10,6 +10,7 @@ interface SegmentedControlProps<T extends string> {
     options: { label: string; value: T }[];
     value: T;
     onChange: (value: T) => void;
+    size?: 'sm' | 'md';
     className?: string;
 }
 
@@ -17,6 +18,7 @@ export function SegmentedControl<T extends string>({
     options,
     value,
     onChange,
+    size = 'md',
     className = '',
 }: SegmentedControlProps<T>) {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -47,14 +49,13 @@ export function SegmentedControl<T extends string>({
         <div
             ref={containerRef}
             className={`
-                relative flex p-1 bg-surface backdrop-blur-xl 
-                border border-border rounded-2xl 
+                relative flex ${size === 'sm' ? 'p-0.5' : 'p-1'} bg-surface backdrop-blur-xl
+                border border-border rounded-xl
                 shadow-card ${className}
             `}
         >
-            {/* Sliding Indicator */}
             <div
-                className="absolute top-1 bottom-1 bg-primary rounded-2xl-inset shadow-primary-glow-sm transition-all duration-300 ease-fluid"
+                className={`absolute ${size === 'sm' ? 'inset-y-0.5 rounded-lg' : 'inset-y-1 rounded-2xl-inset'} bg-primary shadow-primary-glow-sm transition-all duration-300 ease-fluid`}
                 style={{
                     left: `${indicatorStyle.left}px`,
                     width: `${indicatorStyle.width}px`,
@@ -67,8 +68,10 @@ export function SegmentedControl<T extends string>({
                     key={option.value}
                     data-value={option.value}
                     onClick={() => onChange(option.value)}
+                    aria-pressed={value === option.value}
                     className={`
-                        relative z-10 flex-1 py-2 px-4 text-sm font-semibold transition-colors duration-200
+                        relative z-10 flex-1 whitespace-nowrap font-semibold transition-colors duration-200 touch-manipulation cursor-pointer
+                        ${size === 'sm' ? 'min-h-8 px-3 text-xs' : 'min-h-10 px-4 text-sm'}
                         ${value === option.value ? 'text-white' : 'text-text-secondary hover:text-text'}
                     `}
                 >

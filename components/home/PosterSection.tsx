@@ -101,7 +101,7 @@ export function PosterSection({
       </div>
 
       {loading ? (
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 md:gap-4 lg:gap-6">
+        <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 gap-2 md:gap-4 lg:gap-6">
           {Array.from({ length: PAGE_LIMIT }).map((_, index) => (
             <div key={index} className="aspect-poster rounded-2xl bg-surface animate-pulse" />
           ))}
@@ -109,7 +109,7 @@ export function PosterSection({
       ) : items.length === 0 ? (
         <p className="py-8 text-sm text-text-secondary text-center">暂无内容</p>
       ) : (
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 md:gap-4 lg:gap-6">
+        <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 gap-2 md:gap-4 lg:gap-6">
           {items.map((movie) => (
             <MovieCard key={movie.id} movie={movie} onMovieClick={onMovieClick} />
           ))}

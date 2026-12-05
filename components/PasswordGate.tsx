@@ -326,7 +326,7 @@ export function PasswordGate({
                 setError('');
               }}
               placeholder="输入用户名..."
-              className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-surface border border-border focus:outline-none focus:border-primary transition-all duration-400 ease-fluid text-text placeholder:text-text-secondary"
+              className="w-full pl-12 pr-4 py-2.5 rounded-2xl bg-surface border border-border focus:outline-none focus:border-primary transition-all duration-400 ease-fluid text-text placeholder:text-text-secondary"
               autoComplete="username"
               autoFocus
             />

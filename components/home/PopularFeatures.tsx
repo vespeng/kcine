@@ -1,13 +1,6 @@
 /**
- * PopularFeatures - Main component for popular movies section
- * Displays TMDB recommendations with douban fallback, category dropdown filtering
- * and infinite scroll. Includes personalized "推荐" category when user
- * has 2+ watched items.
- *
- * mode:
- * - home: 分类切换 + 标签筛选 + 推荐切换（首页行为）
- * - movie / tv / variety / anime: 固定内容频道，仅保留标签筛选（独立路由）
- * - recommend: 个性化推荐；无足够观看历史时降级为热门列表并引导
+ * 热门内容区按模式承载分类切换、标签筛选与无限滚动列表。
+ * 推荐模式在无足够观看历史时降级为热门列表。
  */
 
 'use client';
@@ -15,7 +8,7 @@
 import { useEffect, useState } from 'react';
 import { CategoryFilter, type TagGroup } from './CategoryFilter';
 import { MovieGrid } from './MovieGrid';
-import { Spinner } from '@/components/ui/Spinner';
+import { PageLoading } from '@/components/ui/PageLoading';
 import { NoResults } from '@/components/search/NoResults';
 import { usePopularMovies } from './hooks/usePopularMovies';
 import { usePersonalizedRecommendations } from './hooks/usePersonalizedRecommendations';
@@ -125,14 +118,7 @@ export function PopularFeatures({
   };
 
   if (directPlayStatus === 'loading') {
-    return (
-      <div className="flex justify-center py-20">
-        <div className="flex flex-col items-center gap-3">
-          <Spinner size="lg" label="加载中" />
-          <p className="text-sm text-text-secondary">加载中...</p>
-        </div>
-      </div>
-    );
+    return <PageLoading className="py-20" />;
   }
 
   if (directPlayStatus === 'notfound') {

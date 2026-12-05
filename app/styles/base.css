@@ -38,7 +38,6 @@ body {
 *:focus-visible {
     outline: 2px solid var(--accent-color);
     outline-offset: 2px;
-    border-radius: var(--radius-2xl);
 }
 
 button:focus-visible,
@@ -61,10 +60,6 @@ select:focus,
 select:focus-visible {
     outline: none;
     outline-offset: 0;
-}
-
-[class*="rounded-full"]:focus-visible {
-    border-radius: var(--radius-full);
 }
 
 /* Scrollbar Styles */
@@ -177,10 +172,6 @@ nav:where(.sticky, .fixed),
     transform: translateZ(0);
 }
 
-[class*="grid"]>a {
-    animation: fadeInUp 0.2s ease-out;
-}
-
 @supports (content-visibility: auto) {
     img {
         content-visibility: auto;
@@ -189,11 +180,6 @@ nav:where(.sticky, .fixed),
 
 img {
     transform: translateZ(0);
-}
-
-body.scrolling,
-body.scrolling * {
-    pointer-events: none;
 }
 
 .group:hover img,

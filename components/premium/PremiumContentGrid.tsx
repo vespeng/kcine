@@ -1,11 +1,11 @@
 'use client';
 
-import Link from 'next/link';
-import { Video } from '@/lib/types';
-import Image from 'next/image';
 import React from 'react';
+import { Video } from '@/lib/types';
+import { VideoCard } from '@/components/search/VideoCard';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { Icons } from '@/components/ui/Icon';
-import { Spinner } from '@/components/ui/Spinner';
+import { PageLoading } from '@/components/ui/PageLoading';
 
 interface PremiumContentGridProps {
     videos: Video[];
@@ -15,6 +15,8 @@ interface PremiumContentGridProps {
     loadMoreRef: React.RefObject<HTMLDivElement | null>;
 }
 
+const noop = () => {};
+
 export function PremiumContentGrid({
     videos,
     loading,
@@ -23,13 +25,13 @@ export function PremiumContentGrid({
     loadMoreRef,
 }: PremiumContentGridProps) {
     if (videos.length === 0 && !loading) {
-        return <PremiumGridEmpty />;
+        return <EmptyState icon={Icons.Film} title="暂无内容" />;
     }
 
     return (
         <>
-            <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 xl:grid-cols-8 2xl:grid-cols-8 gap-2 md:gap-4 lg:gap-6 max-w-page mx-auto">
-                {videos.map((video) => {
+            <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 xl:grid-cols-8 2xl:grid-cols-8 gap-2 md:gap-4 lg:gap-6 max-w-page mx-auto" role="list">
+                {videos.map((video, index) => {
                     const videoUrl = `/player?${new URLSearchParams({
                         id: String(video.vod_id),
                         source: video.source,
@@ -38,84 +40,27 @@ export function PremiumContentGrid({
                     }).toString()}`;
 
                     return (
-                        <Link
+                        <VideoCard
                             key={`${video.source}-${video.vod_id}`}
-                            href={videoUrl}
-                            className="group relative z-1 hover:z-100 content-visibility-auto cursor-pointer hover:-translate-y-0.5 transition-transform duration-200 ease-out"
-                        >
-                            <div className="relative aspect-poster bg-surface overflow-hidden rounded-2xl">
-                                {video.vod_pic ? (
-                                    <Image
-                                        src={video.vod_pic}
-                                        alt={video.vod_name}
-                                        fill
-                                        sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
-                                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                                        loading="eager"
-                                        unoptimized
-                                    />
-                                ) : (
-                                    <div className="w-full h-full flex items-center justify-center text-text-secondary">
-                                        无封面
-                                    </div>
-                                )}
-                                {video.vod_remarks && (
-                                    <div className="absolute top-2 right-2 bg-veil-heavy px-2 py-1 flex items-center gap-1 rounded-full">
-                                        <span className="text-xs font-bold text-white">
-                                            {video.vod_remarks}
-                                        </span>
-                                    </div>
-                                )}
-                            </div>
-                            <div className="p-1">
-                                <h3 className="font-semibold text-sm text-left text-text line-clamp-1 leading-snug group-hover:text-primary transition-colors">
-                                    {video.vod_name}
-                                </h3>
-                            </div>
-                        </Link>
+                            video={video}
+                            videoUrl={videoUrl}
+                            cardId={`${video.source}-${video.vod_id}-${index}`}
+                            isActive={false}
+                            onCardClick={noop}
+                            isPremium
+                            showFavorite={false}
+                            showSourceBadge={false}
+                        />
                     );
                 })}
             </div>
 
-            {/* Prefetch Trigger - Earlier */}
             {hasMore && !loading && <div ref={prefetchRef} className="h-1" />}
-
-            {/* Loading Indicator */}
-            {loading && <PremiumGridLoading />}
-
-            {/* Intersection Observer Target */}
+            {loading && <PageLoading />}
             {hasMore && !loading && <div ref={loadMoreRef} className="h-20" />}
-
-            {/* No More Content */}
-            {!hasMore && videos.length > 0 && <PremiumGridNoMore />}
+            {!hasMore && videos.length > 0 && (
+                <p className="text-center py-12 text-text-secondary">没有更多内容了</p>
+            )}
         </>
-    );
-}
-
-function PremiumGridLoading() {
-    return (
-        <div className="flex justify-center py-12">
-            <div className="flex flex-col items-center gap-3">
-                <Spinner size="lg" label="加载中" />
-                <p className="text-sm text-text-secondary">加载中...</p>
-            </div>
-        </div>
-    );
-}
-
-function PremiumGridNoMore() {
-    return (
-        <div className="text-center py-12">
-            <p className="text-text-secondary">没有更多内容了</p>
-        </div>
-    );
-}
-
-function PremiumGridEmpty() {
-    return (
-        <div className="text-center py-20">
-            <Icons.Film size={64} className="text-text-secondary mx-auto mb-4" />
-            <p className="text-text-secondary">暂无内容</p>
-        </div>
     );
 }

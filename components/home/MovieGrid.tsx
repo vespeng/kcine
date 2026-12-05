@@ -5,7 +5,7 @@
 import { MovieCard } from './MovieCard';
 import { Icons } from '@/components/ui/Icon';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { Spinner } from '@/components/ui/Spinner';
+import { PageLoading } from '@/components/ui/PageLoading';
 import type { MediaItem } from '@/lib/types';
 
 interface MovieGridProps {
@@ -45,7 +45,7 @@ export function MovieGrid({
       {hasMore && !loading && <div ref={prefetchRef} className="h-1" />}
 
       {/* Loading Indicator */}
-      {loading && <MovieGridLoading />}
+      {loading && <PageLoading />}
 
       {/* Intersection Observer Target */}
       {hasMore && !loading && <div ref={loadMoreRef} className="h-20" />}
@@ -53,17 +53,6 @@ export function MovieGrid({
       {/* No More Content */}
       {!hasMore && movies.length > 0 && <MovieGridNoMore />}
     </>
-  );
-}
-
-function MovieGridLoading() {
-  return (
-    <div className="flex justify-center py-12">
-      <div className="flex flex-col items-center gap-3">
-        <Spinner size="lg" label="加载中" />
-        <p className="text-sm text-text-secondary">加载中...</p>
-      </div>
-    </div>
   );
 }
 

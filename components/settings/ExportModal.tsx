@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/Button';
-import { ModalBackdrop } from '@/components/ui/ModalBackdrop';
+import { ModalShell } from '@/components/ui/ModalShell';
 
 interface ExportModalProps {
   isOpen: boolean;
@@ -26,36 +26,13 @@ export function ExportModal({ isOpen, onClose, onExport }: ExportModalProps) {
     onClose();
   };
 
-  if (!isOpen) return null;
-
   return (
-    <>
-      <ModalBackdrop isOpen={isOpen} onClose={onClose} />
-
-      {/* Modal */}
-      <div
-        className={`fixed top-1/2 left-1/2 z-modal w-modal max-w-md -translate-x-1/2 transition-all duration-300 ${isOpen
-            ? 'opacity-100 -translate-y-1/2 scale-100'
-            : 'opacity-0 -translate-y-2/5 scale-95 pointer-events-none'
-          }`}
-      >
-        <div className="bg-surface backdrop-blur-xl border border-border rounded-2xl shadow-overlay p-6">
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="text-xl font-semibold text-text">
-              导出设置
-            </h3>
-            <button
-              onClick={onClose}
-              className="w-8 h-8 flex items-center justify-center rounded-full bg-surface border border-border text-text hover:bg-primary/10 transition-all duration-200"
-              aria-label="关闭"
-            >
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M18 6L6 18M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-
-          <div className="space-y-4 mb-6">
+    <ModalShell
+      isOpen={isOpen}
+      onClose={onClose}
+      title="导出设置"
+    >
+      <div className="space-y-4 mb-6">
             <p className="text-text-secondary text-sm">
               选择要导出的内容：
             </p>
@@ -115,8 +92,6 @@ export function ExportModal({ isOpen, onClose, onExport }: ExportModalProps) {
               导出
             </Button>
           </div>
-        </div>
-      </div>
-    </>
+    </ModalShell>
   );
 }

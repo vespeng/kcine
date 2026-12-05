@@ -2,6 +2,7 @@
 
 import { AddSourceModal } from '@/components/settings/AddSourceModal';
 import { AppShell } from '@/components/layout/AppShell';
+import { PageContainer } from '@/components/layout/PageContainer';
 import { ExportModal } from '@/components/settings/ExportModal';
 import { ImportModal } from '@/components/settings/ImportModal';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -11,6 +12,7 @@ import { DataSettings } from '@/components/settings/DataSettings';
 import { AccountSettings } from '@/components/settings/AccountSettings';
 import { DisplaySettings } from '@/components/settings/DisplaySettings';
 import { PlayerSettings } from '@/components/settings/PlayerSettings';
+import { SettingsGroup } from '@/components/settings/SettingsGroup';
 import { SettingsHeader } from '@/components/settings/SettingsHeader';
 import { UserSourceSettings } from '@/components/settings/UserSourceSettings';
 import { UserDanmakuSettings } from '@/components/settings/UserDanmakuSettings';
@@ -75,83 +77,77 @@ export default function SettingsPage() {
 
   return (
     <AppShell className="bg-bg bg-page bg-fixed">
-      <div className="max-w-4xl mx-auto px-6 py-8 space-y-8">
-        {/* Header */}
-        <SettingsHeader />
+      <PageContainer className="py-8">
+        <div className="mx-auto max-w-4xl space-y-10">
+          <SettingsHeader />
 
-        {/* Account Settings */}
-        <AccountSettings />
+          <AccountSettings />
 
-        {/* Player Settings */}
-        <PermissionGate permission="player_settings">
-          <PlayerSettings
-            fullscreenType={fullscreenType}
-            onFullscreenTypeChange={handleFullscreenTypeChange}
-            proxyMode={proxyMode}
-            onProxyModeChange={handleProxyModeChange}
-            seekStepSeconds={seekStepSeconds}
-            onSeekStepSecondsChange={handleSeekStepSecondsChange}
-            danmakuApiUrl={danmakuApiUrl}
-            onDanmakuApiUrlChange={handleDanmakuApiUrlChange}
-            danmakuOpacity={danmakuOpacity}
-            onDanmakuOpacityChange={handleDanmakuOpacityChange}
-            danmakuFontSize={danmakuFontSize}
-            onDanmakuFontSizeChange={handleDanmakuFontSizeChange}
-            danmakuDisplayArea={danmakuDisplayArea}
-            onDanmakuDisplayAreaChange={handleDanmakuDisplayAreaChange}
-            showDanmakuApi={hasPermission('danmaku_api')}
-          />
-        </PermissionGate>
+          <SettingsGroup title="播放与显示">
+            <PermissionGate permission="player_settings">
+              <PlayerSettings
+                fullscreenType={fullscreenType}
+                onFullscreenTypeChange={handleFullscreenTypeChange}
+                proxyMode={proxyMode}
+                onProxyModeChange={handleProxyModeChange}
+                seekStepSeconds={seekStepSeconds}
+                onSeekStepSecondsChange={handleSeekStepSecondsChange}
+                danmakuApiUrl={danmakuApiUrl}
+                onDanmakuApiUrlChange={handleDanmakuApiUrlChange}
+                danmakuOpacity={danmakuOpacity}
+                onDanmakuOpacityChange={handleDanmakuOpacityChange}
+                danmakuFontSize={danmakuFontSize}
+                onDanmakuFontSizeChange={handleDanmakuFontSizeChange}
+                danmakuDisplayArea={danmakuDisplayArea}
+                onDanmakuDisplayAreaChange={handleDanmakuDisplayAreaChange}
+                showDanmakuApi={hasPermission('danmaku_api')}
+              />
+            </PermissionGate>
 
-        {/* Display Settings */}
-        <DisplaySettings
-          realtimeLatency={realtimeLatency}
-          searchDisplayMode={searchDisplayMode}
-          rememberScrollPosition={rememberScrollPosition}
-          onRealtimeLatencyChange={handleRealtimeLatencyChange}
-          onSearchDisplayModeChange={handleSearchDisplayModeChange}
-          onRememberScrollPositionChange={handleRememberScrollPositionChange}
-          locale={locale}
-          onLocaleChange={handleLocaleChange}
-          blockedCategories={blockedCategories}
-          onBlockedCategoriesChange={handleBlockedCategoriesChange}
-        />
+            <DisplaySettings
+              realtimeLatency={realtimeLatency}
+              searchDisplayMode={searchDisplayMode}
+              rememberScrollPosition={rememberScrollPosition}
+              onRealtimeLatencyChange={handleRealtimeLatencyChange}
+              onSearchDisplayModeChange={handleSearchDisplayModeChange}
+              onRememberScrollPositionChange={handleRememberScrollPositionChange}
+              locale={locale}
+              onLocaleChange={handleLocaleChange}
+              blockedCategories={blockedCategories}
+              onBlockedCategoriesChange={handleBlockedCategoriesChange}
+            />
+          </SettingsGroup>
 
-        {/* Per-User Source Settings (visible to all logged-in users) */}
-        <UserSourceSettings />
+          <SettingsGroup title="内容与偏好">
+            <UserSourceSettings />
+            <UserDanmakuSettings />
+            <SortSettings sortBy={sortBy} onSortChange={handleSortChange} />
+          </SettingsGroup>
 
-        {/* Per-User Danmaku Settings (visible to all logged-in users) */}
-        <UserDanmakuSettings />
+          <SettingsGroup title="来源与数据">
+            <PermissionGate permission="source_management">
+              <SourceSettings
+                sources={sources}
+                onSourcesChange={handleSourcesChange}
+                onRestoreDefaults={() => setIsRestoreDefaultsDialogOpen(true)}
+                onAddSource={() => {
+                  setEditingSource(null);
+                  setIsAddModalOpen(true);
+                }}
+                onEditSource={handleEditSource}
+              />
+            </PermissionGate>
 
-        {/* Source Management */}
-        <PermissionGate permission="source_management">
-          <SourceSettings
-            sources={sources}
-            onSourcesChange={handleSourcesChange}
-            onRestoreDefaults={() => setIsRestoreDefaultsDialogOpen(true)}
-            onAddSource={() => {
-              setEditingSource(null);
-              setIsAddModalOpen(true);
-            }}
-            onEditSource={handleEditSource}
-          />
-        </PermissionGate>
-
-        {/* Sort Options */}
-        <SortSettings
-          sortBy={sortBy}
-          onSortChange={handleSortChange}
-        />
-
-        {/* Data Management */}
-        <PermissionGate permission="data_management">
-          <DataSettings
-            onExport={() => setIsExportModalOpen(true)}
-            onImport={() => setIsImportModalOpen(true)}
-            onReset={() => setIsResetDialogOpen(true)}
-          />
-        </PermissionGate>
-      </div>
+            <PermissionGate permission="data_management">
+              <DataSettings
+                onExport={() => setIsExportModalOpen(true)}
+                onImport={() => setIsImportModalOpen(true)}
+                onReset={() => setIsResetDialogOpen(true)}
+              />
+            </PermissionGate>
+          </SettingsGroup>
+        </div>
+      </PageContainer>
 
       {/* Modals */}
       <AddSourceModal

@@ -1,8 +1,7 @@
 'use client';
 
 /**
- * VideoGroupCard - Displays grouped videos with same name as single card
- * Following Liquid Glass design system
+ * VideoGroupCard 将同名视频聚合为单张卡片，并保留最低延迟源作为入口。
  */
 
 import { memo, useMemo } from 'react';
@@ -17,11 +16,11 @@ import { parseVideoTitle } from '@/lib/utils/video';
 import { storeGroupedSources } from '@/lib/utils/grouped-sources-cache';
 
 export interface GroupedVideo {
-    /** Representative video (lowest latency) */
+    /** 延迟最低的代表视频 */
     representative: Video;
-    /** All videos in this group */
+    /** 分组内全部视频 */
     videos: Video[];
-    /** Group name (vod_name) */
+    /** 分组名称 */
     name: string;
 }
 
@@ -44,13 +43,11 @@ export const VideoGroupCard = memo<VideoGroupCardProps>(({
 }) => {
     const { representative, videos, name } = group;
 
-    // Best latency from the group, preferring real-time updates
     const bestLatency = useMemo(() => {
         const currentLatencies = videos.map(v => latencies[v.source] ?? v.latency).filter(l => l !== undefined) as number[];
         return currentLatencies.length > 0 ? Math.min(...currentLatencies) : undefined;
     }, [videos, latencies]);
 
-    // Generate URL with grouped sources stored in sessionStorage (avoids long URLs / 414 errors)
     const videoUrl = useMemo(() => {
         const params = new URLSearchParams({
             id: String(representative.vod_id),
@@ -58,7 +55,6 @@ export const VideoGroupCard = memo<VideoGroupCardProps>(({
             title: representative.vod_name,
         });
 
-        // Store group data in sessionStorage and pass short key in URL
         if (videos.length > 1) {
             const groupData = videos.map(v => ({
                 id: v.vod_id,
@@ -83,18 +79,17 @@ export const VideoGroupCard = memo<VideoGroupCardProps>(({
     }, [representative, videos, isPremium]);
 
     return (
-        <div className="relative z-1 hover:z-100">
+        <div className="group relative z-0 hover:z-10 h-full" role="listitem">
             <Link
-                key={cardId}
                 href={videoUrl}
                 onClick={(e) => onCardClick(e, cardId, videoUrl)}
-                role="listitem"
                 aria-label={`${name} - ${videos.length} 个源${representative.vod_remarks ? ` - ${representative.vod_remarks}` : ''}`}
                 prefetch={false}
                 data-focusable
-                className="group cursor-pointer hover:-translate-y-0.5 transition-transform duration-200 ease-out block h-full"
-            >
-                {/* Poster */}
+                className="absolute inset-0 z-0 cursor-pointer"
+            />
+
+            <div className="relative z-10 pointer-events-none h-full hover:-translate-y-0.5 transition-transform duration-200 ease-out">
                 <div className="relative aspect-poster bg-surface overflow-hidden rounded-2xl">
                     {representative.vod_pic ? (
                         <Image
@@ -117,27 +112,22 @@ export const VideoGroupCard = memo<VideoGroupCardProps>(({
                         </div>
                     )}
 
-                    {/* Fallback Icon - visible when image fails */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center -z-10 gap-2">
                         <Icons.Film size={48} className="text-text-secondary opacity-40" />
                         <span className="text-xs text-text-secondary opacity-60 px-2 text-center line-clamp-2">{name}</span>
                     </div>
 
-                    {/* Badge Container */}
                     <div className="absolute top-2 left-2 right-2 z-10 flex items-center justify-between gap-1">
-                        {/* Source count badge */}
                         <Badge variant="primary" className="bg-primary shrink-0">
                             <Icons.Layers size={12} className="mr-1" />
                             {videos.length} 源
                         </Badge>
-
                         {bestLatency !== undefined && (
                             <LatencyBadge latency={bestLatency} className="shrink-0" />
                         )}
                     </div>
 
-                    {/* Favorite Button - Top Right */}
-                    <div className={`absolute top-2 right-2 z-20 transition-opacity duration-200 ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                    <div className={`absolute top-2 right-2 z-20 transition-opacity duration-200 pointer-events-auto ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
                         <FavoriteButton
                             videoId={representative.vod_id}
                             source={representative.source}
@@ -154,7 +144,6 @@ export const VideoGroupCard = memo<VideoGroupCardProps>(({
                         />
                     </div>
 
-                    {/* Overlay */}
                     <div
                         className={`absolute inset-0 bg-veil-strong transition-opacity duration-300 ${isActive ? 'opacity-100 lg:opacity-0 lg:group-hover:opacity-100' : 'opacity-0 lg:group-hover:opacity-100'
                             }`}
@@ -180,13 +169,12 @@ export const VideoGroupCard = memo<VideoGroupCardProps>(({
                     </div>
                 </div>
 
-                {/* Info */}
                 <div className="p-1">
                     <h3 className="font-semibold text-sm text-left text-text line-clamp-1 leading-snug group-hover:text-primary transition-colors">
                         {parseVideoTitle(name).cleanTitle}
                     </h3>
                 </div>
-            </Link>
+            </div>
         </div>
     );
 });

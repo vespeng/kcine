@@ -35,15 +35,16 @@ export function MenuSwitchRow({ icon: Icon, label, checked, isRotated, onChange 
       </div>
       <button
         onClick={() => onChange(!checked)}
-        className={`relative rounded-full transition-all duration-300 cursor-pointer shrink-0 border border-control ${checked
+        aria-label={label}
+        aria-checked={checked}
+        role="switch"
+        className={`relative rounded-full transition-all duration-300 cursor-pointer touch-manipulation shrink-0 border border-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${checked
           ? 'bg-primary shadow-primary-glow-sm'
           : 'bg-control-subtle hover:bg-control'
           } ${isRotated ? 'w-6 h-3.5' : 'w-8 h-icon sm:w-10 sm:h-6'}`}
-        aria-checked={checked}
-        role="switch"
       >
         <span
-          className={`absolute top-0.5 left-0.5 bg-white rounded-full transition-transform duration-300 shadow-dropdown ${isRotated ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5 sm:w-icon sm:h-icon'} ${checked ? (isRotated ? 'translate-x-2.5' : 'translate-x-3.5 sm:translate-x-4.5') : 'translate-x-0'
+          className={`absolute top-0.5 left-0.5 bg-on-image-strong rounded-full transition-transform duration-300 shadow-dropdown ${isRotated ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5 sm:w-icon sm:h-icon'} ${checked ? (isRotated ? 'translate-x-2.5' : 'translate-x-3.5 sm:translate-x-4.5') : 'translate-x-0'
             }`}
         />
       </button>

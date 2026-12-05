@@ -60,7 +60,7 @@ export function HistoryItem({ item, onRemove, isPremium = false }: HistoryItemPr
     : '';
 
   return (
-    <div className="group bg-surface/50 rounded-2xl p-3 hover:bg-primary/10 transition-all border border-transparent hover:border-border">
+    <div className="group rounded-xl border border-border/60 bg-surface/60 p-2.5 transition-all hover:border-primary/20 hover:bg-primary/5">
       <a
         href={getVideoUrl()}
         onClick={(e) => {
@@ -94,7 +94,7 @@ export function HistoryItem({ item, onRemove, isPremium = false }: HistoryItemPr
           </div>
 
           {/* Actions */}
-          <div className="flex flex-col gap-1 self-start opacity-0 group-hover:opacity-100 transition-opacity">
+          <div className="flex flex-col gap-1 self-start opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
             {/* Favorite button */}
             <FavoriteButton
               videoId={item.videoId}
@@ -116,8 +116,8 @@ export function HistoryItem({ item, onRemove, isPremium = false }: HistoryItemPr
                 e.stopPropagation();
                 onRemove();
               }}
-              className="p-1.5 hover:bg-surface rounded-full cursor-pointer"
-              aria-label="删除"
+              className="flex h-7 w-7 items-center justify-center rounded-full transition-colors hover:bg-danger/10 hover:text-danger cursor-pointer"
+              aria-label="删除历史记录"
             >
               <Icons.Trash size={14} className="text-text-secondary" />
             </button>

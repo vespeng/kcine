@@ -56,7 +56,7 @@ export function NavDrawer({ isOpen, onClose, isPremium = false }: NavDrawerProps
                         <SiteLogo />
                     </div>
                     <div className="flex flex-col min-w-0">
-                        <h1 className="text-xxl font-bold text-text truncate">{siteInfo.name}</h1>
+                        <span className="text-xxl font-bold text-text truncate">{siteInfo.name}</span>
                     </div>
                 </div>
 

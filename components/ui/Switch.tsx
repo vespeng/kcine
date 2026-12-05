@@ -1,60 +1,35 @@
 'use client';
 
-/**
- * Switch - A reusable toggle switch component
- * Following Liquid Glass design system
- */
-
-import React from 'react';
-
 interface SwitchProps {
-    checked: boolean;
-    onChange: (checked: boolean) => void;
-    ariaLabel?: string;
-    className?: string;
-    disabled?: boolean;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  ariaLabel?: string;
+  className?: string;
+  disabled?: boolean;
 }
 
 export function Switch({
-    checked,
-    onChange,
-    ariaLabel,
-    className = "",
-    disabled = false,
+  checked,
+  onChange,
+  ariaLabel,
+  className = '',
+  disabled = false,
 }: SwitchProps) {
-    return (
-        <label
-            className={`
-        switch relative inline-flex items-center cursor-pointer 
-        h-7.5 w-12 shrink-0
-        ${disabled ? 'opacity-50 cursor-not-allowed' : ''}
-        ${className}
-      `}
-        >
-            <input
-                type="checkbox"
-                className="sr-only peer"
-                checked={checked}
-                onChange={(e) => !disabled && onChange(e.target.checked)}
-                aria-label={ariaLabel}
-                disabled={disabled}
-            />
-            <div
-                className={`
-          switch-slider w-full h-full rounded-full 
-          bg-text/20 
-          peer-checked:bg-primary 
-          transition-colors duration-400 ease-fluid
-          before:content-[''] before:absolute before:h-6.5 before:w-6.5 
-          before:left-0.5 before:bottom-0.5 
-          before:bg-white before:rounded-full 
-          before:transition-transform before:duration-400 
-          before:ease-fluid
-          before:shadow-sm 
-          peer-checked:before:translate-x-5
-          active:before:scale-95
-        `}
-            ></div>
-        </label>
-    );
+  return (
+    <label
+      className={`inline-flex min-h-touch items-center cursor-pointer touch-manipulation shrink-0 ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`}
+    >
+      <input
+        type="checkbox"
+        className="sr-only peer"
+        checked={checked}
+        onChange={(e) => !disabled && onChange(e.target.checked)}
+        aria-label={ariaLabel}
+        disabled={disabled}
+      />
+      <span
+        className="relative h-6 w-11 rounded-full bg-text/20 transition-colors duration-200 peer-checked:bg-primary peer-focus-visible:ring-2 peer-focus-visible:ring-primary/50 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-bg after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-on-image-strong after:shadow-card after:transition-transform after:duration-200 peer-checked:after:translate-x-5 active:after:scale-95"
+      />
+    </label>
+  );
 }

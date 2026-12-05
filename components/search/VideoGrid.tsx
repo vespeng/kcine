@@ -6,6 +6,7 @@ import { VideoCard } from './VideoCard';
 import { VideoGroupCard, GroupedVideo } from './VideoGroupCard';
 import { settingsStore } from '@/lib/store/settings-store';
 import { Video } from '@/lib/types';
+import { getGridColumnCount, isDesktopViewport } from '@/lib/ui/viewport';
 
 interface VideoGridProps {
   videos: Video[];
@@ -41,18 +42,8 @@ export const VideoGrid = memo(function VideoGrid({
     if (savedPos && settings.rememberScrollPosition) {
       const position = parseInt(savedPos, 10);
       if (!isNaN(position) && position > 500) {
-        // Approximate visible count needed: 
-        // 500 is roughly where the second/third row starts.
-        // Each row is ~300-400px high on most screens. 
-        // 24 items is 4-6 rows.
-        // If scroll is deep, we force a larger initial visible count.
-        // 24, 48, 72, 96...
         const estimatedRowsNeeded = Math.ceil(position / 300) + 2;
-        // Match CSS breakpoints: base 3, sm: 5, md: 6, lg: 7, xl: 8
-        const itemsPerRow = window.innerWidth >= 1280 ? 8 :
-          (window.innerWidth >= 1024 ? 7 :
-            (window.innerWidth >= 768 ? 6 :
-              (window.innerWidth >= 640 ? 5 : 3)));
+        const itemsPerRow = getGridColumnCount(gridRef.current);
         const neededCount = Math.min(videos.length, estimatedRowsNeeded * itemsPerRow);
 
         if (neededCount > 24) {
@@ -116,7 +107,7 @@ export const VideoGrid = memo(function VideoGrid({
 
   // Memoize the click handler
   const handleCardClick = useCallback((e: React.MouseEvent, videoId: string, videoUrl: string) => {
-    const isMobile = window.innerWidth < 1024;
+    const isMobile = !isDesktopViewport();
 
     if (isMobile) {
       if (activeCardId === videoId) {

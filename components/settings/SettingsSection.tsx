@@ -12,17 +12,19 @@ export function SettingsSection({
     headerAction,
 }: SettingsSectionProps) {
     return (
-        <div className="bg-surface border border-border rounded-2xl shadow-card p-4 sm:p-6">
-            <div className="flex items-center justify-between mb-3">
-                <h2 className="text-lg font-semibold text-text">{title}</h2>
-                {headerAction && <div className="flex gap-2 flex-wrap">{headerAction}</div>}
+        <section className="overflow-hidden rounded-2xl border border-border bg-surface shadow-card">
+            <div className="flex flex-wrap items-start justify-between gap-3 px-5 pb-3 pt-5">
+                <div className="min-w-0">
+                    <h2 className="text-base font-semibold text-text">{title}</h2>
+                    {description && (
+                        <p className="mt-1 text-xs leading-relaxed text-text-secondary">
+                            {description}
+                        </p>
+                    )}
+                </div>
+                {headerAction && <div className="flex flex-wrap gap-2">{headerAction}</div>}
             </div>
-            {description && (
-                <p className="text-sm text-text-secondary mb-4 leading-relaxed">
-                    {description}
-                </p>
-            )}
-            {children}
-        </div>
+            <div className="px-5 pb-5">{children}</div>
+        </section>
     );
 }

@@ -55,7 +55,7 @@ export function SourceBadgeItem({
         active:scale-95 snap-start
         focus:outline-none cursor-pointer
         ${isSelected
-          ? 'bg-primary text-white border-primary shadow-md'
+          ? 'bg-primary text-white border-primary shadow-card'
           : 'bg-surface text-text border-border hover:border-primary'
         }
       `}

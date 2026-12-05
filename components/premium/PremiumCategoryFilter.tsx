@@ -1,7 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { FilterChip } from '@/components/ui/FilterChip';
 import { Icons } from '@/components/ui/Icon';
+import { useDropdownDismiss } from '@/lib/hooks/useDropdownDismiss';
 import type { PremiumSourceGroup } from './PremiumSourcesProvider';
 
 export interface PremiumTag {
@@ -34,47 +36,24 @@ export function PremiumCategoryFilter({
         setIsDropdownOpen(false);
     }, [source.sourceId]);
 
-    // 点击面板外或按 Esc 时收起下拉
-    useEffect(() => {
-        if (!isDropdownOpen) return;
-
-        const handlePointerDown = (event: MouseEvent) => {
-            if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-                setIsDropdownOpen(false);
-            }
-        };
-        const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') setIsDropdownOpen(false);
-        };
-
-        document.addEventListener('mousedown', handlePointerDown);
-        document.addEventListener('keydown', handleKeyDown);
-        return () => {
-            document.removeEventListener('mousedown', handlePointerDown);
-            document.removeEventListener('keydown', handleKeyDown);
-        };
-    }, [isDropdownOpen]);
-
-    const optionButtonClass = (active: boolean) => `
-        px-4 py-1.5 text-xs font-medium transition-all whitespace-nowrap rounded-full cursor-pointer select-none
-        ${active ? 'bg-primary text-white shadow-md' : 'text-text hover:bg-primary/10'}
-    `;
+    const closeDropdown = useCallback(() => setIsDropdownOpen(false), []);
+    useDropdownDismiss(isDropdownOpen, containerRef, closeDropdown);
 
     return (
         <div ref={containerRef} className="mb-8 pt-2 px-1">
             <div className="flex items-center gap-3 flex-wrap">
-                <button
-                    type="button"
+                <FilterChip
+                    active={isDropdownOpen}
                     onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                     aria-expanded={isDropdownOpen}
-                    className="flex items-center gap-1 pl-4 pr-2 py-1.5 text-xs font-medium whitespace-nowrap rounded-full cursor-pointer select-none bg-surface backdrop-blur-xl text-text border border-border hover:border-primary transition-all"
+                    className="flex items-center gap-1"
                 >
                     筛选
                     <Icons.ChevronDown
                         size={14}
                         className={`transition-transform duration-250 ${isDropdownOpen ? 'rotate-180' : ''}`}
                     />
-                </button>
+                </FilterChip>
             </div>
 
             {/* 标签面板：文档流内高度过渡展开，推下后续内容 */}
@@ -90,13 +69,12 @@ export function PremiumCategoryFilter({
                                 分类
                             </span>
                             <div className="flex flex-wrap gap-2">
-                                <button
-                                    type="button"
+                                <FilterChip
+                                    active={selectedTags.length === 0}
                                     onClick={() => onToggleTag({ id: 'all', label: '全部', value: '' })}
-                                    className={optionButtonClass(selectedTags.length === 0)}
                                 >
                                     全部
-                                </button>
+                                </FilterChip>
                                 {source.categories.map((category) => {
                                     const tag: PremiumTag = {
                                         id: `${source.sourceId}:${category.id}`,
@@ -104,14 +82,13 @@ export function PremiumCategoryFilter({
                                         value: `${source.sourceId}:${category.id}`,
                                     };
                                     return (
-                                        <button
+                                        <FilterChip
                                             key={tag.id}
-                                            type="button"
+                                            active={selectedTags.some((item) => item.id === tag.id)}
                                             onClick={() => onToggleTag(tag)}
-                                            className={optionButtonClass(selectedTags.some((item) => item.id === tag.id))}
                                         >
                                             {tag.label}
-                                        </button>
+                                        </FilterChip>
                                     );
                                 })}
                             </div>
