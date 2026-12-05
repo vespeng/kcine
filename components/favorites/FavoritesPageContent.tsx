@@ -37,15 +37,17 @@ export function FavoritesPageContent({
       onReset={() => router.push(isPremium ? '/premium' : '/')}
       className="bg-bg bg-page bg-fixed"
     >
-      <PageContainer className="py-8 space-y-8">
-        <FavoritesPageHeader
-          count={favorites.length}
-          sortBy={sortBy}
-          onSortChange={setSortBy}
-          onClearAll={() => setIsClearDialogOpen(true)}
-        />
+      <PageContainer className="py-8">
+        <div className="mx-auto max-w-content space-y-8">
+          <FavoritesPageHeader
+            count={favorites.length}
+            sortBy={sortBy}
+            onSortChange={setSortBy}
+            onClearAll={() => setIsClearDialogOpen(true)}
+          />
 
-        <FavoritesGrid favorites={sortedFavorites} isPremium={isPremium} />
+          <FavoritesGrid favorites={sortedFavorites} isPremium={isPremium} />
+        </div>
       </PageContainer>
 
       <FavoritesSidebar isPremium={isPremium} />

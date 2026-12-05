@@ -244,7 +244,7 @@ export function EpisodeList({
             </button>
           </div>
 
-          <div className="p-4 rounded-2xl bg-surface border border-border">
+          <div className="p-4 rounded-container bg-surface border border-border">
             <div className="flex items-center gap-2">
               <button
                 onClick={() => {
@@ -280,7 +280,7 @@ export function EpisodeList({
                     refreshLatencies();
                   }}
                   disabled={isLoadingLatency}
-                  className="flex items-center gap-1 rounded-full text-xs px-2 py-1 min-h-touch text-text-secondary hover:text-text md:px-3 md:text-sm"
+                  className="flex items-center gap-1 rounded-control text-xs px-2 py-1 min-h-touch text-text-secondary hover:text-text md:px-3 md:text-sm"
                 >
                   <Icons.RefreshCw size={14} className={isLoadingLatency ? 'animate-spin' : ''} />
                   刷新延迟
@@ -341,7 +341,7 @@ export function EpisodeList({
                                     }
                                   }}
                                   className={`
-                                    w-full p-2 rounded-xl text-left transition-all duration-200
+                                    w-full p-2 rounded-control text-left transition-all duration-200
                                     flex items-center gap-2
                                     ${isCurrent
                                       ? 'bg-primary text-white'
@@ -421,7 +421,7 @@ export function EpisodeList({
                                 }
                               }}
                               className={`
-                                w-full p-2 rounded-xl text-left transition-all duration-200
+                                w-full p-2 rounded-control text-left transition-all duration-200
                                 flex items-center gap-2
                                 ${isCurrent
                                   ? 'bg-primary text-white'
@@ -560,7 +560,7 @@ export function EpisodeList({
       </div>
 
       {episodeSectionCollapsed ? (
-        <div className="rounded-2xl border border-border bg-surface p-4">
+        <div className="rounded-container border border-border bg-surface p-4">
           <div className="flex items-center justify-between gap-4 text-sm">
             <span className="text-text-secondary">当前选集</span>
             <span className="font-medium text-text truncate">
@@ -578,7 +578,7 @@ export function EpisodeList({
                   key={label}
                   onClick={() => setEpisodePage(page)}
                   className={`
-                    px-2 py-1 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer
+                    px-2 py-1 rounded-control text-xs font-medium transition-all duration-200 cursor-pointer
                     ${episodePage === page
                       ? 'bg-primary text-white'
                       : 'bg-surface text-text-secondary hover:bg-surface-hover border border-border'
@@ -625,7 +625,7 @@ export function EpisodeList({
                     aria-current={isCurrentEpisode ? 'true' : undefined}
                     aria-label={`${episode.name || `第 ${originalIndex + 1} 集`}${isCurrentEpisode ? '，当前播放' : ''}`}
                     className={`
-                      min-h-touch rounded-xl transition-all duration-300 cursor-pointer
+                      min-h-touch rounded-control transition-all duration-300 cursor-pointer
                       ${isGrid
                         ? 'px-2 py-2 text-center'
                         : 'w-full px-4 py-2 text-left'

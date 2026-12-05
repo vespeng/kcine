@@ -13,7 +13,7 @@ export function OptionCard({ label, description, selected, onClick }: OptionCard
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`group flex min-h-11 items-start justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all duration-200 cursor-pointer ${selected
+      className={`group flex min-h-11 items-start justify-between gap-3 rounded-control border px-3.5 py-2.5 text-left transition-all duration-200 cursor-pointer ${selected
         ? 'border-primary/40 bg-primary/10 ring-1 ring-primary/20'
         : 'border-border bg-surface hover:border-primary/25 hover:bg-primary/5'
         }`}

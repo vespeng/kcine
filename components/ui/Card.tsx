@@ -22,7 +22,7 @@ export function Card({ children, className = '', hover = true, blur = true, padd
 
   const baseClasses = `
     ${blurClasses}
-    rounded-2xl
+    rounded-container
     shadow-none
     border
     border-border

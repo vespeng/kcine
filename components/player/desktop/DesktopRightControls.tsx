@@ -44,7 +44,7 @@ export function DesktopRightControls({
                 flags.showPictureInPicture && (
                     <button
                         onClick={onTogglePictureInPicture}
-                        className="relative z-50 flex items-center justify-center min-w-10 h-10 bg-control border border-control rounded-2xl text-white transition-all duration-200 select-none touch-manipulation hover:bg-control-hover hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/50 shrink-0"
+                        className="relative z-50 flex items-center justify-center min-w-10 h-10 bg-control border border-control rounded-control text-white transition-all duration-200 select-none touch-manipulation hover:bg-control-hover hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/50 shrink-0"
                         aria-label="画中画"
                         title="画中画"
                     >
@@ -58,7 +58,7 @@ export function DesktopRightControls({
                 flags.showAirPlay && (
                     <button
                         onClick={onShowAirPlayMenu}
-                        className="relative z-50 flex items-center justify-center min-w-10 h-10 bg-control border border-control rounded-2xl text-white transition-all duration-200 select-none touch-manipulation hover:bg-control-hover hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/50 shrink-0"
+                        className="relative z-50 flex items-center justify-center min-w-10 h-10 bg-control border border-control rounded-control text-white transition-all duration-200 select-none touch-manipulation hover:bg-control-hover hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/50 shrink-0"
                         aria-label="隔空播放"
                         title="隔空播放"
                     >
@@ -72,7 +72,7 @@ export function DesktopRightControls({
                 flags.showCast && (
                     <button
                         onClick={onShowCastMenu}
-                        className="relative z-50 flex items-center justify-center min-w-10 h-10 bg-control border border-control rounded-2xl text-white transition-all duration-200 select-none touch-manipulation hover:bg-control-hover hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/50 shrink-0"
+                        className="relative z-50 flex items-center justify-center min-w-10 h-10 bg-control border border-control rounded-control text-white transition-all duration-200 select-none touch-manipulation hover:bg-control-hover hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/50 shrink-0"
                         aria-label="投屏"
                         title="投屏"
                     >
@@ -85,7 +85,7 @@ export function DesktopRightControls({
             {flags.showWebFullscreen && (
                 <button
                     onClick={onToggleWebFullscreen}
-                    className="relative z-50 flex items-center justify-center min-w-10 h-10 bg-control border border-control rounded-2xl text-white transition-all duration-200 select-none touch-manipulation hover:bg-control-hover hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/50 shrink-0"
+                    className="relative z-50 flex items-center justify-center min-w-10 h-10 bg-control border border-control rounded-control text-white transition-all duration-200 select-none touch-manipulation hover:bg-control-hover hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/50 shrink-0"
                     aria-label={flags.webFullscreenLabel}
                     title={flags.webFullscreenTitle}
                 >
@@ -99,7 +99,7 @@ export function DesktopRightControls({
             {flags.showNativeFullscreen && (
                 <button
                     onClick={onToggleNativeFullscreen}
-                    className="relative z-50 flex items-center justify-center min-w-10 h-10 bg-control border border-control rounded-2xl text-white transition-all duration-200 select-none touch-manipulation hover:bg-control-hover hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/50 shrink-0"
+                    className="relative z-50 flex items-center justify-center min-w-10 h-10 bg-control border border-control rounded-control text-white transition-all duration-200 select-none touch-manipulation hover:bg-control-hover hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/50 shrink-0"
                     aria-label={flags.nativeFullscreenLabel}
                     title={flags.nativeFullscreenTitle}
                 >

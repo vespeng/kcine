@@ -67,12 +67,12 @@ export function LinkImportTab({ onImport }: LinkImportTabProps) {
                         placeholder="https://example.com/sources.json"
                         onKeyDown={(e) => e.key === 'Enter' && handleFetch()}
                         disabled={loading || success}
-                        className="flex-1 bg-surface border border-border rounded-2xl px-4 py-3 text-text placeholder:text-text-secondary focus:outline-none focus:border-primary transition-all"
+                        className="flex-1 bg-surface border border-border rounded-control px-4 py-3 text-text placeholder:text-text-secondary focus:outline-none focus:border-primary transition-all"
                     />
                     <button
                         onClick={handleFetch}
                         disabled={!url.trim() || loading || success}
-                        className="min-h-touch px-6 py-2.5 rounded-2xl bg-primary text-white font-medium hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed shadow-card transition-all min-w-cta flex items-center justify-center"
+                        className="min-h-touch px-6 py-2.5 rounded-control bg-primary text-white font-medium hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed shadow-card transition-all min-w-cta flex items-center justify-center"
                     >
                         {loading ? (
                             <Spinner size="sm" />
@@ -87,13 +87,13 @@ export function LinkImportTab({ onImport }: LinkImportTabProps) {
                 </p>
 
                 {error && (
-                    <div className="mt-4 text-sm text-danger bg-danger/8 rounded-2xl px-4 py-3 border border-danger/20">
+                    <div className="mt-4 text-sm text-danger bg-danger/8 rounded-control px-4 py-3 border border-danger/20">
                         {error}
                     </div>
                 )}
 
                 {preview && (
-                    <div className="mt-6 bg-surface border border-border rounded-2xl p-4 animate-scale-in">
+                    <div className="mt-6 bg-surface border border-border rounded-control p-4 animate-scale-in">
                         <h4 className="font-semibold text-text mb-3 flex items-center gap-2">
                             <svg className="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
@@ -103,11 +103,11 @@ export function LinkImportTab({ onImport }: LinkImportTabProps) {
                         </h4>
 
                         <div className="grid grid-cols-2 gap-4 mb-4">
-                            <div className="bg-bg/50 p-3 rounded-2xl">
+                            <div className="bg-bg/50 p-3 rounded-control">
                                 <span className="text-xs text-text-secondary block">普通源</span>
                                 <span className="text-xl font-bold text-text">{preview.normalSources.length}</span>
                             </div>
-                            <div className="bg-bg/50 p-3 rounded-2xl">
+                            <div className="bg-bg/50 p-3 rounded-control">
                                 <span className="text-xs text-text-secondary block">成人源</span>
                                 <span className="text-xl font-bold text-text">{preview.premiumSources.length}</span>
                             </div>
@@ -115,7 +115,7 @@ export function LinkImportTab({ onImport }: LinkImportTabProps) {
 
                         <button
                             onClick={handleConfirmImport}
-                            className="w-full py-3 rounded-2xl bg-primary text-white font-semibold hover:brightness-110 shadow-overlay transition-all active:scale-98"
+                            className="w-full py-3 rounded-control bg-primary text-white font-semibold hover:brightness-110 shadow-overlay transition-all active:scale-98"
                         >
                             确认导入 {preview.totalCount} 个源
                         </button>
@@ -123,7 +123,7 @@ export function LinkImportTab({ onImport }: LinkImportTabProps) {
                 )}
 
                 {success && (
-                    <div className="mt-4 text-sm text-success-dark bg-success/8 rounded-2xl px-4 py-3 flex items-center gap-2 border border-success/20">
+                    <div className="mt-4 text-sm text-success-dark bg-success/8 rounded-control px-4 py-3 flex items-center gap-2 border border-success/20">
                         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                             <path d="M20 6L9 17l-5-5" />
                         </svg>

@@ -324,19 +324,19 @@ export function AccountSettings() {
               </div>
 
               {saveError && (
-                <div className="p-3 rounded-2xl border border-danger/20 bg-danger/10 text-sm text-danger-light">
+                <div className="p-3 rounded-control border border-danger/20 bg-danger/10 text-sm text-danger-light">
                   {saveError}
                 </div>
               )}
 
               {saveSuccess && (
-                <div className="p-3 rounded-2xl border border-success/20 bg-success/10 text-sm text-success-light">
+                <div className="p-3 rounded-control border border-success/20 bg-success/10 text-sm text-success-light">
                   {saveSuccess}
                 </div>
               )}
 
               {loadingAccounts ? (
-                <div className="p-4 rounded-2xl border border-border bg-surface text-sm text-text-secondary">
+                <div className="p-4 rounded-control border border-border bg-surface text-sm text-text-secondary">
                   正在加载账户...
                 </div>
               ) : (
@@ -348,7 +348,7 @@ export function AccountSettings() {
                     return (
                       <div
                         key={account.id || `new-${index}`}
-                        className="p-4 bg-surface border border-border rounded-2xl space-y-3"
+                        className="p-4 bg-surface border border-border rounded-control space-y-3"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2 flex-wrap">
@@ -383,7 +383,7 @@ export function AccountSettings() {
                               value={account.username}
                               disabled={!account.isNew}
                               onChange={(event) => updateDraftAccount(index, { username: event.target.value.toLowerCase() })}
-                              className="w-full px-3 py-2 bg-surface border border-border rounded-2xl text-sm text-text disabled:opacity-60 focus:outline-none focus:border-primary"
+                              className="w-full px-3 py-2 bg-surface border border-border rounded-control text-sm text-text disabled:opacity-60 focus:outline-none focus:border-primary"
                             />
                           </label>
                           <label className="space-y-1">
@@ -392,7 +392,7 @@ export function AccountSettings() {
                               type="text"
                               value={account.name}
                               onChange={(event) => updateDraftAccount(index, { name: event.target.value })}
-                              className="w-full px-3 py-2 bg-surface border border-border rounded-2xl text-sm text-text focus:outline-none focus:border-primary"
+                              className="w-full px-3 py-2 bg-surface border border-border rounded-control text-sm text-text focus:outline-none focus:border-primary"
                             />
                           </label>
                           <label className="space-y-1">
@@ -401,7 +401,7 @@ export function AccountSettings() {
                               value={account.role}
                               disabled={isCurrentAccount}
                               onChange={(event) => updateDraftAccount(index, { role: event.target.value as Role })}
-                              className="w-full px-3 py-2 bg-surface border border-border rounded-2xl text-sm text-text disabled:opacity-60 focus:outline-none focus:border-primary"
+                              className="w-full px-3 py-2 bg-surface border border-border rounded-control text-sm text-text disabled:opacity-60 focus:outline-none focus:border-primary"
                             >
                               <option value="viewer">观众</option>
                               <option value="admin">管理员</option>
@@ -418,7 +418,7 @@ export function AccountSettings() {
                             type="password"
                             value={account.password}
                             onChange={(event) => updateDraftAccount(index, { password: event.target.value })}
-                            className="w-full px-3 py-2 bg-surface border border-border rounded-2xl text-sm text-text focus:outline-none focus:border-primary"
+                            className="w-full px-3 py-2 bg-surface border border-border rounded-control text-sm text-text focus:outline-none focus:border-primary"
                           />
                         </label>
 
@@ -431,7 +431,7 @@ export function AccountSettings() {
                                 return (
                                   <label
                                     key={permission}
-                                    className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-surface border border-border text-xs text-text-secondary cursor-pointer"
+                                    className="flex items-center gap-1.5 px-2 py-1 rounded-control bg-surface border border-border text-xs text-text-secondary cursor-pointer"
                                   >
                                     <input
                                       type="checkbox"
@@ -452,7 +452,7 @@ export function AccountSettings() {
 
                   <button
                     onClick={addDraftAccount}
-                    className="flex items-center gap-1.5 px-3 py-2 text-sm bg-surface border border-dashed border-border rounded-2xl text-text-secondary hover:text-primary hover:border-primary/30 transition-all w-full justify-center cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-2 text-sm bg-surface border border-dashed border-border rounded-control text-text-secondary hover:text-primary hover:border-primary/30 transition-all w-full justify-center cursor-pointer"
                   >
                     <Icons.Plus size={14} />
                     添加账户
@@ -461,7 +461,7 @@ export function AccountSettings() {
               )}
             </div>
           ) : (
-            <div className="p-4 bg-surface border border-border rounded-2xl text-sm text-text-secondary">
+            <div className="p-4 bg-surface border border-border rounded-control text-sm text-text-secondary">
               当前模式已启用托管账户，但只有超级管理员可以查看和修改账户列表。
             </div>
           )
@@ -491,7 +491,7 @@ export function AccountSettings() {
                   {accounts.map((account) => (
                     <div
                       key={account.id}
-                      className="flex items-center justify-between px-4 py-2.5 bg-surface border border-border rounded-2xl"
+                      className="flex items-center justify-between px-4 py-2.5 bg-surface border border-border rounded-control"
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm border border-border">
@@ -511,7 +511,7 @@ export function AccountSettings() {
               )}
 
               {showLegacyConfig && (
-                <div className="space-y-4 p-4 bg-surface border border-border rounded-2xl">
+                <div className="space-y-4 p-4 bg-surface border border-border rounded-control">
                   {legacyEntries.map((entry, index) => {
                     const extraPermissions = ALL_PERMISSIONS.filter((permission) => !ROLE_PERMISSIONS[entry.role].includes(permission));
 
@@ -524,19 +524,19 @@ export function AccountSettings() {
                               placeholder="密码"
                               value={entry.password}
                               onChange={(event) => updateLegacyEntry(index, { password: event.target.value })}
-                              className="px-3 py-2 bg-surface border border-border rounded-2xl text-sm text-text focus:outline-none focus:border-primary"
+                              className="px-3 py-2 bg-surface border border-border rounded-control text-sm text-text focus:outline-none focus:border-primary"
                             />
                             <input
                               type="text"
                               placeholder="名称"
                               value={entry.name}
                               onChange={(event) => updateLegacyEntry(index, { name: event.target.value })}
-                              className="px-3 py-2 bg-surface border border-border rounded-2xl text-sm text-text focus:outline-none focus:border-primary"
+                              className="px-3 py-2 bg-surface border border-border rounded-control text-sm text-text focus:outline-none focus:border-primary"
                             />
                             <select
                               value={entry.role}
                               onChange={(event) => updateLegacyEntry(index, { role: event.target.value as Role })}
-                              className="px-3 py-2 bg-surface border border-border rounded-2xl text-sm text-text focus:outline-none focus:border-primary"
+                              className="px-3 py-2 bg-surface border border-border rounded-control text-sm text-text focus:outline-none focus:border-primary"
                             >
                               <option value="viewer">观众</option>
                               <option value="admin">管理员</option>
@@ -548,7 +548,7 @@ export function AccountSettings() {
                               {extraPermissions.map((permission) => (
                                 <label
                                   key={permission}
-                                  className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-surface border border-border text-xs text-text-secondary cursor-pointer"
+                                  className="flex items-center gap-1.5 px-2 py-1 rounded-control bg-surface border border-border text-xs text-text-secondary cursor-pointer"
                                 >
                                   <input
                                     type="checkbox"
@@ -574,7 +574,7 @@ export function AccountSettings() {
 
                   <button
                     onClick={addLegacyEntry}
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-surface border border-border border-dashed rounded-2xl text-text-secondary hover:text-primary hover:border-primary/30 transition-all w-full justify-center cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-surface border border-border border-dashed rounded-control text-text-secondary hover:text-primary hover:border-primary/30 transition-all w-full justify-center cursor-pointer"
                   >
                     <Icons.Plus size={12} />
                     添加账户
@@ -586,12 +586,12 @@ export function AccountSettings() {
                         生成的 ACCOUNTS 值
                       </label>
                       <div className="flex gap-2 flex-wrap">
-                        <code className="flex-1 px-3 py-2 bg-inset border border-border rounded-2xl text-xs text-text break-all select-all">
+                        <code className="flex-1 px-3 py-2 bg-inset border border-border rounded-control text-xs text-text break-all select-all">
                           {generatedLegacyAccounts}
                         </code>
                         <button
                           onClick={() => navigator.clipboard.writeText(generatedLegacyAccounts)}
-                          className="px-3 py-2 bg-primary text-white rounded-2xl text-xs hover:opacity-90 transition-all cursor-pointer flex items-center gap-1 shrink-0"
+                          className="px-3 py-2 bg-primary text-white rounded-control text-xs hover:opacity-90 transition-all cursor-pointer flex items-center gap-1 shrink-0"
                         >
                           <Icons.Copy size={12} />
                           复制

@@ -79,7 +79,7 @@ export function PosterSection({
               key={label}
               type="button"
               onClick={() => setSelectedTag(label)}
-              className={`px-4 py-1 text-xs font-medium rounded-full transition-all duration-200 cursor-pointer select-none ${
+              className={`px-4 py-1 text-xs font-medium rounded-control transition-all duration-200 cursor-pointer select-none ${
                 label === selectedTag
                   ? 'bg-primary text-white shadow-card'
                   : 'text-text-secondary hover:text-text hover:bg-primary/10'
@@ -103,7 +103,7 @@ export function PosterSection({
       {loading ? (
         <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 gap-2 md:gap-4 lg:gap-6">
           {Array.from({ length: PAGE_LIMIT }).map((_, index) => (
-            <div key={index} className="aspect-poster rounded-2xl bg-surface animate-pulse" />
+            <div key={index} className="aspect-poster rounded-media bg-surface animate-pulse" />
           ))}
         </div>
       ) : items.length === 0 ? (

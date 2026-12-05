@@ -63,7 +63,7 @@ export function SidebarMenu({ isPremium = false, onNavigate }: SidebarMenuProps)
                         href={href}
                         onClick={onNavigate}
                         aria-current={isActive ? 'page' : undefined}
-                        className={`flex items-center gap-4 px-4 min-h-touch rounded-2xl text-sm font-medium transition-all duration-200 cursor-pointer ${
+                        className={`flex items-center gap-4 px-4 min-h-touch rounded-control text-sm font-medium transition-all duration-200 cursor-pointer ${
                             isActive
                                 ? 'bg-primary text-white shadow-primary-glow-sm'
                                 : 'text-text hover:bg-primary/10'
@@ -118,7 +118,7 @@ function PremiumSourceNav({
                                 onNavigate?.();
                             }}
                             aria-pressed={isActive}
-                            className={`flex items-center gap-4 px-4 min-h-touch rounded-2xl text-sm font-medium transition-all duration-200 cursor-pointer text-left ${
+                            className={`flex items-center gap-4 px-4 min-h-touch rounded-control text-sm font-medium transition-all duration-200 cursor-pointer text-left ${
                                 isActive
                                     ? 'bg-primary text-white shadow-primary-glow-sm'
                                     : 'text-text hover:bg-primary/10'

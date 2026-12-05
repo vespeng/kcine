@@ -11,7 +11,7 @@ export function Toast({ message, visible = true, className = '' }: ToastProps) {
 
   return (
     <div className={`z-toast animate-slide-up ${className}`}>
-      <div className="bg-panel/95 backdrop-blur-glass rounded-2xl border border-border shadow-overlay px-6 py-4 flex items-center gap-4">
+      <div className="bg-panel/95 backdrop-blur-glass rounded-container border border-border shadow-overlay px-6 py-4 flex items-center gap-4">
         <Icons.Check size={18} className="text-success shrink-0" />
         <span className="text-white text-sm font-medium">{message}</span>
       </div>

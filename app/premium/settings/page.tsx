@@ -60,7 +60,7 @@ export default function PremiumSettingsPage() {
         <AdminGate>
         <AppShell isPremium className="bg-bg bg-page bg-fixed">
             <PageContainer className="py-8">
-                <div className="mx-auto max-w-4xl space-y-10">
+                <div className="mx-auto max-w-content space-y-10">
                     <PageHeader
                         title="高级模式设置"
                         subtitle="管理高级模式的内容源和偏好设置"

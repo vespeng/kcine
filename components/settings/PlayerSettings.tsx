@@ -124,7 +124,7 @@ export function PlayerSettings({
                                         if (Number.isNaN(nextValue)) return;
                                         onSeekStepSecondsChange(nextValue);
                                     }}
-                                    className="w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm text-text transition-colors placeholder:text-text-secondary/50 focus:border-primary focus:outline-none"
+                                    className="w-full rounded-control border border-border bg-surface px-3 py-2 text-sm text-text transition-colors placeholder:text-text-secondary/50 focus:border-primary focus:outline-none"
                                 />
                                 <span className="text-sm text-text-secondary">秒</span>
                             </div>
@@ -162,9 +162,9 @@ export function PlayerSettings({
                                     onClick={() => onProxyModeChange('always')}
                                 />
                             </div>
-                            <div className="rounded-xl border border-border bg-inset px-3.5 py-3">
+                            <div className="rounded-control border border-border bg-inset px-3.5 py-3">
                                 <div className="text-xs font-semibold text-text">内置代理端点</div>
-                                <code className="mt-1 block break-all rounded-lg bg-surface px-2.5 py-1.5 text-xs text-text">
+                                <code className="mt-1 block break-all rounded-control bg-surface px-2.5 py-1.5 text-xs text-text">
                                     /api/proxy?url=&lt;encoded-video-url&gt;
                                 </code>
                                 <p className="mt-2 text-xs leading-relaxed text-text-secondary">
@@ -173,7 +173,7 @@ export function PlayerSettings({
                             </div>
                         </div>
                     ) : (
-                        <div className="rounded-xl border border-warning/30 bg-warning/10 px-3.5 py-3">
+                        <div className="rounded-control border border-warning/30 bg-warning/10 px-3.5 py-3">
                             <div className="text-sm font-semibold text-text">当前部署仅支持直连播放</div>
                             <p className="mt-1 text-xs leading-relaxed text-text-secondary">
                                 {restrictionSummary}
@@ -201,7 +201,7 @@ export function PlayerSettings({
                                     placeholder="https://your-danmu-api.example.com"
                                     value={danmakuApiUrl}
                                     onChange={(e) => onDanmakuApiUrlChange(e.target.value)}
-                                    className="w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm text-text transition-colors placeholder:text-text-secondary/50 focus:border-primary focus:outline-none"
+                                    className="w-full rounded-control border border-border bg-surface px-3 py-2 text-sm text-text transition-colors placeholder:text-text-secondary/50 focus:border-primary focus:outline-none"
                                 />
                                 <p className="mt-1.5 text-xs text-text-secondary">
                                     兼容 <a href="https://github.com/huangxd-/danmu_api" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">danmu_api</a> 格式的弹幕聚合服务

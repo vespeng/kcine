@@ -93,7 +93,7 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
 
   return (
     <div className="space-y-4">
-      <div className="sticky top-4 z-10 -mx-2 px-2 py-2 rounded-2xl border border-border bg-bg/88 backdrop-blur-md">
+      <div className="sticky top-4 z-10 -mx-2 px-2 py-2 rounded-container border border-border bg-bg/88 backdrop-blur-md">
         <div className="flex gap-3">
           <div className="relative flex-1">
             <Icons.Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary" />
@@ -103,7 +103,7 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
               placeholder="搜索频道..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full min-h-touch pl-8 pr-3 bg-surface border border-border rounded-2xl text-sm text-text placeholder:text-text-secondary/50 focus:outline-none focus:border-primary"
+              className="w-full min-h-touch pl-8 pr-3 bg-surface border border-border rounded-control text-sm text-text placeholder:text-text-secondary/50 focus:outline-none focus:border-primary"
             />
           </div>
         </div>
@@ -120,7 +120,7 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
               active={selectedSourceId === null}
               aria-label="全部来源"
               onClick={() => setSelectedSourceId(null)}
-              className="rounded-2xl"
+              className="rounded-control"
             >
               全部
             </FilterChip>
@@ -133,7 +133,7 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
                   active={selectedSourceId === source.id}
                   aria-label={`来源 ${source.name}`}
                   onClick={() => setSelectedSourceId(source.id === selectedSourceId ? null : source.id)}
-                  className="rounded-2xl"
+                  className="rounded-control"
                 >
                   {source.name} ({sourceData.channels.length})
                 </FilterChip>
@@ -148,7 +148,7 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
               active={selectedGroup === null}
               aria-label="全部分组"
               onClick={() => setSelectedGroup(null)}
-              className="rounded-2xl"
+              className="rounded-control"
             >
               全部 ({effectiveChannels.length})
             </FilterChip>
@@ -160,7 +160,7 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
                   active={selectedGroup === group}
                   aria-label={`分组 ${group}`}
                   onClick={() => setSelectedGroup(group === selectedGroup ? null : group)}
-                  className="rounded-2xl"
+                  className="rounded-control"
                 >
                   {group} ({count})
                 </FilterChip>
@@ -179,7 +179,7 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
             aria-label={`播放频道 ${channel.name}`}
             aria-pressed={activeChannel?.url === channel.url}
             data-focusable
-            className={`group min-h-touch p-3 rounded-2xl border text-left transition-all duration-200 cursor-pointer touch-manipulation ${
+            className={`group min-h-touch p-3 rounded-container border text-left transition-all duration-200 cursor-pointer touch-manipulation ${
               activeChannel?.url === channel.url
                 ? 'bg-primary border-primary text-white shadow-primary-glow'
                 : 'bg-surface border-border hover:bg-primary/10 hover:border-primary/30'
@@ -235,7 +235,7 @@ export function IPTVChannelGrid({ channels, groups, onSelect, activeChannel, cha
         <div className="text-center py-4">
           <button
             onClick={() => setVisibleCount(prev => prev + PAGE_SIZE)}
-            className="px-6 py-2 text-xs bg-surface border border-border rounded-2xl text-text-secondary hover:text-primary hover:border-primary/30 transition-all cursor-pointer"
+            className="px-6 py-2 text-xs bg-surface border border-border rounded-control text-text-secondary hover:text-primary hover:border-primary/30 transition-all cursor-pointer"
           >
             加载更多 ({filteredChannels.length - visibleCount} 个剩余)
           </button>

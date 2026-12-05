@@ -33,7 +33,7 @@ export const MovieCard = memo(function MovieCard({ movie, onMovieClick }: MovieC
       />
 
       <div className="relative z-10 pointer-events-none hover:-translate-y-0.5 transition-transform duration-200 ease-out">
-        <div className="relative aspect-poster bg-surface overflow-hidden rounded-2xl">
+        <div className="relative aspect-poster bg-surface overflow-hidden rounded-media">
           {!imageError ? (
             <Image
               src={movie.cover}

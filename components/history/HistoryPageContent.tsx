@@ -44,7 +44,7 @@ export function HistoryPageContent({ isPremium = false }: HistoryPageContentProp
       className="bg-bg bg-page bg-fixed"
     >
       <PageContainer className="py-8">
-        <div className="mx-auto max-w-5xl space-y-8">
+        <div className="mx-auto max-w-content space-y-8">
           <PageHeader
             title="观看历史"
             subtitle={`共 ${viewingHistory.length} 条记录`}

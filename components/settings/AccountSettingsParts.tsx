@@ -11,7 +11,7 @@ interface SessionProfileCardProps {
 
 export function SessionProfileCard({ session, onLogout }: SessionProfileCardProps) {
   return (
-    <div className="flex items-center justify-between gap-4 p-4 bg-surface border border-border rounded-2xl">
+    <div className="flex items-center justify-between gap-4 p-4 bg-surface border border-border rounded-control">
       <div className="flex items-center gap-3 min-w-0">
         <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-lg border border-border">
           {session.name.charAt(0)}
@@ -35,7 +35,7 @@ export function SessionProfileCard({ session, onLogout }: SessionProfileCardProp
 
       <button
         onClick={onLogout}
-        className="flex items-center gap-2 px-3 py-1.5 text-sm bg-surface border border-border rounded-full text-text-secondary hover:text-danger hover:border-danger/30 transition-all duration-200 cursor-pointer"
+        className="flex items-center gap-2 px-3 py-1.5 text-sm bg-surface border border-border rounded-control text-text-secondary hover:text-danger hover:border-danger/30 transition-all duration-200 cursor-pointer"
       >
         <LogOut size={14} />
         退出登录
@@ -51,7 +51,7 @@ interface AuthModeNoticeProps {
 
 export function AuthModeNotice({ isManagedMode, loginMode }: AuthModeNoticeProps) {
   return (
-    <div className="flex items-start gap-3 p-4 bg-primary/5 border border-border rounded-2xl">
+    <div className="flex items-start gap-3 p-4 bg-primary/5 border border-border rounded-control">
       <Info className="text-text-secondary shrink-0 mt-0.5" size={16} />
       <div className="space-y-1">
         <p className="text-xs text-text-secondary">

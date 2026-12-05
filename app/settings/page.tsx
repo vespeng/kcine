@@ -78,7 +78,7 @@ export default function SettingsPage() {
   return (
     <AppShell className="bg-bg bg-page bg-fixed">
       <PageContainer className="py-8">
-        <div className="mx-auto max-w-4xl space-y-10">
+        <div className="mx-auto max-w-content space-y-10">
           <SettingsHeader />
 
           <AccountSettings />

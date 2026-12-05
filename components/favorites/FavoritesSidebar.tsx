@@ -96,7 +96,7 @@ export function FavoritesSidebar({ isPremium = false }: { isPremium?: boolean })
                 role="complementary"
                 aria-labelledby="favorites-sidebar-title"
                 aria-hidden={!isOpen}
-                className={`fixed top-0 left-0 bottom-0 ${isOpen ? 'translate-x-0 visible' : '-translate-x-full invisible'} will-change-transform w-drawer sm:w-drawer-sm max-w-sidebar z-nav bg-surface backdrop-blur-glass backdrop-saturate-glass border-r border-border rounded-tr-2xl rounded-br-2xl p-6 flex flex-col shadow-card transition-[transform,visibility] duration-250 ease-out`}
+                className={`fixed top-0 left-0 bottom-0 ${isOpen ? 'translate-x-0 visible' : '-translate-x-full invisible'} will-change-transform w-drawer sm:w-drawer-sm max-w-sidebar z-nav bg-surface backdrop-blur-glass backdrop-saturate-glass border-r border-border rounded-tr-container rounded-br-container p-6 flex flex-col shadow-card transition-[transform,visibility] duration-250 ease-out`}
             >
                 <FavoritesHeader onClose={() => setIsOpen(false)} />
 

@@ -120,7 +120,7 @@ export function ThemeSwitcher() {
           bg-bg/95
           backdrop-blur-glass backdrop-saturate-glass
           border border-border
-          rounded-2xl
+          rounded-container
           shadow-card
           p-1.5
           z-50
@@ -136,7 +136,7 @@ export function ThemeSwitcher() {
               className={`
                 w-full flex items-center gap-3 px-3 py-2
                 text-sm
-                rounded-lg
+                rounded-control
                 transition-colors duration-150
                 cursor-pointer
                 ${theme === option.value

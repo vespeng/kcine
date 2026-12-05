@@ -297,7 +297,7 @@ export function PasswordGate({
       >
         <Link
           href="/"
-          className="inline-flex w-full items-center justify-center min-h-touch rounded-2xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-card hover:brightness-110 active:scale-98 transition-all duration-200"
+          className="inline-flex w-full items-center justify-center min-h-touch rounded-control bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-card hover:brightness-110 active:scale-98 transition-all duration-200"
         >
           前往普通模式登录
         </Link>
@@ -326,7 +326,7 @@ export function PasswordGate({
                 setError('');
               }}
               placeholder="输入用户名..."
-              className="w-full pl-12 pr-4 py-2.5 rounded-2xl bg-surface border border-border focus:outline-none focus:border-primary transition-all duration-400 ease-fluid text-text placeholder:text-text-secondary"
+              className="w-full pl-12 pr-4 py-2.5 rounded-control bg-surface border border-border focus:outline-none focus:border-primary transition-all duration-400 ease-fluid text-text placeholder:text-text-secondary"
               autoComplete="username"
               autoFocus
             />
@@ -342,7 +342,7 @@ export function PasswordGate({
               setError('');
             }}
             placeholder="输入密码..."
-            className={`w-full px-4 py-2.5 rounded-2xl bg-surface border ${error ? 'border-danger' : 'border-border'} focus:outline-none focus:border-primary transition-all duration-400 ease-fluid text-text placeholder:text-text-secondary`}
+            className={`w-full px-4 py-2.5 rounded-control bg-surface border ${error ? 'border-danger' : 'border-border'} focus:outline-none focus:border-primary transition-all duration-400 ease-fluid text-text placeholder:text-text-secondary`}
             autoFocus={!showManagedFields}
             autoComplete={showManagedFields ? 'current-password' : 'off'}
           />

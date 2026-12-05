@@ -254,13 +254,13 @@ export function DesktopSpeedMenu({
         >
             {/* Animation transform stays on the inner layer so keyframes don't override the outer layer's positioning translateX/Y(-100%) and cause the menu to jump */}
             <div
-                className={`bg-surface backdrop-blur-glass rounded-2xl border border-border shadow-overlay p-1 sm:p-1.5 w-fit ${isRotated ? 'min-w-10' : 'min-w-14 sm:min-w-18'} animate-scale-in`}
+                className={`bg-surface backdrop-blur-glass rounded-container border border-border shadow-overlay p-1 sm:p-1.5 w-fit ${isRotated ? 'min-w-10' : 'min-w-14 sm:min-w-18'} animate-scale-in`}
             >
                 {speeds.map((speed) => (
                     <button
                         key={speed}
                         onClick={() => onSpeedChange(speed)}
-                        className={`w-full ${isRotated ? 'px-2 py-0.5 text-2xs' : 'px-3 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-sm'} rounded-2xl font-medium transition-colors ${playbackRate === speed
+                        className={`w-full ${isRotated ? 'px-2 py-0.5 text-2xs' : 'px-3 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-sm'} rounded-control font-medium transition-colors ${playbackRate === speed
                             ? 'bg-primary text-white'
                             : 'text-text hover:bg-primary/15'
                             }`}

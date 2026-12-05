@@ -67,14 +67,14 @@ export function IPTVSourceManager() {
           <button
             onClick={() => refreshSources()}
             disabled={isLoading || visibleSources.length === 0}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-surface border border-border rounded-2xl text-text-secondary hover:text-primary hover:border-primary/30 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-surface border border-border rounded-control text-text-secondary hover:text-primary hover:border-primary/30 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Icons.RefreshCw size={12} className={isLoading ? 'animate-spin' : ''} />
             刷新
           </button>
           <button
             onClick={() => setShowAdd(!showAdd)}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-primary text-white rounded-2xl hover:opacity-90 transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-primary text-white rounded-control hover:opacity-90 transition-all cursor-pointer"
           >
             <Icons.Plus size={12} />
             添加源
@@ -84,14 +84,14 @@ export function IPTVSourceManager() {
 
       {/* Add Source Form */}
       {showAdd && (
-        <div className="p-4 bg-surface border border-border rounded-2xl space-y-3">
+        <div className="p-4 bg-surface border border-border rounded-control space-y-3">
           <input
             type="text"
             placeholder="源名称（如：我的IPTV）"
             value={name}
             onChange={(e) => setName(e.target.value)}
             {...inputProps}
-            className="w-full px-3 py-2 bg-surface border border-border rounded-2xl text-sm text-text placeholder:text-text-secondary/50 focus:outline-none focus:border-primary"
+            className="w-full px-3 py-2 bg-surface border border-border rounded-control text-sm text-text placeholder:text-text-secondary/50 focus:outline-none focus:border-primary"
           />
           <input
             type="text"
@@ -99,7 +99,7 @@ export function IPTVSourceManager() {
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             {...inputProps}
-            className="w-full px-3 py-2 bg-surface border border-border rounded-2xl text-sm text-text placeholder:text-text-secondary/50 focus:outline-none focus:border-primary"
+            className="w-full px-3 py-2 bg-surface border border-border rounded-control text-sm text-text placeholder:text-text-secondary/50 focus:outline-none focus:border-primary"
           />
           <div className="flex justify-end gap-2">
             <button
@@ -111,7 +111,7 @@ export function IPTVSourceManager() {
             <button
               onClick={handleAdd}
               disabled={!name.trim() || !url.trim()}
-              className="px-3 py-1.5 text-xs bg-primary text-white rounded-2xl hover:opacity-90 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              className="px-3 py-1.5 text-xs bg-primary text-white rounded-control hover:opacity-90 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
               添加
             </button>
@@ -129,7 +129,7 @@ export function IPTVSourceManager() {
           {visibleSources.map((source) => (
             <div
               key={source.id}
-              className="p-3 bg-surface border border-border rounded-2xl"
+              className="p-3 bg-surface border border-border rounded-control"
             >
               {editingId === source.id ? (
                 /* Edit Mode */
@@ -139,14 +139,14 @@ export function IPTVSourceManager() {
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
                     {...inputProps}
-                    className="w-full px-3 py-1.5 bg-surface border border-border rounded-2xl text-sm text-text focus:outline-none focus:border-primary"
+                    className="w-full px-3 py-1.5 bg-surface border border-border rounded-control text-sm text-text focus:outline-none focus:border-primary"
                   />
                   <input
                     type="text"
                     value={editUrl}
                     onChange={(e) => setEditUrl(e.target.value)}
                     {...inputProps}
-                    className="w-full px-3 py-1.5 bg-surface border border-border rounded-2xl text-sm text-text focus:outline-none focus:border-primary"
+                    className="w-full px-3 py-1.5 bg-surface border border-border rounded-control text-sm text-text focus:outline-none focus:border-primary"
                   />
                   <div className="flex justify-end gap-2">
                     <button
@@ -158,7 +158,7 @@ export function IPTVSourceManager() {
                     <button
                       onClick={saveEdit}
                       disabled={!editName.trim() || !editUrl.trim()}
-                      className="min-h-touch px-3 text-xs bg-primary text-white rounded-2xl hover:opacity-90 transition-all cursor-pointer disabled:opacity-40"
+                      className="min-h-touch px-3 text-xs bg-primary text-white rounded-control hover:opacity-90 transition-all cursor-pointer disabled:opacity-40"
                     >
                       保存
                     </button>

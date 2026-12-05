@@ -75,7 +75,7 @@ export function TopRanking({ onMovieClick }: TopRankingProps) {
       {items.length === 0 ? (
         <div className="flex gap-2 md:gap-4 overflow-hidden">
           {Array.from({ length: RANK_COUNT }).map((_, index) => (
-            <div key={index} className="w-28 sm:w-32 md:w-36 shrink-0 aspect-poster rounded-2xl bg-surface animate-pulse" />
+            <div key={index} className="w-28 sm:w-32 md:w-36 shrink-0 aspect-poster rounded-media bg-surface animate-pulse" />
           ))}
         </div>
       ) : (
@@ -122,7 +122,7 @@ function RankCard({
       }}
       className="group relative w-28 sm:w-32 md:w-36 shrink-0 cursor-pointer hover:-translate-y-0.5 transition-transform duration-200"
     >
-      <div className="relative aspect-poster rounded-2xl overflow-hidden bg-surface">
+      <div className="relative aspect-poster rounded-media overflow-hidden bg-surface">
         <Image
           src={item.cover}
           alt={item.title}

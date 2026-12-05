@@ -415,14 +415,14 @@ export function DesktopVideoPlayer({
     <div
       ref={containerRef}
       className={`kcine-container relative aspect-video bg-panel group ${data.fullscreenMode === 'window' ? 'is-web-fullscreen' : ''
-        } ${shouldForceLandscape ? 'force-landscape' : ''} ${isTopAlignedWebFullscreen ? 'top-align-stage' : ''} overflow-hidden rounded-none sm:rounded-2xl`}
+        } ${shouldForceLandscape ? 'force-landscape' : ''} ${isTopAlignedWebFullscreen ? 'top-align-stage' : ''} overflow-hidden rounded-none sm:rounded-media`}
       style={containerStyle}
       onMouseMove={() => { handleMouseMove(); }}
       onMouseLeave={() => isPlaying && setShowControls(false)}
     >
       <div className={stageClassName}>
         {/* Clipping Wrapper for video and overlays - Restores the 'Liquid Glass' rounded look */}
-        <div className={`absolute inset-0 overflow-hidden pointer-events-none ${data.fullscreenMode === 'window' ? 'rounded-none' : 'rounded-none sm:rounded-2xl'
+        <div className={`absolute inset-0 overflow-hidden pointer-events-none ${data.fullscreenMode === 'window' ? 'rounded-none' : 'rounded-none sm:rounded-media'
           }`}>
           <div className="absolute inset-0 pointer-events-auto">
             {/* Video Element */}
@@ -498,7 +498,7 @@ export function DesktopVideoPlayer({
             {/* Horizontal Swipe Seek Indicator - Only shown when swipe-to-seek is active */}
             {seekState.isSeeking && isMobile && !isLongPressSpeed && !swipeState.isSwiping && (
               <div className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none">
-                <div className="flex flex-col items-center gap-1 rounded-2xl bg-veil-strong px-6 py-4 text-center shadow-dropdown backdrop-blur-sm">
+                <div className="flex flex-col items-center gap-1 rounded-container bg-veil-strong px-6 py-4 text-center shadow-dropdown backdrop-blur-sm">
                   <span className="text-2xl font-bold text-white">
                     {seekState.deltaSeconds >= 0 ? '+' : '-'}{Math.abs(seekState.deltaSeconds).toFixed(1)}秒
                   </span>

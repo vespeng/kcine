@@ -128,7 +128,7 @@ export function SourceSelector({
                             key={`${source.source}-${index}`}
                             onClick={() => !isCurrent && onSourceChange(source)}
                             className={`
-                w-full p-3 rounded-2xl text-left transition-all duration-200
+                w-full p-3 rounded-control text-left transition-all duration-200
                 flex items-center gap-3
                 ${isCurrent
                                     ? 'bg-primary text-white'
@@ -139,7 +139,7 @@ export function SourceSelector({
                         >
                             {/* Thumbnail */}
                             {source.pic && (
-                                <div className="w-12 h-16 rounded-2xl overflow-hidden shrink-0 bg-surface/50">
+                                <div className="w-12 h-16 rounded-md overflow-hidden shrink-0 bg-surface/50">
                                     <Image
                                         src={source.pic}
                                         alt=""

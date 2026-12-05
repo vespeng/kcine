@@ -51,6 +51,7 @@
   /* 最大宽度 */
   --container-sidebar: 420px; /* 侧滑抽屉（收藏/观看历史） */
   --container-page: 1920px; /* 页面内容栅格最大宽 */
+  --container-content: 1152px; /* 单列内容页统一页宽（收藏/历史/设置） */
 
   /* 背景图 */
   --background-image-page: var(--bg-image); /* 页面主题背景图（暗色渐变） */
@@ -90,14 +91,14 @@
   --aspect-poster: 2 / 3; /* 海报卡片宽高比（影视封面） */
   --aspect-banner: 21 / 9; /* 首页轮播图宽幅比例（桌面端） */
 
-  /* 圆角（覆盖 v4 默认值） */
-  --radius-sm: 4px;
-  --radius-md: 8px; /* 微小组件：复选框、角标 */
-  --radius-lg: 12px; /* 嵌套控件：下拉行、图标按钮、代码块 */
-  --radius-xl: 20px; /* 统一控件圆角：按钮、输入框、选项、列表项 */
-  --radius-2xl: 20px; /* 统一卡片圆角：与控件保持一致 */
-  --radius-2xl-inset: calc(var(--radius-2xl) - 4px); /* 容器内缩 4px 的滑块指示器 */
-  --radius-full: 9999px; /* 胶囊、标签、圆形图标按钮 */
+  /* 圆角（三套方案 + 微件/圆形，覆盖 v4 默认值） */
+  --radius-media: 16px; /* 媒体套：海报封面、播放器画面、轮播图与缩略图 */
+  --radius-control: 12px; /* 控件套：按钮、输入框、选项、胶囊、选项卡、列表行 */
+  --radius-container: 20px; /* 容器套：卡片、弹窗、面板、下拉浮层 */
+  --radius-control-inset: calc(var(--radius-control) - 4px); /* 控件内缩指示器（分段选中块） */
+  --radius-sm: 4px; /* 微件：角标、进度条 */
+  --radius-md: 8px; /* 微件：复选框、小图缩略图 */
+  --radius-full: 9999px; /* 圆形：头像、圆形图标按钮、标签 */
 
   /* 位移 */
   --translate-gate-shift: 7vh; /* 门禁页入场垂直位移 */

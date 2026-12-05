@@ -45,7 +45,7 @@ export const VideoCard = memo<VideoCardProps>(({
             />
 
             <div className="relative z-10 pointer-events-none h-full hover:-translate-y-0.5 transition-transform duration-200 ease-out">
-                <div className="relative aspect-poster bg-surface overflow-hidden rounded-2xl">
+                <div className="relative aspect-poster bg-surface overflow-hidden rounded-media">
                     {video.vod_pic ? (
                         <Image
                             src={video.vod_pic}

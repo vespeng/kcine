@@ -25,7 +25,7 @@ export function SearchHistoryListItem({
             data-index={index}
             role="option"
             aria-selected={isHighlighted}
-            className={`flex items-center justify-between gap-2 rounded-lg px-2 py-2 cursor-pointer transition-colors duration-200 ${isHighlighted ? 'bg-primary/15 text-primary' : 'text-text hover:bg-surface-hover'}`}
+            className={`flex items-center justify-between gap-2 rounded-control px-2 py-2 cursor-pointer transition-colors duration-200 ${isHighlighted ? 'bg-primary/15 text-primary' : 'text-text hover:bg-surface-hover'}`}
             onClick={(e) => {
                 e.preventDefault();
                 onSelectItem(item.query);

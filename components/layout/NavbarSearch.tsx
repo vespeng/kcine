@@ -102,7 +102,7 @@ export function NavbarSearch({
     <div className="relative w-full max-w-xl">
       <form
         onSubmit={handleSubmit}
-        className="flex items-center h-10 sm:h-11 w-full pl-4 pr-1 gap-1 bg-surface border border-border rounded-full"
+        className="flex items-center h-10 sm:h-11 w-full pl-4 pr-1 gap-1 bg-surface border border-border rounded-control"
       >
         <input
           ref={inputRef}

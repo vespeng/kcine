@@ -84,7 +84,7 @@ export function JsonImportTab() {
         onChange={(e) => { setJsonText(e.target.value); setError(''); setPreview(null); setImported(false); }}
         placeholder='[{ "name": "源名称", "baseUrl": "https://..." }]'
         rows={6}
-        className="w-full px-3 py-2 bg-surface border border-border rounded-2xl text-sm text-text placeholder:text-text-secondary/50 focus:outline-none focus:border-primary font-mono resize-none"
+        className="w-full px-3 py-2 bg-surface border border-border rounded-control text-sm text-text placeholder:text-text-secondary/50 focus:outline-none focus:border-primary font-mono resize-none"
       />
 
       {error && (
@@ -94,7 +94,7 @@ export function JsonImportTab() {
       {!preview && !imported && (
         <button
           onClick={handleParse}
-          className="w-full px-4 py-2.5 bg-primary text-white rounded-2xl text-sm font-medium hover:brightness-110 transition-all cursor-pointer flex items-center justify-center gap-2"
+          className="w-full px-4 py-2.5 bg-primary text-white rounded-control text-sm font-medium hover:brightness-110 transition-all cursor-pointer flex items-center justify-center gap-2"
         >
           <Icons.Search size={14} />
           解析预览
@@ -103,7 +103,7 @@ export function JsonImportTab() {
 
       {preview && (
         <div className="space-y-3">
-          <div className="p-3 bg-primary/5 border border-border rounded-2xl">
+          <div className="p-3 bg-primary/5 border border-border rounded-control">
             <p className="text-sm text-text">
               解析成功，共 <span className="font-bold text-primary">{preview.length}</span> 个视频源
             </p>
@@ -119,13 +119,13 @@ export function JsonImportTab() {
           <div className="flex gap-2 flex-wrap">
             <button
               onClick={() => { setPreview(null); }}
-              className="flex-1 px-4 py-2 bg-surface border border-border text-text rounded-2xl text-sm hover:bg-surface-hover transition-all cursor-pointer"
+              className="flex-1 px-4 py-2 bg-surface border border-border text-text rounded-control text-sm hover:bg-surface-hover transition-all cursor-pointer"
             >
               取消
             </button>
             <button
               onClick={handleImport}
-              className="flex-1 px-4 py-2 bg-primary text-white rounded-2xl text-sm font-medium hover:brightness-110 transition-all cursor-pointer flex items-center justify-center gap-1"
+              className="flex-1 px-4 py-2 bg-primary text-white rounded-control text-sm font-medium hover:brightness-110 transition-all cursor-pointer flex items-center justify-center gap-1"
             >
               <Icons.Download size={14} />
               导入

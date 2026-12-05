@@ -40,7 +40,7 @@ export function SourceManager({
       {sources.map((source, index) => (
         <div
           key={source.id}
-          className="group rounded-xl border border-border/70 bg-surface p-3 transition-all duration-200 hover:border-primary/20"
+          className="group rounded-control border border-border/70 bg-surface p-3 transition-all duration-200 hover:border-primary/20"
         >
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 flex-1 min-w-0">

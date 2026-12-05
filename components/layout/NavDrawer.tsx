@@ -49,7 +49,7 @@ export function NavDrawer({ isOpen, onClose, isPremium = false }: NavDrawerProps
                 aria-modal="true"
                 aria-label="站点导航"
                 aria-hidden={!isOpen}
-                className={`fixed top-0 left-0 bottom-0 md:hidden ${isOpen ? 'translate-x-0 visible' : '-translate-x-full invisible'} will-change-transform w-drawer sm:w-drawer-sm max-w-sidebar z-nav bg-surface backdrop-blur-glass backdrop-saturate-glass border-r border-border rounded-tr-2xl rounded-br-2xl flex flex-col shadow-card transition-[transform,visibility] duration-250 ease-out`}
+                className={`fixed top-0 left-0 bottom-0 md:hidden ${isOpen ? 'translate-x-0 visible' : '-translate-x-full invisible'} will-change-transform w-drawer sm:w-drawer-sm max-w-sidebar z-nav bg-surface backdrop-blur-glass backdrop-saturate-glass border-r border-border rounded-tr-container rounded-br-container flex flex-col shadow-card transition-[transform,visibility] duration-250 ease-out`}
             >
                 <div className="flex items-center gap-3 px-6 pt-6 pb-2">
                     <div className="w-10 h-10 relative flex items-center justify-center shrink-0">

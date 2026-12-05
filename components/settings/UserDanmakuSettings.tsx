@@ -63,14 +63,14 @@ export function UserDanmakuSettings() {
               placeholder="API 名称"
               value={name}
               onChange={(e) => { setName(e.target.value); setError(''); }}
-              className="min-w-0 flex-1 rounded-xl border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-secondary/50 focus:border-primary focus:outline-none"
+              className="min-w-0 flex-1 rounded-control border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-secondary/50 focus:border-primary focus:outline-none"
             />
             <input
               type="text"
               placeholder="API URL (https://...)"
               value={url}
               onChange={(e) => { setUrl(e.target.value); setError(''); }}
-              className="min-w-0 flex-[2] rounded-xl border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-secondary/50 focus:border-primary focus:outline-none"
+              className="min-w-0 flex-[2] rounded-control border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-secondary/50 focus:border-primary focus:outline-none"
             />
             <Button type="submit" size="xs" className="shrink-0">
               <Icons.Plus size={14} />
@@ -89,7 +89,7 @@ export function UserDanmakuSettings() {
             role="radio"
             aria-checked={activeId === null}
             onClick={() => userSourcesStore.setActiveDanmakuApi(null)}
-            className={`flex w-full items-center gap-3 rounded-xl border bg-surface px-3.5 py-2 text-left transition-all cursor-pointer ${activeId === null ? 'border-primary/40 bg-primary/5' : 'border-border hover:border-primary/25'
+            className={`flex w-full items-center gap-3 rounded-control border bg-surface px-3.5 py-2 text-left transition-all cursor-pointer ${activeId === null ? 'border-primary/40 bg-primary/5' : 'border-border hover:border-primary/25'
               }`}
           >
             <span className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${activeId === null ? 'border-primary' : 'border-border'
@@ -110,7 +110,7 @@ export function UserDanmakuSettings() {
           </button>
 
           {apis.map(api => (
-            <div key={api.id} className={`flex items-center gap-3 rounded-xl border bg-surface px-3.5 py-2 ${activeId === api.id ? 'border-primary/40 bg-primary/5' : 'border-border'
+            <div key={api.id} className={`flex items-center gap-3 rounded-control border bg-surface px-3.5 py-2 ${activeId === api.id ? 'border-primary/40 bg-primary/5' : 'border-border'
               }`}>
               <button
                 type="button"

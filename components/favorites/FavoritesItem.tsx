@@ -50,7 +50,7 @@ export function FavoritesItem({ item, onRemove, isPremium = false }: FavoritesIt
     };
 
     return (
-        <div className="group bg-surface/50 rounded-2xl p-3 hover:bg-primary/10 transition-all border border-transparent hover:border-border">
+        <div className="group bg-surface/50 rounded-control p-3 hover:bg-primary/10 transition-all border border-transparent hover:border-border">
             <a
                 href={getVideoUrl()}
                 onClick={(e) => {
@@ -65,7 +65,7 @@ export function FavoritesItem({ item, onRemove, isPremium = false }: FavoritesIt
             >
                 <div className="flex gap-3">
                     {/* Poster - Same size as HistoryItem */}
-                    <div className="relative w-28 h-16 shrink-0 bg-surface rounded-2xl overflow-hidden">
+                    <div className="relative w-28 h-16 shrink-0 bg-surface rounded-md overflow-hidden">
                         {item.poster ? (
                             <img
                                 src={item.poster}

@@ -25,7 +25,7 @@ export function SortSettings({ sortBy, onSortChange }: SortSettingsProps) {
             title="搜索结果排序"
             description="设置搜索结果的默认排序方式。"
         >
-            <div className="divide-y divide-border overflow-hidden rounded-xl border border-border">
+            <div className="divide-y divide-border overflow-hidden rounded-control border border-border">
                 {(Object.keys(sortOptions) as SortOption[]).map((option) => {
                     const selected = sortBy === option;
 

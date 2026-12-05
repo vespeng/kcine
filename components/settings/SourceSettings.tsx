@@ -86,7 +86,7 @@ export function SourceSettings({
                         placeholder="搜索源..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full rounded-xl border border-border bg-surface py-2 pl-8 pr-3 text-sm text-text transition-all duration-200 placeholder:text-text-secondary focus:border-primary focus:outline-none"
+                        className="w-full rounded-control border border-border bg-surface py-2 pl-8 pr-3 text-sm text-text transition-all duration-200 placeholder:text-text-secondary focus:border-primary focus:outline-none"
                     />
                 </div>
 

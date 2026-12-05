@@ -68,7 +68,7 @@ export function SubscriptionImportTab({
         <div className="space-y-6 animate-fade-in">
             <div className="max-h-sheet overflow-y-auto px-1">
                 {/* Add New Subscription */}
-                <div className="p-4 bg-surface border border-border rounded-2xl space-y-3">
+                <div className="p-4 bg-surface border border-border rounded-control space-y-3">
                     <h4 className="font-semibold text-text text-sm">添加新订阅</h4>
                     <div className="grid gap-3">
                         <input
@@ -77,7 +77,7 @@ export function SubscriptionImportTab({
                             onChange={(e) => setName(e.target.value)}
                             placeholder="订阅名称 (例如: 每日更新源)"
                             onKeyDown={handleAddKeydown}
-                            className="w-full bg-bg/50 border border-border rounded-2xl px-4 py-2 text-text placeholder:text-text-secondary focus:outline-none focus:border-primary"
+                            className="w-full bg-bg/50 border border-border rounded-control px-4 py-2 text-text placeholder:text-text-secondary focus:outline-none focus:border-primary"
                         />
                         <div className="flex gap-2 flex-wrap">
                             <input
@@ -86,12 +86,12 @@ export function SubscriptionImportTab({
                                 onChange={(e) => setUrl(e.target.value)}
                                 placeholder="订阅链接 (URL)"
                                 onKeyDown={handleAddKeydown}
-                                className="flex-1 bg-bg/50 border border-border rounded-2xl px-4 py-2 text-text placeholder:text-text-secondary focus:outline-none focus:border-primary"
+                                className="flex-1 bg-bg/50 border border-border rounded-control px-4 py-2 text-text placeholder:text-text-secondary focus:outline-none focus:border-primary"
                             />
                             <button
                                 onClick={handleAdd}
                                 disabled={loading || !url.trim() || !name.trim()}
-                                className="px-4 py-2 rounded-2xl bg-primary text-white font-medium hover:brightness-110 disabled:opacity-50 transition-all shadow-card"
+                                className="px-4 py-2 rounded-control bg-primary text-white font-medium hover:brightness-110 disabled:opacity-50 transition-all shadow-card"
                             >
                                 {loading ? '添加中...' : '添加'}
                             </button>
@@ -111,7 +111,7 @@ export function SubscriptionImportTab({
                     {subscriptions.map(sub => (
                         <div
                             key={sub.id}
-                            className="flex items-center justify-between p-4 bg-surface border border-border rounded-2xl hover:border-primary transition-colors group"
+                            className="flex items-center justify-between p-4 bg-surface border border-border rounded-control hover:border-primary transition-colors group"
                         >
                             <div className="overflow-hidden mr-4">
                                 <h5 className="font-semibold text-text truncate">{sub.name}</h5>

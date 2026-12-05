@@ -13,7 +13,7 @@
 | 1 | **Liquid Glass 玻璃拟态** | 表面一律使用半透明背景（`--glass-bg`）+ `backdrop-blur` + 1px 细边框（`--glass-border`），层次靠透明度与模糊，而非重阴影；顶栏与左侧导航为无边框平面，内容区同底色 |
 | 2 | **Apple 系统级语义色** | 主色 `#0066cc`（亮）/`#1a86f2`（暗），状态色取自 iOS 系统色板（success/warning/danger），全站禁止出现调色板之外的彩色 |
 | 3 | **中性灰文字层级** | 仅两级文字色：主文字、次级文字，靠字号与字重区分更多层级 |
-| 4 | **统一圆角** | 卡片、按钮、输入框、选项与列表项统一 20px（`rounded-2xl` / `rounded-xl`）；嵌套行与代码块 12px（`rounded-lg`）；胶囊、标签、头像与圆形图标按钮使用 `rounded-full` |
+| 4 | **三套圆角** | 媒体套 `rounded-media` 16px（海报封面、播放器画面、缩略图）；控件套 `rounded-control` 12px（按钮、输入框、选项、胶囊、选项卡、列表行）；容器套 `rounded-container` 20px（卡片、弹窗、面板、浮层）；角标等微件 4/8px，头像与圆形图标按钮用 `rounded-full` |
 | 5 | **移动优先 + 触控友好** | 先写移动端样式，用 `sm:`/`md:` 前缀覆盖桌面端；主操作与移动端可点击目标最小 44px，紧凑桌面操作可为 32–36px，并保留 `touch-manipulation` |
 | 6 | **深浅双主题** | 主题相关颜色一律通过 CSS 变量切换（Token 类内部已引用变量，自动跟随主题），组件内不允许出现只在单一主题下正确的字面颜色 |
 | 7 | **高级模式例外** | 高级模式强制深色主题并隐藏主题切换器；播放器与设置按模式隔离存储，属于既定产品规则 |
@@ -71,17 +71,32 @@ Token 定义在 [globals.css](../app/globals.css) 的 `@theme inline` 块中，�
 | 类别 | Tailwind 类 → 值 | 说明 |
 |------|-----------------|------|
 | 间距 | `p-1` 4px · `p-1.5` 6px · `p-2` 8px · `p-2.5` 10px · `p-3` 12px · `p-4` 16px · `p-6` 24px · `p-8` 32px · `p-12` 48px（含 `m-/gap-/w-/h-` 等所有间距前缀） | 除吸顶偏移专用的 `--spacing-navbar` 外，项目不定义命名 spacing token，统一用数字默认档（详见第 3 节） |
-| 圆角 | `rounded-sm` 4px · `rounded-md` 8px · `rounded-lg` 12px · `rounded-xl` 20px · `rounded-2xl` 20px · `rounded-full` | ⚠️ `rounded-md`/`rounded-lg`/`rounded-xl`/`rounded-2xl` 为项目自定义覆盖（8/12/20/20px），非 Tailwind 默认值；8px 用于复选框与角标；12px 用于下拉行、嵌套容器与代码块；20px 统一用于卡片、按钮、输入框、选项与列表项；标签、头像、胶囊与圆形图标按钮用 `rounded-full` |
+| 圆角 | `rounded-media` 16px · `rounded-control` 12px · `rounded-container` 20px · `rounded-control-inset` 8px · `rounded-sm` 4px · `rounded-md` 8px · `rounded-full` | 三套圆角见 2.2.1；`sm`/`md` 为微件档（角标、进度条、复选框、小图缩略图）；`full` 仅用于头像、圆形图标按钮与标签 |
 | 字号 | `text-3xs` 9px · `text-2xs` 10px · `text-xs` 12px · `text-sm` 14px · `text-md` 16px · `text-lg` 18px · `text-xl` 20px · `text-xxl` 24px | `text-2xs`/`text-3xs` 用于徽章/角标小字（含行高配对）；`text-md`/`text-xxl` 分别等价 `text-base`/`text-2xl`；其余沿用 v4 默认值 |
 | 阴影 | `shadow-card` · `shadow-overlay` · `shadow-dropdown` · `shadow-primary-glow` | `card`/`overlay` 随主题切换浓度；`dropdown` 用于深色浮层固定深投影；`primary-glow` 用于主色选中态 |
 
 阴影使用场景：`card` → 导航图标按钮、徽章、静态卡片；`overlay` → 弹窗、下拉菜单、悬浮卡片；`dropdown` → 深色背景上的浮层（播放器桌面菜单）。
 
+### 2.2.1 圆角三套方案
+
+| 套系 | Token / Tailwind 类 | 值 | 适用元素 |
+|------|-------------------|-----|---------|
+| 媒体套 | `--radius-media` / `rounded-media` | 16px | 海报与视频封面、播放器画面及裁切容器、轮播图、独立海报预览（如播放页元信息） |
+| 控件套 | `--radius-control` / `rounded-control` | 12px | 按钮、输入框、下拉行、选项卡与分段控件、胶囊筛选项、列表行、播放器控制按钮 |
+| 容器套 | `--radius-container` / `rounded-container` | 20px | 卡片、弹窗、面板、下拉浮层、Toast 与状态卡片、播放器菜单面板 |
+
+配套规则：
+
+- 分段控件选中块内缩 4px，取值 `rounded-control-inset`（8px），与外框同心。
+- 微件档：`rounded-sm`（4px）用于角标、进度条；`rounded-md`（8px）用于复选框与列表内嵌缩略图（选源/收藏/历史/选集，≤128px）。
+- `rounded-full` 仅用于头像、圆形图标按钮、圆点与标签徽章；胶囊筛选项归入控件套，不再使用 `rounded-full`。
+- 嵌套关系固定为「容器套 > 控件套 > 微件档」，内层圆角不大于外层。
+
 ### 2.3 尺寸 / 字体 / 动效 / 层级
 
 | 类别 | Tailwind 类 → 值 | 说明 |
 |------|-----------------|------|
-| 最大宽度 | `max-w-sidebar` 420px · `max-w-page` 1920px | 侧滑抽屉/移动导航抽屉、页面内容与海报栅格；其余用默认档（`max-w-xl` 576px 顶栏搜索框、`max-w-md` 448px 弹窗、`max-w-4xl` 设置页内容列） |
+| 最大宽度 | `max-w-sidebar` 420px · `max-w-content` 1152px · `max-w-page` 1920px | 侧滑抽屉/移动导航抽屉、单列内容页（收藏/历史/设置）统一页宽、页面内容与海报栅格；其余用默认档（`max-w-xl` 576px 顶栏搜索框、`max-w-md` 448px 弹窗） |
 | 最大高度 | `max-h-list` 300px · `max-h-panel` 400px · `max-h-panel-lg` 600px · `max-h-sheet` 60vh · `max-h-modal` 85vh | 弹层内滚动列表（选源/选集）、面板滚动区（集数面板/搜索历史下拉）、集数面板桌面端、弹窗内滚动列表（导入/订阅）、弹窗整体 |
 | 最小宽度 | `min-w-cta` 100px · `min-w-menu` 150px · `min-w-menu-md` 170px · `min-w-menu-lg` 200px · `min-w-menu-xl` 240px | 对话框/表单主按钮最小宽；下拉菜单最小宽（按内容长度选用） |
 | 最小高度 | `min-h-touch` 44px · `min-h-11` 44px · `min-h-10` 40px · `min-h-9` 36px · `min-h-8` 32px | 主操作、表单控件与移动端使用 44px；页头操作使用 36–40px；密集设置操作使用 32–36px |

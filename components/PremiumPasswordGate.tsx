@@ -103,7 +103,7 @@ export function PremiumPasswordGate({ children }: { children: React.ReactNode })
                             setError(false);
                         }}
                         placeholder="输入高级内容密码..."
-                        className={`w-full px-4 py-2.5 rounded-2xl bg-surface border ${error ? 'border-danger' : 'border-border'} focus:outline-none focus:border-primary transition-all duration-400 ease-fluid text-text placeholder:text-text-secondary`}
+                        className={`w-full px-4 py-2.5 rounded-control bg-surface border ${error ? 'border-danger' : 'border-border'} focus:outline-none focus:border-primary transition-all duration-400 ease-fluid text-text placeholder:text-text-secondary`}
                         autoFocus
                     />
                     {error && (

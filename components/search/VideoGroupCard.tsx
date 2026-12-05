@@ -90,7 +90,7 @@ export const VideoGroupCard = memo<VideoGroupCardProps>(({
             />
 
             <div className="relative z-10 pointer-events-none h-full hover:-translate-y-0.5 transition-transform duration-200 ease-out">
-                <div className="relative aspect-poster bg-surface overflow-hidden rounded-2xl">
+                <div className="relative aspect-poster bg-surface overflow-hidden rounded-media">
                     {representative.vod_pic ? (
                         <Image
                             src={representative.vod_pic}

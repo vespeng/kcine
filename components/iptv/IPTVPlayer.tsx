@@ -596,7 +596,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
           e.stopPropagation();
           onChannelChange(ch);
         }}
-        className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors cursor-pointer ${
+        className={`w-full text-left px-3 py-2 rounded-control text-sm transition-colors cursor-pointer ${
           isActive
             ? 'bg-primary text-white'
             : 'text-on-image-strong hover:bg-control hover:text-on-image-strong'
@@ -646,7 +646,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
               {/* Source Header */}
               <button
                 onClick={(e) => { e.stopPropagation(); toggleSource(source.id); }}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-control text-sm font-medium transition-colors cursor-pointer ${
                   isActiveSource
                     ? 'bg-control text-on-image-strong'
                     : 'text-on-image-strong hover:bg-control'
@@ -790,14 +790,14 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
               <div className="flex gap-2 flex-wrap justify-center">
                 <button
                   onClick={(e) => { e.stopPropagation(); loadChannel(currentUrl); }}
-                  className="px-4 py-2 bg-control hover:bg-control-hover rounded-md text-on-image-strong text-sm transition-colors cursor-pointer"
+                  className="px-4 py-2 bg-control hover:bg-control-hover rounded-control text-on-image-strong text-sm transition-colors cursor-pointer"
                 >
                   重试
                 </button>
                 {routes.length > 1 && currentRouteIndex < routes.length - 1 && (
                   <button
                     onClick={(e) => { e.stopPropagation(); setCurrentRouteIndex(prev => prev + 1); }}
-                    className="px-4 py-2 bg-primary/80 hover:bg-primary rounded-md text-white text-sm transition-colors cursor-pointer"
+                    className="px-4 py-2 bg-primary/80 hover:bg-primary rounded-control text-white text-sm transition-colors cursor-pointer"
                   >
                     切换线路
                   </button>
@@ -995,7 +995,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                   value={sidebarSearch}
                   onChange={(e) => setSidebarSearch(e.target.value)}
                   onClick={(e) => e.stopPropagation()}
-                  className="w-full min-h-touch pl-8 pr-2 bg-control-subtle border border-control-subtle rounded-md text-xs text-on-image-strong placeholder:text-on-image focus:outline-none focus:border-control"
+                  className="w-full min-h-touch pl-8 pr-2 bg-control-subtle border border-control-subtle rounded-control text-xs text-on-image-strong placeholder:text-on-image focus:outline-none focus:border-control"
                 />
                 {isSearching && (
                   <div className="absolute right-2.5 top-1/2 -translate-y-1/2">
@@ -1014,7 +1014,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                         e.stopPropagation();
                         toggleActiveSource();
                       }}
-                      className={`px-2 py-1 rounded-full text-xs border transition-colors cursor-pointer ${
+                      className={`px-2 py-1 rounded-control text-xs border transition-colors cursor-pointer ${
                         activeSourceId && expandedSources.has(activeSourceId)
                           ? 'bg-primary border-primary text-white'
                           : 'bg-control-subtle border-control-subtle text-on-image-strong hover:bg-control'
@@ -1029,7 +1029,7 @@ export function IPTVPlayer({ channel, onClose, channels, onChannelChange, channe
                         e.stopPropagation();
                         toggleActiveGroup();
                       }}
-                      className={`px-2 py-1 rounded-full text-xs border transition-colors cursor-pointer ${
+                      className={`px-2 py-1 rounded-control text-xs border transition-colors cursor-pointer ${
                         expandedGroups.has(activeGroupKey)
                           ? 'bg-primary border-primary text-white'
                           : 'bg-control-subtle border-control-subtle text-on-image-strong hover:bg-control'

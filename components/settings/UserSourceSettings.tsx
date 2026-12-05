@@ -61,14 +61,14 @@ export function UserSourceSettings() {
               placeholder="源名称"
               value={name}
               onChange={(e) => { setName(e.target.value); setError(''); }}
-              className="min-w-0 flex-1 rounded-xl border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-secondary/50 focus:border-primary focus:outline-none"
+              className="min-w-0 flex-1 rounded-control border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-secondary/50 focus:border-primary focus:outline-none"
             />
             <input
               type="text"
               placeholder="接口地址 (https://...)"
               value={baseUrl}
               onChange={(e) => { setBaseUrl(e.target.value); setError(''); }}
-              className="min-w-0 flex-[2] rounded-xl border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-secondary/50 focus:border-primary focus:outline-none"
+              className="min-w-0 flex-[2] rounded-control border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-secondary/50 focus:border-primary focus:outline-none"
             />
             <Button type="submit" size="xs" className="shrink-0">
               <Icons.Plus size={14} />
@@ -86,7 +86,7 @@ export function UserSourceSettings() {
             {sources.map(source => (
               <div
                 key={source.id}
-                className="flex items-center justify-between rounded-xl border border-border bg-surface px-3.5 py-2"
+                className="flex items-center justify-between rounded-control border border-border bg-surface px-3.5 py-2"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <Switch

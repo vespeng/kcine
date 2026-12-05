@@ -265,7 +265,7 @@ export function DesktopMoreMenu({
     const MenuContent = (
         <div
             ref={menuRef}
-            className={`absolute z-max bg-surface backdrop-blur-glass rounded-2xl border border-border shadow-overlay p-1.5 sm:p-2 w-fit ${isRotated ? 'min-w-menu-md' : 'min-w-menu-lg sm:min-w-menu-xl'} animate-scale-in overflow-y-auto`}
+            className={`absolute z-max bg-surface backdrop-blur-glass rounded-container border border-border shadow-overlay p-1.5 sm:p-2 w-fit ${isRotated ? 'min-w-menu-md' : 'min-w-menu-lg sm:min-w-menu-xl'} animate-scale-in overflow-y-auto`}
             style={{
                 ...(isRotated ? {
                     // In Rotated Mode:
@@ -302,14 +302,14 @@ export function DesktopMoreMenu({
                 <>
                     <button
                         onClick={() => onCopyLink('original')}
-                        className={`w-full ${isRotated ? 'px-2 py-1.5 text-xs' : 'px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm'} text-left text-text hover:bg-primary/15 rounded-2xl transition-colors flex items-center gap-2 group-hover:gap-3 cursor-pointer`}
+                        className={`w-full ${isRotated ? 'px-2 py-1.5 text-xs' : 'px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm'} text-left text-text hover:bg-primary/15 rounded-control transition-colors flex items-center gap-2 group-hover:gap-3 cursor-pointer`}
                     >
                         <Icons.Link size={isRotated ? 14 : 16} className="sm:w-icon sm:h-icon" />
                         <span>复制原链接</span>
                     </button>
                     <button
                         onClick={() => onCopyLink('proxy')}
-                        className={`w-full ${isRotated ? 'px-2 py-1.5 text-xs' : 'px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm'} text-left text-text hover:bg-primary/15 rounded-2xl transition-colors flex items-center gap-2 mt-0.5 cursor-pointer`}
+                        className={`w-full ${isRotated ? 'px-2 py-1.5 text-xs' : 'px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm'} text-left text-text hover:bg-primary/15 rounded-control transition-colors flex items-center gap-2 mt-0.5 cursor-pointer`}
                     >
                         <Icons.Link size={isRotated ? 14 : 16} className="sm:w-icon sm:h-icon" />
                         <span>复制代理链接</span>
@@ -318,7 +318,7 @@ export function DesktopMoreMenu({
             ) : (
                 <button
                     onClick={() => onCopyLink('original')}
-                    className={`w-full ${isRotated ? 'px-2 py-1.5 text-xs' : 'px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm'} text-left text-text hover:bg-primary/15 rounded-2xl transition-colors flex items-center gap-2 group-hover:gap-3 cursor-pointer`}
+                    className={`w-full ${isRotated ? 'px-2 py-1.5 text-xs' : 'px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm'} text-left text-text hover:bg-primary/15 rounded-control transition-colors flex items-center gap-2 group-hover:gap-3 cursor-pointer`}
                 >
                     <Icons.Link size={isRotated ? 14 : 16} className="sm:w-icon sm:h-icon" />
                     <span>复制链接</span>
@@ -341,7 +341,7 @@ export function DesktopMoreMenu({
                             else if (fullscreenType === 'native') setFullscreenType('window');
                             else setFullscreenType('auto');
                         }}
-                        className={`flex items-center gap-1 bg-surface border border-border text-text rounded-2xl outline-none hover:border-primary hover:bg-primary/5 transition-all cursor-pointer whitespace-nowrap ${isRotated ? 'px-1.5 py-0.5 text-3xs' : 'px-2 sm:px-2.5 py-1 sm:py-1.5 text-2xs sm:text-xs'}`}
+                        className={`flex items-center gap-1 bg-surface border border-border text-text rounded-control outline-none hover:border-primary hover:bg-primary/5 transition-all cursor-pointer whitespace-nowrap ${isRotated ? 'px-1.5 py-0.5 text-3xs' : 'px-2 sm:px-2.5 py-1 sm:py-1.5 text-2xs sm:text-xs'}`}
                     >
                         <span>
                             {fullscreenType === 'auto' ? '自动 (Auto)' : fullscreenType === 'native' ? '系统全屏' : '网页全屏'}
@@ -358,7 +358,7 @@ export function DesktopMoreMenu({
                 </div>
                 <button
                     onClick={onCycleWebFullscreenSize}
-                    className={`flex items-center gap-1 bg-surface border border-border text-text rounded-2xl outline-none hover:border-primary hover:bg-primary/5 transition-all cursor-pointer whitespace-nowrap ${isRotated ? 'px-1.5 py-0.5 text-3xs' : 'px-2 sm:px-2.5 py-1 sm:py-1.5 text-2xs sm:text-xs'}`}
+                    className={`flex items-center gap-1 bg-surface border border-border text-text rounded-control outline-none hover:border-primary hover:bg-primary/5 transition-all cursor-pointer whitespace-nowrap ${isRotated ? 'px-1.5 py-0.5 text-3xs' : 'px-2 sm:px-2.5 py-1 sm:py-1.5 text-2xs sm:text-xs'}`}
                 >
                     <span>{WEB_FULLSCREEN_SIZE_LABELS[webFullscreenSize]}</span>
                     <Icons.ChevronDown size={isRotated ? 10 : 12} className="text-text-secondary" />
@@ -384,7 +384,7 @@ export function DesktopMoreMenu({
                 <div className="relative">
                     <button
                         onClick={() => setAdFilterOpen(!isAdFilterOpen)}
-                        className="flex items-center gap-1 sm:gap-1.5 bg-surface border border-border text-text text-2xs sm:text-xs rounded-2xl px-2 sm:px-2.5 py-1 sm:py-1.5 outline-none hover:border-primary hover:bg-primary/5 transition-all cursor-pointer whitespace-nowrap"
+                        className="flex items-center gap-1 sm:gap-1.5 bg-surface border border-border text-text text-2xs sm:text-xs rounded-control px-2 sm:px-2.5 py-1 sm:py-1.5 outline-none hover:border-primary hover:bg-primary/5 transition-all cursor-pointer whitespace-nowrap"
                     >
                         <span>{AD_FILTER_LABELS[adFilterMode] || '关闭'}</span>
                         <Icons.ChevronDown size={12} className={`text-text-secondary transition-transform duration-300 ${isAdFilterOpen ? 'rotate-180' : ''}`} />
@@ -393,7 +393,7 @@ export function DesktopMoreMenu({
                     {isAdFilterOpen && (
                         <>
                             <div className="fixed inset-0 z-10 cursor-default" onClick={() => setAdFilterOpen(false)} />
-                            <div className="absolute right-0 top-full mt-2 w-28 sm:w-32 bg-surface backdrop-blur-glass border border-border rounded-2xl shadow-overlay p-1 overflow-hidden z-20 flex flex-col animate-scale-in">
+                            <div className="absolute right-0 top-full mt-2 w-28 sm:w-32 bg-surface backdrop-blur-glass border border-border rounded-container shadow-overlay p-1 overflow-hidden z-20 flex flex-col animate-scale-in">
                                 {Object.entries(AD_FILTER_LABELS).map(([mode, label]) => (
                                     <button
                                         key={mode}
@@ -401,7 +401,7 @@ export function DesktopMoreMenu({
                                             setAdFilterMode(mode as AdFilterMode);
                                             setAdFilterOpen(false);
                                         }}
-                                        className={`text-left text-2xs sm:text-xs px-2 sm:px-3 py-1.5 sm:py-2 rounded-2xl hover:bg-primary/15 transition-colors w-full flex items-center justify-between group ${adFilterMode === mode ? 'text-primary font-medium bg-primary/5' : 'text-text'
+                                        className={`text-left text-2xs sm:text-xs px-2 sm:px-3 py-1.5 sm:py-2 rounded-control hover:bg-primary/15 transition-colors w-full flex items-center justify-between group ${adFilterMode === mode ? 'text-primary font-medium bg-primary/5' : 'text-text'
                                             }`}
                                     >
                                         <span>{label}</span>
@@ -473,7 +473,7 @@ export function DesktopMoreMenu({
                                 <button
                                     key={size}
                                     onClick={() => setDanmakuFontSize(size)}
-                                    className={`rounded-2xl border font-medium transition-all duration-200 cursor-pointer ${isRotated ? 'px-1.5 py-0.5 text-3xs' : 'px-2 py-0.5 text-2xs sm:text-xs'} ${danmakuFontSize === size
+                                    className={`rounded-control border font-medium transition-all duration-200 cursor-pointer ${isRotated ? 'px-1.5 py-0.5 text-3xs' : 'px-2 py-0.5 text-2xs sm:text-xs'} ${danmakuFontSize === size
                                         ? 'bg-primary border-primary text-white'
                                         : 'bg-surface border-border text-text hover:bg-primary/10'
                                         }`}
@@ -497,7 +497,7 @@ export function DesktopMoreMenu({
                                 <button
                                     key={value}
                                     onClick={() => setDanmakuDisplayArea(value)}
-                                    className={`rounded-2xl border font-medium transition-all duration-200 cursor-pointer ${isRotated ? 'px-1.5 py-0.5 text-3xs' : 'px-2 py-0.5 text-2xs sm:text-xs'} ${danmakuDisplayArea === value
+                                    className={`rounded-control border font-medium transition-all duration-200 cursor-pointer ${isRotated ? 'px-1.5 py-0.5 text-3xs' : 'px-2 py-0.5 text-2xs sm:text-xs'} ${danmakuDisplayArea === value
                                         ? 'bg-primary border-primary text-white'
                                         : 'bg-surface border-border text-text hover:bg-primary/10'
                                         }`}
@@ -551,7 +551,7 @@ export function DesktopMoreMenu({
                             max="600"
                             value={skipIntroSeconds}
                             onChange={(e) => setSkipIntroSeconds(parseInt(e.target.value) || 0)}
-                            className={`text-center bg-surface border border-border rounded-2xl text-text focus:outline-none focus:border-primary no-spinner ${isRotated ? 'w-10 px-1 py-0 text-2xs' : 'w-12 sm:w-16 px-1.5 py-0.5 sm:px-2 sm:py-1 text-xs sm:text-sm'}`}
+                            className={`text-center bg-surface border border-border rounded-control text-text focus:outline-none focus:border-primary no-spinner ${isRotated ? 'w-10 px-1 py-0 text-2xs' : 'w-12 sm:w-16 px-1.5 py-0.5 sm:px-2 sm:py-1 text-xs sm:text-sm'}`}
                             onClick={(e) => e.stopPropagation()}
                         />
                         <span className={`text-text-secondary ${isRotated ? 'text-3xs' : 'text-2xs sm:text-xs'}`}>秒</span>
@@ -591,7 +591,7 @@ export function DesktopMoreMenu({
                             max="600"
                             value={skipOutroSeconds}
                             onChange={(e) => setSkipOutroSeconds(parseInt(e.target.value) || 0)}
-                            className={`text-center bg-surface border border-border rounded-2xl text-text focus:outline-none focus:border-primary no-spinner ${isRotated ? 'w-10 px-1 py-0 text-2xs' : 'w-12 sm:w-16 px-1.5 py-0.5 sm:px-2 sm:py-1 text-xs sm:text-sm'}`}
+                            className={`text-center bg-surface border border-border rounded-control text-text focus:outline-none focus:border-primary no-spinner ${isRotated ? 'w-10 px-1 py-0 text-2xs' : 'w-12 sm:w-16 px-1.5 py-0.5 sm:px-2 sm:py-1 text-xs sm:text-sm'}`}
                             onClick={(e) => e.stopPropagation()}
                         />
                         <span className={`text-text-secondary ${isRotated ? 'text-3xs' : 'text-2xs sm:text-xs'}`}>秒</span>

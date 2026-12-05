@@ -72,12 +72,12 @@ export function HeroCarousel({ onMovieClick }: HeroCarouselProps) {
   }, [paused, items.length]);
 
   if (items.length === 0) {
-    return <div className="aspect-video sm:aspect-banner rounded-2xl bg-surface animate-pulse" />;
+    return <div className="aspect-video sm:aspect-banner rounded-media bg-surface animate-pulse" />;
   }
 
   return (
     <div
-      className="relative aspect-video sm:aspect-banner rounded-2xl overflow-hidden bg-surface group"
+      className="relative aspect-video sm:aspect-banner rounded-media overflow-hidden bg-surface group"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >

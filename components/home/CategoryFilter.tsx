@@ -72,7 +72,7 @@ export function CategoryFilter({
     }));
 
     const chipShellClass = (active: boolean) => `
-        flex items-center rounded-full transition-all select-none
+        flex items-center rounded-control transition-all select-none
         ${active
             ? 'bg-primary text-white shadow-card'
             : 'bg-surface border border-border text-text hover:border-primary'
@@ -145,7 +145,7 @@ export function CategoryFilter({
                 }`}
             >
                 <div className="overflow-hidden">
-                    <div className="mt-3 rounded-2xl bg-surface backdrop-blur-xl border border-border p-6 flex flex-col gap-4">
+                    <div className="mt-3 rounded-container bg-surface backdrop-blur-xl border border-border p-6 flex flex-col gap-4">
                         {groups.map((group) => (
                             <div key={group.label} className="flex items-start gap-4">
                                 <span className="w-16 pt-1.5 text-sm text-text-secondary select-none shrink-0">

@@ -138,7 +138,7 @@ export function DisplaySettings({
                                 onChange={(e) => setNewCategory(e.target.value)}
                                 onKeyDown={(e) => e.key === 'Enter' && addCategory()}
                                 placeholder="输入类目关键词..."
-                                className="min-w-0 flex-1 rounded-xl border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-secondary focus:border-primary focus:outline-none"
+                                className="min-w-0 flex-1 rounded-control border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-secondary focus:border-primary focus:outline-none"
                             />
                             <Button
                                 size="xs"

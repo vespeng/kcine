@@ -12,7 +12,7 @@ export function SettingsSection({
     headerAction,
 }: SettingsSectionProps) {
     return (
-        <section className="overflow-hidden rounded-2xl border border-border bg-surface shadow-card">
+        <section className="overflow-hidden rounded-container border border-border bg-surface shadow-card">
             <div className="flex flex-wrap items-start justify-between gap-3 px-5 pb-3 pt-5">
                 <div className="min-w-0">
                     <h2 className="text-base font-semibold text-text">{title}</h2>

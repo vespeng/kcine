@@ -23,7 +23,7 @@ export function VideoPlayerError({
         error.includes('不支持') || error.includes('格式') || error.includes('编码');
 
     return (
-        <div className="aspect-video bg-black rounded-2xl flex items-center justify-center">
+        <div className="aspect-video bg-black rounded-media flex items-center justify-center">
             <div role="alert" aria-live="assertive" aria-atomic="true" className="w-full flex justify-center">
                 <StatusCard
                     icon={Icons.AlertTriangle}

@@ -50,12 +50,12 @@ export function SegmentedControl<T extends string>({
             ref={containerRef}
             className={`
                 relative flex ${size === 'sm' ? 'p-0.5' : 'p-1'} bg-surface backdrop-blur-xl
-                border border-border rounded-xl
+                border border-border rounded-control
                 shadow-card ${className}
             `}
         >
             <div
-                className={`absolute ${size === 'sm' ? 'inset-y-0.5 rounded-lg' : 'inset-y-1 rounded-2xl-inset'} bg-primary shadow-primary-glow-sm transition-all duration-300 ease-fluid`}
+                className={`absolute ${size === 'sm' ? 'inset-y-0.5' : 'inset-y-1'} rounded-control-inset bg-primary shadow-primary-glow-sm transition-all duration-300 ease-fluid`}
                 style={{
                     left: `${indicatorStyle.left}px`,
                     width: `${indicatorStyle.width}px`,

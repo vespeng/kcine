@@ -68,7 +68,7 @@ export function ModalShell({
         aria-describedby={description ? descriptionId : undefined}
         className={`fixed top-1/2 left-1/2 z-modal w-modal max-w-md -translate-x-1/2 -translate-y-1/2 animate-slide-up ${className}`}
       >
-        <div className="bg-surface backdrop-blur-xl border border-border rounded-2xl shadow-overlay p-6 flex flex-col max-h-modal">
+        <div className="bg-surface backdrop-blur-xl border border-border rounded-container shadow-overlay p-6 flex flex-col max-h-modal">
           <div className="flex items-center justify-between gap-4 mb-4">
             <h2 id={titleId} className="text-xl font-semibold text-text">
               {title}

@@ -45,7 +45,7 @@ export function AddSourceModal({ isOpen, onClose, onAdd, existingIds, initialVal
                 onChange={(e) => setName(e.target.value)}
                 placeholder="例如：新视频源"
                 {...inputProps}
-                className="w-full bg-surface backdrop-blur-md border border-border rounded-2xl px-4 py-3 text-text placeholder:text-text-secondary focus:outline-none focus:border-primary transition-all duration-400"
+                className="w-full bg-surface backdrop-blur-md border border-border rounded-control px-4 py-3 text-text placeholder:text-text-secondary focus:outline-none focus:border-primary transition-all duration-400"
               />
             </div>
 
@@ -61,7 +61,7 @@ export function AddSourceModal({ isOpen, onClose, onAdd, existingIds, initialVal
                 placeholder="自动生成，可手动修改"
                 disabled={isEditing}
                 {...inputProps}
-                className="w-full bg-surface backdrop-blur-md border border-border rounded-2xl px-4 py-3 text-text placeholder:text-text-secondary focus:outline-none focus:border-primary transition-all duration-400 disabled:opacity-50"
+                className="w-full bg-surface backdrop-blur-md border border-border rounded-control px-4 py-3 text-text placeholder:text-text-secondary focus:outline-none focus:border-primary transition-all duration-400 disabled:opacity-50"
               />
               <p className="mt-1 text-xs text-text-secondary">
                 用于唯一标识此源，仅支持小写字母、数字和连字符
@@ -79,12 +79,12 @@ export function AddSourceModal({ isOpen, onClose, onAdd, existingIds, initialVal
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://example.com/api.php/provide/vod"
                 {...inputProps}
-                className="w-full bg-surface backdrop-blur-md border border-border rounded-2xl px-4 py-3 text-text placeholder:text-text-secondary focus:outline-none focus:border-primary transition-all duration-400"
+                className="w-full bg-surface backdrop-blur-md border border-border rounded-control px-4 py-3 text-text placeholder:text-text-secondary focus:outline-none focus:border-primary transition-all duration-400"
               />
             </div>
 
             {error && (
-              <div className="text-sm text-danger bg-danger/8 rounded-2xl px-4 py-2">
+              <div className="text-sm text-danger bg-danger/8 rounded-control px-4 py-2">
                 {error}
               </div>
             )}

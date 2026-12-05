@@ -24,7 +24,7 @@ export function VideoMetadata({ videoData, source, title }: VideoMetadataProps) 
   return (
     <Card hover={false}>
       <div className="flex flex-col sm:flex-row items-start gap-4">
-        <div className="w-24 h-36 sm:w-32 sm:h-48 rounded-2xl border border-border overflow-hidden bg-surface/50 shrink-0">
+        <div className="w-24 h-36 sm:w-32 sm:h-48 rounded-media border border-border overflow-hidden bg-surface/50 shrink-0">
           {videoData?.vod_pic ? (
             <img
               src={videoData.vod_pic}
@@ -97,7 +97,7 @@ export function VideoMetadata({ videoData, source, title }: VideoMetadataProps) 
                     href={`https://movie.douban.com/celebrities/search?search_text=${encodeURIComponent(name)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-surface border border-border text-text hover:bg-primary/15 hover:border-primary hover:text-primary transition-all duration-200"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-control bg-surface border border-border text-text hover:bg-primary/15 hover:border-primary hover:text-primary transition-all duration-200"
                   >
                     {name}
                     <Icons.ExternalLink size={10} />
@@ -116,7 +116,7 @@ export function VideoMetadata({ videoData, source, title }: VideoMetadataProps) 
                     href={`https://movie.douban.com/celebrities/search?search_text=${encodeURIComponent(name)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-surface border border-border text-text hover:bg-primary/15 hover:border-primary hover:text-primary transition-all duration-200"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-control bg-surface border border-border text-text hover:bg-primary/15 hover:border-primary hover:text-primary transition-all duration-200"
                   >
                     {name}
                     <Icons.ExternalLink size={10} />

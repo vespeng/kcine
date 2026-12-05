@@ -60,7 +60,7 @@ export function HistoryItem({ item, onRemove, isPremium = false }: HistoryItemPr
     : '';
 
   return (
-    <div className="group rounded-xl border border-border/60 bg-surface/60 p-2.5 transition-all hover:border-primary/20 hover:bg-primary/5">
+    <div className="group rounded-control border border-border/60 bg-surface/60 p-2.5 transition-all hover:border-primary/20 hover:bg-primary/5">
       <a
         href={getVideoUrl()}
         onClick={(e) => {

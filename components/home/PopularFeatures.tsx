@@ -142,7 +142,7 @@ export function PopularFeatures({
           <>
             {!hasHistory && (
               <div className="flex justify-center py-8">
-                <div className="px-6 py-4 rounded-2xl bg-surface border border-border text-center">
+                <div className="px-6 py-4 rounded-container bg-surface border border-border text-center">
                   <p className="text-sm text-text-secondary">
                     观看 2 部以上影片解锁个性化推荐
                   </p>

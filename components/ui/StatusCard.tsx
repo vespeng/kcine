@@ -52,7 +52,7 @@ export function StatusCard({
   const card = (
     <div
       className={`w-full mx-auto ${WIDTH_CLASSES[width]} flex flex-col items-center gap-4 text-center ${
-        surface ? 'bg-surface backdrop-blur-glass border border-border rounded-2xl p-6 shadow-overlay' : ''
+        surface ? 'bg-surface backdrop-blur-glass border border-border rounded-container p-6 shadow-overlay' : ''
       } ${className}`}
     >
       <div

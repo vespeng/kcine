@@ -79,7 +79,7 @@ export function ExportModal({ isOpen, onClose, onExport }: ExportModalProps) {
               <span className="text-text">观看历史</span>
             </label>
 
-            <div className="text-xs text-text-secondary bg-surface/50 rounded-2xl p-3 mt-4">
+            <div className="text-xs text-text-secondary bg-surface/50 rounded-control p-3 mt-4">
               注意：源设置将始终包含在导出中
             </div>
           </div>
